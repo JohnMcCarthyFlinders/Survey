@@ -78,15 +78,38 @@ td.empty{text-align:left;font-style:italic;color:var(--pencil);white-space:norma
 footer{padding:22px max(4vw,16px) 30px;font-size:14px;color:var(--pencil);border-top:1.5px solid var(--ink)}
 footer p{margin:4px 0;max-width:90ch}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed var(--blue);outline-offset:2px}
+.legend{position:absolute;top:40px;right:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;max-width:200px;pointer-events:none}
+.legend b{display:block;font:700 15px/1.1 Kalam,cursive;margin-bottom:4px;white-space:normal}
+.legend i{display:inline-block;width:18px;height:11px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);vertical-align:-1px;margin-right:6px}
+.legend div{white-space:nowrap}
+#scope{position:absolute;right:12px;bottom:12px;width:var(--s,200px);height:var(--s,200px);pointer-events:none;z-index:2}
+#scope svg{position:absolute;inset:0;width:100%;height:100%}
+#scope .cap{position:absolute;bottom:100%;right:0;font:15px Kalam,cursive;color:var(--pencil);white-space:nowrap;margin-bottom:2px}
+.views{flex-wrap:wrap;max-width:calc(100% - var(--s,0px) - 36px);bottom:calc(100% - var(--vis,100%) + 12px)}
+#scope{bottom:calc(100% - var(--vis,100%) + 12px)}
+.views button.tog.on{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.ex{margin:18px 0 6px;border:1.5px dashed var(--pencil);border-radius:10px;padding:2px 14px}
+.ex summary{font:700 20px Kalam,cursive;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ex ol{list-style:none;padding:0;margin:0 0 10px}
+.ex li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 6px;margin:10px 0}
+.ex .tk{font:700 19px/1.3 Kalam,cursive;color:var(--pencil)}
+.ex li.done .tk{color:var(--blue)}
+.ex .ans{grid-column:2;color:var(--blue);font-size:15px}
+.mcout{font-size:15px;margin:8px 0;max-width:66ch}
+.sheet{border:1.5px solid var(--ink);margin-top:8px;background:var(--paper)}
+.sheet svg{display:block;width:100%;height:auto}
+input[type=text]{font:16px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}.stage{position:relative;height:60vh;min-height:340px;border-right:0;border-bottom:1.5px solid var(--ink)}.page{min-height:0}}
-@media(max-width:600px){table{font-size:13px}.hint{font-size:13px}}
+@media(max-width:600px){table{font-size:13px}.hint{font-size:13px}.legend{top:56px;font-size:11px;padding:6px 8px;max-width:170px}.legend b{font-size:13px}.legend .rows{display:none}.legend .strip.strip{display:flex}.lng{display:none}.sht.sht{display:inline}.views button{padding:8px 11px;font-size:14px}}
+.sht{display:none}.legend .strip{display:none;gap:1px;margin-top:2px}.legend .strip i{flex:1;width:auto;margin:0;height:10px}.legend .ends{display:none;justify-content:space-between}
+@media(max-width:600px){.legend .ends{display:flex}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">Flinders University · Maritime Archaeology Program</div>
   <h1>Measured by hand</h1>
-  <p class="sub">Manual survey for archaeologists: baseline and offset, trilateration, radial survey and levelling, with the total station and GNSS for comparison. Pick a point on the wreck, measure it, book it, and see what your errors do to the plan.</p>
+  <p class="sub">Manual survey for archaeologists: baseline and offset, trilateration, radial survey and levelling, with the total station and GNSS for comparison. Pick a point on the wreck, measure it, book it, and watch the plan draw itself from your field book. The red wash on the ground shows where each method is weak.</p>
 </header>
 <nav class="tabs" id="tabs" aria-label="Survey method">
   <button data-m="base" class="on">Baseline &amp; offset</button>
@@ -100,7 +123,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
     <canvas id="cv" tabindex="0"></canvas>
     <div id="labs"></div>
     <div class="hint">Drag to orbit · scroll or pinch to zoom · tap a blue point to measure it</div>
-    <div class="views"><button id="v3d" class="on">3D</button><button id="vplan">Plan</button><button id="vreset">Reset</button></div>
+    <div class="views"><button id="v3d" class="on">3D</button><button id="vplan">Plan</button><button id="vreset">Reset</button><button id="vwash" class="tog on" aria-pressed="true"><span class="lng">Precision wash</span><span class="sht">Wash</span></button><button id="vwater" class="tog" aria-pressed="false">Underwater</button></div>
+    <div class="legend" id="legend"></div>
+    <div id="scope" hidden></div>
   </section>
 
   <section class="page">
@@ -113,9 +138,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
         <li>Keep offsets short. A right angle judged by eye is easily 2–3° out, and the error grows with the length of the offset.</li>
         <li>Book which side of the baseline each point lies, left or right looking from A to B.</li>
       </ul>
-      <div class="ctl"><label for="b-sq">Right angle off by <output>0°</output></label><input type="range" id="b-sq" data-k="b.sq" data-u="°" min="-6" max="6" step="0.5" value="0"></div>
+      <div class="ctl"><label for="b-sq">Right angle off by <output>+1°</output></label><input type="range" id="b-sq" data-k="b.sq" data-u="°" min="-6" max="6" step="0.5" value="1"></div>
       <div class="ctl"><label for="b-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="b-err" data-k="b.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
       <label class="chk"><input type="checkbox" id="b-345" data-k="b.t345"> Lay out a 3-4-5 check at the foot of the offset</label>
+      <details class="ex" open><summary>Field exercises</summary><ol data-ex="base"></ol></details>
     </article>
 
     <article data-sec="tri" hidden>
@@ -135,6 +161,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
         <p>Height is weak when all the datums sit at about the same level. Lift one on a pole and watch the height error fall.</p>
         <label class="chk"><input type="checkbox" id="t-pole" data-k="t.pole"> Put datum C on top of a 2 m pole</label>
       </div>
+      <details class="ex" open><summary>Field exercises</summary><ol data-ex="tri"></ol></details>
     </article>
 
     <article data-sec="rad" hidden>
@@ -149,6 +176,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
       <div class="chips" data-g="r.st"><button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button></div>
       <div class="ctl"><label for="r-ang">Bearing error ± <output>0.5°</output></label><input type="range" id="r-ang" data-k="r.ang" data-u="°" min="0" max="3" step="0.25" value="0.5"></div>
       <div class="ctl"><label for="r-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="r-err" data-k="r.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
+      <details class="ex" open><summary>Field exercises</summary><ol data-ex="rad"></ol></details>
     </article>
 
     <article data-sec="lev" hidden>
@@ -159,6 +187,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
         <li>Close on a second known point to check the run. Peg B is known: RL 9.950 m.</li>
         <li>Keep backsight and foresight lengths equal. A collimation error tilts the line of sight, but over equal distances it cancels. Try the set-up close to A with the error turned up.</li>
         <li>Arithmetic check: ΣBS − ΣFS = last RL − first RL.</li>
+        <li>The short upper and lower hairs are stadia hairs: 100 × (upper − lower) gives the distance to the staff.</li>
       </ul>
       <div class="lbl">Set the level up</div>
       <div class="chips" data-g="l.set"><button data-v="mid" class="on">Between A and B (balanced)</button><button data-v="nearA">Close to A</button></div>
@@ -166,6 +195,13 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
       <div class="ctl"><label for="l-err">Staff reading error ± <output>1 mm</output></label><input type="range" id="l-err" data-k="l.err" data-u=" mm" min="0" max="3" step="0.5" value="1"></div>
       <label class="chk"><input type="checkbox" id="l-plane" data-k="l.plane" checked> Show the plane of collimation</label>
       <div class="btns"><button id="l-close">Close on peg B (foresight)</button></div>
+      <label class="chk"><input type="checkbox" id="l-self" data-k="l.self"> Read the staff yourself, through the telescope</label>
+      <div id="selfbox" hidden>
+        <div class="pick"><label for="rdin">Centre hair reads</label><input type="text" id="rdin" inputmode="decimal" placeholder="metres, e.g. 1.234" autocomplete="off"></div>
+        <div class="btns"><button id="rdchk">Check my reading</button></div>
+        <p id="rdfb" class="note"></p>
+      </div>
+      <details class="ex" open><summary>Field exercises</summary><ol data-ex="lev"></ol></details>
     </article>
 
     <article data-sec="ts" hidden>
@@ -184,17 +220,24 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed
         <div class="lbl">Receiver</div>
         <div class="chips" data-g="s.cls"><button data-v="hh">Handheld</button><button data-v="sbas">SBAS-corrected</button><button data-v="rtk" class="on">RTK with base</button></div>
       </div>
+      <details class="ex" open><summary>Field exercises</summary><ol data-ex="ts"></ol></details>
     </article>
 
     <div class="shared">
       <div class="pick"><label for="pt">Point</label><select id="pt"></select></div>
       <div id="ro" class="ro" aria-live="polite"></div>
-      <div class="btns"><button id="book" class="pri">Book this point</button><button id="bookall">Book all</button><button id="clear">Clear book</button><button id="copy">Copy as CSV</button></div>
+      <div class="btns"><button id="book" class="pri">Book this point</button><button id="bookall">Book all</button><button id="clear">Clear book</button><button id="copy">Copy as CSV</button><button id="mc">Survey it 100 times</button></div>
+      <div id="mcout" class="mcout" aria-live="polite"></div>
       <div class="opts"><label class="chk" id="plot-w"><input type="checkbox" id="plot" checked> Plot booked points (red crosses)</label><label class="chk"><input type="checkbox" id="names"> Name every point</label></div>
       <h3>Field book</h3>
       <div class="scroll"><table id="fb"></table></div>
       <p id="fbcheck"></p>
       <p class="small">Δ is the teaching view: the distance between where the book puts a point and where it really is. In the field you never see it, which is why closures and checks matter.</p>
+      <h3>Plan from the field book</h3>
+      <p class="small">Drawn only from what you booked, the way you would draw up the plan back at the site hut.</p>
+      <label class="chk"><input type="checkbox" id="ghost"> Show the true outline faintly</label>
+      <div class="sheet" id="sheet"></div>
+      <div class="btns"><button id="copysvg">Copy plan as SVG</button></div>
     </div>
   </section>
 </main>
@@ -265,7 +308,8 @@ const M={sand:new THREE.MeshLambertMaterial({color:0xffffff}),wood:lam(),iron:la
   blue:new THREE.LineBasicMaterial(),bdash:new THREE.LineDashedMaterial({dashSize:.25,gapSize:.15}),
   red:new THREE.LineBasicMaterial(),rdash:new THREE.LineDashedMaterial({dashSize:.14,gapSize:.1}),
   fill:new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}),
-  plane:new THREE.MeshBasicMaterial({transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false})};
+  plane:new THREE.MeshBasicMaterial({transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}),
+  water:new THREE.MeshBasicMaterial({transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}),wave:new THREE.LineBasicMaterial({transparent:true,opacity:.45}),dots:new THREE.PointsMaterial({size:5,sizeAttenuation:false})};
 
 const site=new THREE.Group();scene.add(site);
 const G=new THREE.Group();scene.add(G);
@@ -275,20 +319,29 @@ function solid(geo,mat,x,y,hc,rot=0,par=site){const m=new THREE.Mesh(geo,mat);m.
 const gc=document.createElement('canvas'),gtex=new THREE.CanvasTexture(gc);gtex.anisotropy=4;M.sand.map=gtex;
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(34,24),M.sand);ground.rotation.x=-Math.PI/2;ground.position.set(10,0,-5);scene.add(ground);
 let PAL={};
-function drawGround(){const S=48,W=34*S,H=24*S;gc.width=W;gc.height=H;const g=gc.getContext('2d');g.fillStyle=PAL.sand;g.fillRect(0,0,W,H);
-  for(let i=0;i<=34;i++){const X=i-7,x=i*S;g.strokeStyle=X%5?PAL.grid:PAL.grid5;g.lineWidth=X%5?1.2:2.2;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
-  for(let j=0;j<=24;j++){const Yv=17-j,y=j*S;g.strokeStyle=Yv%5?PAL.grid:PAL.grid5;g.lineWidth=Yv%5?1.2:2.2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+const WC=.2,WB={plan:[.01,.02,.05,.1,.2,.5],ht:[.001,.002,.003,.005,.01,.02]},WA=[0,.07,.13,.2,.28,.36,.46];
+let WASH=null,WSIG='';
+const rgb=h=>{const n=parseInt(String(h).replace('#',''),16)||0;return[n>>16&255,n>>8&255,n&255]};
+function drawGround(){const S0=48,W=34*S0,H=24*S0;gc.width=W;gc.height=H;const g=gc.getContext('2d');g.fillStyle=PAL.sand;g.fillRect(0,0,W,H);
+  if(S.wash&&WASH){const[r,gg,b]=rgb(PAL.red),cs=WC*S0,{nx,ny,a}=WASH;
+    for(let j=0;j<ny;j++){const y0=Math.round(j*cs),y1=Math.round((j+1)*cs);let i0=0;for(let i=1;i<=nx;i++){if(i<nx&&a[j*nx+i]==a[j*nx+i0])continue;const k=a[j*nx+i0];if(k){g.fillStyle=`rgba(${r},${gg},${b},${WA[k]})`;const x0=Math.round(i0*cs);g.fillRect(x0,y0,Math.round(i*cs)-x0,y1-y0)}i0=i}}
+    g.strokeStyle=`rgba(${r},${gg},${b},.55)`;g.lineWidth=1.6;g.beginPath();
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=a[j*nx+i];if(i<nx-1&&a[j*nx+i+1]!=k){g.moveTo((i+1)*cs,j*cs);g.lineTo((i+1)*cs,(j+1)*cs)}if(j<ny-1&&a[(j+1)*nx+i]!=k){g.moveTo(i*cs,(j+1)*cs);g.lineTo((i+1)*cs,(j+1)*cs)}}
+    g.stroke()}
+  for(let i=0;i<=34;i++){const X=i-7,x=i*S0;g.strokeStyle=X%5?PAL.grid:PAL.grid5;g.lineWidth=X%5?1.2:2.2;g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+  for(let j=0;j<=24;j++){const Yv=17-j,y=j*S0;g.strokeStyle=Yv%5?PAL.grid:PAL.grid5;g.lineWidth=Yv%5?1.2:2.2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   g.fillStyle=PAL.grid5;g.font='26px Kalam, cursive';
-  for(let X=0;X<=20;X+=5)g.fillText(X+' E',(X+7)*S+6,(17+5.5)*S);
-  for(let Yv=5;Yv<=15;Yv+=5)g.fillText(Yv+' N',(1.2)*S,(17-Yv)*S-8);
+  for(let X=0;X<=20;X+=5)g.fillText(X+' E',(X+7)*S0+6,(17+5.5)*S0);
+  for(let Yv=5;Yv<=15;Yv+=5)g.fillText(Yv+' N',(1.2)*S0,(17-Yv)*S0-8);
   gtex.needsUpdate=true}
 
 /* levelling staff texture: E-pattern, red and black metres */
-const sc=document.createElement('canvas');sc.width=64;sc.height=1536;const stex=new THREE.CanvasTexture(sc);M.staff.map=stex;
-function drawStaff(){const g=sc.getContext('2d'),k=1536/300;g.fillStyle='#f6f4ee';g.fillRect(0,0,64,1536);
-  for(let cm=0;cm<300;cm++){const y=1536-(cm+1)*k,m=Math.floor(cm/100);g.fillStyle=m%2?'#b8433a':'#262626';const c=cm%10;
-    if(c<5){g.fillRect(0,y,10,k+.5);if(c%2==0)g.fillRect(0,y,34,k+.5)}
-    if(c==0&&cm){g.font='bold 22px sans-serif';g.fillText(String((cm/10)%10),40,y+4)}}
+const sc=document.createElement('canvas');sc.width=104;sc.height=3072;const stex=new THREE.CanvasTexture(sc);stex.anisotropy=8;M.staff.map=stex;
+function drawStaff(){const g=sc.getContext('2d'),k=3072/300;g.fillStyle='#f6f4ee';g.fillRect(0,0,104,3072);
+  for(let cm=0;cm<300;cm++){const y=3072-(cm+1)*k,m=Math.floor(cm/100),c=cm%10;g.fillStyle=m%2?'#b8433a':'#232323';
+    if(c<5){g.fillRect(4,y,9,k+.6);if(c%2==0)g.fillRect(4,y,46,k+.6)}}
+  g.font='bold 34px sans-serif';g.textBaseline='bottom';
+  for(let dm=1;dm<30;dm++){g.fillStyle=Math.floor(dm/10)%2?'#b8433a':'#232323';g.fillText((dm/10).toFixed(1),54,3072-dm*10*k-1)}
   stex.needsUpdate=true}
 
 /* wreck */
@@ -320,7 +373,7 @@ function clearLabs(){for(let i=LB.length-1;i>=0;i--)if(!LB[i].perm){LB[i].el.rem
 for(const k in DAT){const d=DAT[k];mkLab(v3(d.x,d.y,d.h+.12),k,'d',1)}
 const PL={};for(const p of PTS)PL[p.id]=mkLab(v3(p.x,p.y,p.h+.12),p.id+' · '+p.n,'p',1);
 const tmp=new THREE.Vector3();
-function placeLabs(){const w=stage.clientWidth,h=stage.clientHeight;for(const o of LB){if(o.hide){o.el.style.display='none';continue}tmp.copy(o.pos).project(cam);if(tmp.z>1||tmp.z<-1||Math.abs(tmp.x)>1.2||Math.abs(tmp.y)>1.2){o.el.style.display='none';continue}o.el.style.display='';o.el.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-115%)`}}
+function placeLabs(){const w=stage.clientWidth,h=stage.clientHeight;for(const o of LB){if(o.hide){o.el.style.display='none';continue}tmp.copy(o.pos).project(cam);if(tmp.z>1||tmp.z<-1||Math.abs(tmp.x)>1.2||Math.abs(tmp.y)>1.2){o.el.style.display='none';continue}const lx=(tmp.x+1)/2*w,ly=(1-tmp.y)/2*h;if(scopeOn){const z=scopeSize();if(lx>w-z-60&&ly>VIS-z-30&&ly<VIS){o.el.style.display='none';continue}}o.el.style.display='';o.el.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-115%)`}}
 
 /* construction helpers */
 const UPV=new THREE.Vector3(0,1,0);
@@ -338,7 +391,7 @@ const cx2=(a,ra,b,rb)=>{const dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);if(d>ra+rb||d<M
 const sideOf=(a,b,s)=>(b.x-a.x)*(s.y-a.y)-(b.y-a.y)*(s.x-a.x);
 
 /* ---------- state ---------- */
-const S={m:'base',pt:'5',b:{sq:0,err:.5,t345:false},t:{pair:'AB',err:5,dsm:false,pole:false},r:{st:'A',ang:.5,err:.5},l:{set:'mid',col:0,err:1,plane:true},s:{sub:'ts',ang:3,dist:2,cls:'rtk'},plot:true,names:false};
+const S={m:'base',pt:'5',b:{sq:1,err:.5,t345:false},t:{pair:'AB',err:5,dsm:false,pole:false},r:{st:'A',ang:.5,err:.5},l:{set:'mid',col:0,err:1,plane:true,self:false},s:{sub:'ts',ang:3,dist:2,cls:'rtk'},plot:true,names:false,wash:true,uw:false,quiz:0};
 const BK={base:[],tri:[],dsm:[],rad:[],lev:[],ts:[],gnss:[]};
 const key=()=>S.m=='tri'?(S.t.dsm?'dsm':'tri'):S.m=='ts'?S.s.sub:S.m;
 const anim={p:1};
@@ -421,17 +474,18 @@ function bookRad(P){const St=DAT[S.r.st],b=rnd(brg(St,P)+gs()*S.r.ang,.1),d=rnd(
 const LS={mid:{x:10,y:-3.5},nearA:{x:1.6,y:-2.2}},HI=1.45;
 const ldist=(x,y)=>{const L=LS[S.l.set];return hyp(x-L.x,y-L.y)};
 const rd=(x,y,h,noise)=>HI-h+ldist(x,y)*S.l.col*1e-4+(noise?gs()*S.l.err/1000:0);
-function staff(x,y,h,az){solid(new THREE.BoxGeometry(.06,3,.06),M.staff,x,y,h+1.5,az,G)}
+function staff(x,y,h){const L=LS[S.l.set];solid(new THREE.BoxGeometry(.1,3,.035),M.staff,x,y,h+1.5,Math.atan2(L.x-x,-(L.y-y)),G)}
 function bLev(p){const P=Pt(S.pt),L=LS[S.l.set],A=DAT.A,az=Math.atan2(P.y-L.y,P.x-L.x);
   tripod(L.x,L.y,HI-.1);
   solid(new THREE.BoxGeometry(.42,.1,.12),M.kit,L.x,L.y,HI,az,G);solid(new THREE.CylinderGeometry(.08,.09,.05,10),M.kit,L.x,L.y,HI-.08,0,G);
-  staff(P.x,P.y,P.h,az+Math.PI/2);staff(A.x,A.y,A.h,Math.atan2(A.y-L.y,A.x-L.x)+Math.PI/2);
+  staff(P.x,P.y,P.h);staff(A.x,A.y,A.h);
   const o=v3(L.x,L.y,HI),rI=rd(P.x,P.y,P.h),rB=rd(A.x,A.y,A.h),tI=v3(P.x,P.y,P.h+rI),tB=v3(A.x,A.y,A.h+rB);
   line([o,o.clone().lerp(tI,p)],M.bdash);line([o,o.clone().lerp(tB,p)],M.bdash);
-  lab(tI.clone().add(new THREE.Vector3(0,.12,0)),'IS '+f3(rI),'m');lab(tB.clone().add(new THREE.Vector3(0,.12,0)),'BS '+f3(rB),'m');
+  lab(tI.clone().add(new THREE.Vector3(0,.12,0)),'IS '+(S.l.self?'?':f3(rI)),'m');lab(tB.clone().add(new THREE.Vector3(0,.12,0)),'BS '+f3(rB),'m');
   if(S.l.plane){const m=flat(new THREE.PlaneGeometry(34,24),M.plane,HI);m.position.x=10;m.position.z=-5}
   const hpc=10+rB,dA=ldist(A.x,A.y),dB=ldist(DAT.B.x,DAT.B.y),bal=Math.abs(dA-dB)<.5;
-  return RO([['Backsight on A',f3(rB)],['HPC',f3(hpc)],['Staff on point',f3(rI)],['RL of point',f3(hpc-rI)+' m']],
+  const dI=ldist(P.x,P.y),hd=S.l.self;
+  return RO([['Backsight on A',f3(rB)],['HPC',f3(hpc)],['Staff on point',hd?'?':f3(rI)],['RL of point',hd?'?':f3(hpc-rI)+' m'],['Stadia upper / lower',hd?'? / ?':f3(rI+.005*dI)+' / '+f3(rI-.005*dI)],['100 × (U − L)',hd?'?':f1(dI)+' m']],
     `Backsight ${f1(dA)} m, foresight to B ${f1(dB)} m: ${bal?'balanced, so collimation error cancels at the closure.':'unbalanced, so any collimation error shows up in the closure.'}`,!bal&&S.l.col!=0)}
 function levStart(){if(BK.lev.length)return;const A=DAT.A,r=rnd(rd(A.x,A.y,A.h,1),.001);BK.lev.push({stn:'A (TBM)',bs:r,hpc:10+r,rl:10,rem:'RL 10.000 assumed'})}
 const levClosed=()=>BK.lev.some(o=>o.fs!=null);
@@ -482,18 +536,144 @@ const SPEC={
 function renderBook(){const k=key(),[h,f]=SPEC[k],rows=BK[k],last=h.length-1;
   $('#fb').innerHTML='<thead><tr>'+h.map((x,i)=>`<th${k=='lev'&&i==last?' class="l"':''}>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+
     (rows.length?rows.map(o=>'<tr>'+f(o).map((c,i)=>`<td${k=='lev'&&i==last?' class="l"':''}>${esc(c)}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${h.length}" class="empty">Nothing booked yet. Pick a point and book it.</td></tr>`)+'</tbody>';
-  $('#fbcheck').innerHTML=k=='lev'?levCheck():(k=='tri'&&rows.some(o=>o.e==null)?'“No fix”: with these readings the arcs did not meet. Re-measure.':'')}
+  $('#fbcheck').innerHTML=k=='lev'?levCheck():(k=='tri'&&rows.some(o=>o.e==null)?'“No fix”: with these readings the arcs did not meet. Re-measure.':'');drawSheet();renderEx()}
+const BOOK={base:bookBase,tri:bookTri,dsm:bookDsm,rad:bookRad,ts:bookTs,gnss:bookGn};
 function bookOne(P){const k=key();if(k=='lev'){levIS(P);return}
-  const o={base:bookBase,tri:bookTri,dsm:bookDsm,rad:bookRad,ts:bookTs,gnss:bookGn}[k](P);BK[k]=BK[k].filter(r=>r.id!=P.id);BK[k].push(o)}
+  const o=BOOK[k](P);BK[k]=BK[k].filter(r=>r.id!=P.id);BK[k].push(o)}
 function plotBook(){if(!S.plot||S.m=='lev')return;for(const o of BK[key()]){if(o.px==null)continue;const t=Pt(o.id);cross(o.px,o.py,.05,.14,M.red);line([v3(t.x,t.y,.05),v3(o.px,o.py,.05)],M.red)}}
+
+/* ---------- underwater ---------- */
+const water=new THREE.Group();scene.add(water);water.visible=false;
+{const m=new THREE.Mesh(new THREE.PlaneGeometry(34,24),M.water);m.rotation.x=-Math.PI/2;m.position.set(10,4.5,-5);water.add(m);
+ for(let j=0;j<9;j++){const p=[];for(let i=0;i<=90;i++){const x=-7+i*34/90;p.push(v3(x,-6+j*2.7+.22*Math.sin(x*.8+j*1.7),4.5))}water.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),M.wave))}}
+function applyEnv(){water.visible=S.uw;const bg=new THREE.Color(PAL.bg);if(S.uw)bg.lerp(new THREE.Color(PAL.blue),.22);scene.background=bg;scene.fog=new THREE.Fog(bg,S.uw?16:45,S.uw?75:120)}
+const UWN={base:'Under water, keep the baseline taut and clear of the timbers: currents bow long tapes, and every bow adds to the chainage.',
+  tri:'Under water, taping from datums is the standard method: it needs no right angles and copes with poor visibility.',
+  dsm:'This is what DSM is for: divers tape between datums and points, and the software does the geometry.',
+  rad:'A compass works under water, but iron on the site, that cannon included, will pull the needle.',
+  lev:'Under water there is no line of sight to a staff. Heights come from a depth gauge corrected for tide, or from DSM.',
+  ts:'Under water the total station is blind. Use it from the shore or a pole above the surface to fix datums, then tape from those.',
+  gnss:'GNSS signals do not pass through water. Fix the boat or the datum buoys, not the timbers.'};
+
+/* ---------- precision wash: expected error at every spot on the site ---------- */
+const uvec=(A,x,y)=>{const dx=x-A.x,dy=y-A.y,d=hyp(dx,dy)||1e-6;return{x:dx/d,y:dy/d,d}};
+function precAt(x,y){const k=key();
+  if(k=='base'){const st=Math.max(S.b.err/100,.001);return hyp(2.45*st,Math.abs(y)*Math.tan(Math.abs(S.b.sq)*R))}
+  if(k=='tri'){const st=Math.max(S.t.err/100,.001),u=uvec(DAT[S.t.pair[0]],x,y),v=uvec(DAT[S.t.pair[1]],x,y),det=Math.abs(u.x*v.y-u.y*v.x);return det<1e-3?9:1.73*st*Math.SQRT2/det}
+  if(k=='dsm'){const I=inv3(nrm([x,y,.3],dsmDat(),null,S.t.err/100).A);return I?1.73*Math.sqrt(I[0][0]+I[1][1]):9}
+  if(k=='rad'){const u=uvec(DAT[S.r.st],x,y);return 1.73*hyp(Math.max(S.r.err/100,.001),u.d*Math.tan(S.r.ang*R))}
+  if(k=='lev'){const L=LS[S.l.set],dd=Math.abs(hyp(x-L.x,y-L.y)-ldist(DAT.A.x,DAT.A.y));return dd*Math.abs(S.l.col)*1e-4+2.77*S.l.err/1000}
+  if(k=='ts'){const d=hyp(x-TS.x,y-TS.y);return 1.73*hyp(S.s.dist/1000,d*S.s.ang/3600*R)}
+  return 2*GC[S.s.cls].h}
+function computeWash(){const sig=key()+JSON.stringify([S.b,S.t,S.r,S.l.set,S.l.col,S.l.err,S.s]);if(sig==WSIG&&WASH)return false;WSIG=sig;
+  const nx=170,ny=120,a=new Uint8Array(nx*ny),b=key()=='lev'?WB.ht:WB.plan;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const e=precAt(-7+(i+.5)*WC,17-(j+.5)*WC);let k=0;while(k<6&&!(e<b[k]))k++;a[j*nx+i]=k}
+  WASH={nx,ny,a};return true}
+function legend(){const el=$('#legend');if(!S.wash){el.hidden=true;return}el.hidden=false;
+  const k=key(),ht=k=='lev',b=ht?WB.ht:WB.plan,u=ht?1000:100,un=ht?' mm':' cm',[r,g,bb]=rgb(PAL.red),n=i=>Math.round(b[i]*u);
+  const T={base:'Plan error, 95%: offsets from A–B',tri:`Plan error, 95%: tapes from ${S.t.pair[0]} and ${S.t.pair[1]}`,dsm:'Plan error, 95%: DSM from four datums',rad:`Plan error, 95%: radial from ${S.r.st}`,lev:'Height error, 95%: this set-up',ts:'Plan error, 95%: total station at S',gnss:'Plan error, 95%: '+GC[S.s.cls].n}[k];
+  const lb=i=>i==0?'under '+n(0)+un:i==6?'over '+n(5)+un:n(i-1)+'–'+n(i)+un;
+  const sw=i=>`<i style="background:rgba(${r},${g},${bb},${WA[i]})"></i>`,ix=[0,1,2,3,4,5,6];
+  el.innerHTML=`<b>${esc(T)}</b><div class="rows">`+ix.map(i=>`<div>${sw(i)}${lb(i)}</div>`).join('')+`</div><div class="strip">${ix.map(sw).join('')}</div><div class="ends"><span>${n(0)}${un}</span><span>${n(5)}${un}+</span></div>`}
+
+/* ---------- 100 repeat surveys: bias versus scatter ---------- */
+let MC=null;
+const sigMC=()=>key()+S.pt+JSON.stringify([S.b,S.t,S.r,S.l.set,S.l.col,S.l.err,S.s]);
+function runMC(){const P=Pt(S.pt),k=key(),v=[];
+  for(let i=0;i<100;i++){if(k=='lev'){const A=DAT.A;v.push(10+rd(A.x,A.y,A.h,1)-rd(P.x,P.y,P.h,1))}else{const o=BOOK[k](P);if(o.px!=null)v.push({x:o.px,y:o.py})}}
+  MC={sig:sigMC(),v};rebuild()}
+const pct95=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(a.length*.95))]};
+function mcText(b,s,k,ht){const F=ht?x=>f1(x*1000)+' mm':fmtD,sys=b>.5*s&&b>(ht?.0005:.002),cause={base:'the off-square right angle',lev:'the collimation error, because the backsight and this sight are different lengths'}[k];
+  return`<b>100 surveys of point ${esc(S.pt)}:</b> bias ${F(b)}, scatter ${F(s)} (95%). `+(sys?`Mostly <b>bias</b>${cause?' from '+cause:''}: every survey is pushed the same way, so repeating it does not help. Only an independent check (a 3-4-5, a closure, a second method) will catch it.`:`Mostly <b>scatter</b> from random reading errors: the surveys cluster around the truth, and averaging repeats would tighten them.`)}
+function drawMC(){const out=$('#mcout');if(!MC||MC.sig!=sigMC()||!MC.v.length){out.innerHTML='';return}
+  const P=Pt(S.pt),k=key(),v=MC.v;
+  if(k=='lev'){const m=v.reduce((s,x)=>s+x,0)/v.length;out.innerHTML=mcText(Math.abs(m-RLof(P.h)),pct95(v.map(x=>Math.abs(x-m))),k,true);return}
+  const mx=v.reduce((s,o)=>s+o.x,0)/v.length,my=v.reduce((s,o)=>s+o.y,0)/v.length;
+  G.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(v.map(o=>v3(o.x,o.y,.07))),M.dots));
+  cross(mx,my,.075,.1,M.blue);
+  let sxx=0,syy=0,sxy=0;for(const o of v){const dx=o.x-mx,dy=o.y-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}sxx/=v.length;syy/=v.length;sxy/=v.length;
+  const tr=(sxx+syy)/2,df=Math.sqrt(((sxx-syy)/2)**2+sxy**2),l1=tr+df,l2=Math.max(tr-df,0),th=Math.atan2(2*sxy,sxx-syy)/2,kk=Math.sqrt(5.991),pp=[];
+  for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,a=kk*Math.sqrt(l1)*Math.cos(t),b=kk*Math.sqrt(l2)*Math.sin(t);pp.push(v3(mx+a*Math.cos(th)-b*Math.sin(th),my+a*Math.sin(th)+b*Math.cos(th),.075))}
+  line(pp,M.red);
+  out.innerHTML=mcText(hyp(mx-P.x,my-P.y),pct95(v.map(o=>hyp(o.x-mx,o.y-my))),k,false)}
+
+/* ---------- plan sheet drawn from the field book ---------- */
+const FEAT=[[1,4,6,2,7,5,1],[1,3,2],[8,9],[10,11]];
+const MNAME={base:'Baseline and offset',tri:'Trilateration with tapes',dsm:'Trilateration in 3D (DSM)',rad:'Radial survey',lev:'Levelling: spot heights (RL, m)',ts:'Total station',gnss:'GNSS'};
+function drawSheet(){const k=key(),c=PAL,u=40,ox=36,oy=24,X=x=>+(ox+(x+1)*u).toFixed(1),Yy=y=>+(oy+(12-y)*u).toFixed(1),W=ox*2+22*u,H=oy+13*u+100;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Kalam, 'Comic Sans MS', cursive" role="img" aria-label="Site plan drawn from the field book"><rect width="${W}" height="${H}" fill="${c.paper}"/>`;
+  for(let x=-1;x<=21;x++)s+=`<line x1="${X(x)}" y1="${Yy(-1)}" x2="${X(x)}" y2="${Yy(12)}" stroke="${x%5?c.grid:c.grid5}" stroke-width="${x%5?.6:1.1}"/>`;
+  for(let y=-1;y<=12;y++)s+=`<line x1="${X(-1)}" y1="${Yy(y)}" x2="${X(21)}" y2="${Yy(y)}" stroke="${y%5?c.grid:c.grid5}" stroke-width="${y%5?.6:1.1}"/>`;
+  const pos={};
+  if(k=='lev'){for(const o of BK.lev)if(o.id){const p=Pt(o.id);pos[o.id]={x:p.x,y:p.y,t:f3(o.rl)}}}
+  else for(const o of BK[k])if(o.px!=null)pos[o.id]={x:o.px,y:o.py};
+  if($('#ghost').checked)for(const f of FEAT)s+=`<polyline points="${f.map(i=>{const p=Pt(String(i));return X(p.x)+','+Yy(p.y)}).join(' ')}" fill="none" stroke="${c.pencil}" stroke-width="1" stroke-dasharray="4 4"/>`;
+  if(k=='base')s+=`<line x1="${X(0)}" y1="${Yy(0)}" x2="${X(20)}" y2="${Yy(0)}" stroke="${c.blue}" stroke-width="1.4"/>`;
+  if(k!='lev')for(const f of FEAT)for(let i=1;i<f.length;i++){const a=pos[f[i-1]],b=pos[f[i]];if(a&&b)s+=`<line x1="${X(a.x)}" y1="${Yy(a.y)}" x2="${X(b.x)}" y2="${Yy(b.y)}" stroke="${c.ink}" stroke-width="1.8" stroke-linecap="round"/>`}
+  for(const id in pos){const p=pos[id],x=X(p.x),y=Yy(p.y);s+=`<path d="M${x-5} ${y-5}L${x+5} ${y+5}M${x-5} ${y+5}L${x+5} ${y-5}" stroke="${c.ink}" stroke-width="1.4"/><text x="${x+7}" y="${y-6}" font-size="15" fill="${p.t?c.blue:c.pencil}">${esc(p.t||id)}</text>`}
+  for(const d in DAT){const p=DAT[d],x=X(p.x),y=Yy(p.y);s+=`<path d="M${x} ${y-8}L${x+7} ${y+5}L${x-7} ${y+5}Z" fill="none" stroke="${c.red}" stroke-width="1.6"/><text x="${x+9}" y="${y+18}" font-size="17" font-weight="700" fill="${c.red}">${d}</text>`}
+  const nx=X(20.3),ny=Yy(11.1);s+=`<path d="M${nx} ${ny-26}L${nx+8} ${ny}L${nx} ${ny-7}L${nx-8} ${ny}Z" fill="${c.ink}"/><text x="${nx}" y="${ny-31}" font-size="18" text-anchor="middle" fill="${c.ink}">N</text>`;
+  const by=oy+13*u+36,bx=X(0);for(let i=0;i<5;i++)s+=`<rect x="${bx+i*u}" y="${by}" width="${u}" height="8" fill="${i%2?c.paper:c.ink}" stroke="${c.ink}" stroke-width="1"/>`;
+  for(let i=0;i<=5;i++)s+=`<text x="${bx+i*u}" y="${by+28}" font-size="15" text-anchor="middle" fill="${c.ink}">${i}</text>`;
+  s+=`<text x="${bx+5*u+14}" y="${by+10}" font-size="15" fill="${c.ink}">metres</text>`;
+  const tw=410,tx=W-ox-tw,ty=oy+13*u+14;
+  s+=`<rect x="${tx}" y="${ty}" width="${tw}" height="76" fill="none" stroke="${c.ink}" stroke-width="1.4"/><text x="${tx+12}" y="${ty+26}" font-size="21" font-weight="700" fill="${c.ink}">Wreck site plan</text><text x="${tx+12}" y="${ty+47}" font-size="16" fill="${c.ink}">${esc(MNAME[k])}</text><text x="${tx+12}" y="${ty+66}" font-size="14" fill="${c.pencil}">Local grid · datum A, RL 10.000 assumed · from the field book</text>`;
+  if(!Object.keys(pos).length)s+=`<text x="${W/2}" y="${Yy(5.5)}" font-size="22" text-anchor="middle" fill="${c.pencil}">Book some points and the plan draws itself here</text>`;
+  $('#sheet').innerHTML=s+'</svg>'}
+
+/* ---------- field exercises ---------- */
+const PAIRS=['AB','AD','BC','CD','AC','BD'];
+const gam=(P,pr)=>{const A=DAT[pr[0]],B=DAT[pr[1]],a={x:A.x-P.x,y:A.y-P.y},b={x:B.x-P.x,y:B.y-P.y};return Math.acos((a.x*b.x+a.y*b.y)/(hyp(a.x,a.y)*hyp(b.x,b.y)))/R};
+const bestPair=P=>PAIRS.reduce((w,p)=>Math.abs(gam(P,p)-90)<Math.abs(gam(P,w)-90)?p:w,'AB');
+const dsmSz=P=>{const I=inv3(nrm([P.x,P.y,P.h],dsmDat(),null,S.t.err/100).A);return I?Math.sqrt(I[2][2]):9};
+const radLat=id=>{const P=Pt(id),St=DAT[S.r.st];return hyp(P.x-St.x,P.y-St.y)*Math.tan(S.r.ang*R)};
+const row=(k,id)=>BK[k].find(o=>o.id==id),levC=()=>BK.lev.find(o=>o.fs!=null);
+const CANL=hyp(Pt('8').x-Pt('9').x,Pt('8').y-Pt('9').y),d2=hyp(Pt('2').x,Pt('2').y);
+const EX={
+ base:[
+  {q:'Book the four frame heads (points 4–7) with the right angle at least 2° out. Which plots worst?',ok:()=>Math.abs(S.b.sq)>=2&&['4','5','6','7'].every(i=>row('base',i)),a:()=>{const w=['4','5','6','7'].map(i=>row('base',i)).sort((a,b)=>b.e-a.e)[0];return`Point ${w.id}, ${fmtD(w.e)} out. It has the longest offset, and an off-square offset errs by offset × tan θ.`}},
+  {q:'Prove an offset is square: lay out the 3-4-5 check, then bring the right angle back until the diagonal reads 5.00.',ok:()=>S.b.t345&&S.b.sq==0,a:()=>'Square. On site, hold 5 m of tape as the diagonal and swing the offset tape until its 4 m mark meets it.'},
+  {q:'Book the cannon muzzle (8) and cascabel (9) and get the plotted length of the gun within 2 cm.',ok:()=>{const a=row('base','8'),b=row('base','9');return!!(a&&b&&Math.abs(hyp(a.px-b.px,a.py-b.py)-CANL)<.02)},a:()=>{const a=row('base','8'),b=row('base','9');return`Plotted ${f2(hyp(a.px-b.px,a.py-b.py))} m against a true ${f2(CANL)} m.`}}],
+ tri:[
+  {q:'Find the pair of datums that gives the strongest fix on the anchor ring (point 10).',ok:()=>!S.t.dsm&&S.pt=='10'&&S.t.pair==bestPair(Pt('10')),a:()=>`${S.t.pair[0]} and ${S.t.pair[1]}: the arcs cross at ${Math.round(gam(Pt('10'),S.t.pair))}°, nearest a right angle.`},
+  {q:'Make a bad fix on purpose: find a point and pair where the arcs cross at less than 25°.',ok:()=>!S.t.dsm&&gam(Pt(S.pt),S.t.pair)<25,a:()=>'See how the shaded error shape stretches along the arcs. Points near the line joining two datums are always weak from that pair.'},
+  {q:'In DSM, get the expected height error on the cannon cascabel (point 9) under 5 cm. You will need a datum off the seabed and careful taping.',ok:()=>S.t.dsm&&S.pt=='9'&&dsmSz(Pt('9'))<.05,a:()=>'Lifting a datum gives the tapes a vertical slope, so the geometry fixes the height instead of the depth gauge alone.'}],
+ rad:[
+  {q:'From station A, keep the sternpost (point 2) within 10 cm sideways. How small must the bearing error be?',ok:()=>S.r.st=='A'&&S.pt=='2'&&S.r.ang>0&&radLat('2')<=.1,a:()=>`± ${S.r.ang}° or better. At ${f1(d2)} m, every 0.1° is ${f1(d2*Math.tan(.1*R)*100)} cm sideways.`},
+  {q:'With a 1° bearing error, choose the station that keeps both anchor points (10 and 11) within 12 cm sideways.',ok:()=>S.r.ang>=1&&radLat('10')<.12&&radLat('11')<.12,a:()=>`Station ${S.r.st}, the closest. Sideways error grows with distance.`},
+  {q:'Book all 12 points from one station with every point within 10 cm of the truth.',ok:()=>BK.rad.length==12&&BK.rad.every(o=>o.e<.1)&&new Set(BK.rad.map(o=>o.st)).size==1,a:()=>'Done. With the precision wash on, you can see where that station stops being good enough.'}],
+ lev:[
+  {q:'Turn on “read the staff yourself” and get three readings right.',ok:()=>S.quiz>=3,a:()=>'Read the decimetre number just below the centre hair, count the centimetre blocks up, then estimate the millimetres.'},
+  {q:'Set the collimation error to 8 mm per 10 m or more, book a run from the balanced set-up and close it under 3 mm.',ok:()=>{const c=levC();return!!(c&&Math.abs(S.l.col)>=8&&S.l.set=='mid'&&Math.abs(c.e)<3)},a:()=>'The tilt adds the same amount to the backsight and the foresight, so it cancels.'},
+  {q:'Now close a run from the set-up close to A, with the same error. What happens?',ok:()=>{const c=levC();return!!(c&&Math.abs(S.l.col)>=8&&S.l.set=='nearA')},a:()=>`Misclosure ${f1(levC().e)} mm. The backsight is short and the foresight long, so the tilt no longer cancels: the error is about tilt × (foresight length − backsight length).`}],
+ ts:[
+  {q:'Book every point with the total station. Is any more than 5 mm out?',ok:()=>BK.ts.length>=12,a:()=>`Worst: ${f1(Math.max(...BK.ts.map(o=>o.e))*1000)} mm. Millimetres, as long as the station and the backsight are right.`},
+  {q:'Which GNSS receiver can plot the frame heads (4–7) to within 5 cm? Book them to find out.',ok:()=>['4','5','6','7'].every(i=>{const o=row('gnss',i);return o&&o.e<.05}),a:()=>'Only RTK. Handheld and SBAS fixes are for finding the site, not drawing it.'},
+  {q:'Put the site under water. Does either tool still work?',ok:()=>S.uw,a:()=>'Neither. Water stops light and radio. Fix the datums from the surface, then survey the site from them with tapes or DSM.'}]};
+const DONE={};
+function renderEx(){const L=EX[S.m],ol=document.querySelector(`[data-ex="${S.m}"]`);
+  L.forEach((e,i)=>{const id=S.m+i;if(DONE[id]==null){try{if(e.ok())DONE[id]=e.a()}catch(err){}}});
+  if(ol)ol.innerHTML=L.map((e,i)=>{const d=DONE[S.m+i];return`<li class="${d!=null?'done':''}"><span class="tk">${d!=null?'✓':'○'}</span><span>${e.q}</span>${d!=null?`<div class="ans">${d}</div>`:''}</li>`}).join('')}
+
+/* ---------- telescope view ---------- */
+const scam=new THREE.PerspectiveCamera(1.6,1,.05,300),scopeEl=$('#scope');let scopeOn=false;
+const scopeSize=()=>Math.round(Math.min(210,Math.max(120,stage.clientWidth*.3)));
+function drawScope(){scopeOn=S.m=='lev'||(S.m=='ts'&&S.s.sub=='ts');scopeEl.hidden=!scopeOn;stage.style.setProperty('--s',(scopeOn?scopeSize():0)+'px');if(!scopeOn)return;
+  scam.fov=S.m=='lev'?1.6:1.2;scam.updateProjectionMatrix();
+  const z=scopeSize(),c=z/2,r=c-2,so=Math.tan(.005)/Math.tan(scam.fov*R/2)*r,st=S.m=='lev';
+  scopeEl.innerHTML=`<div class="cap">Through the telescope</div><svg viewBox="0 0 ${z} ${z}" aria-hidden="true"><path style="fill:var(--bg)" fill-rule="evenodd" d="M0 0H${z}V${z}H0Z M${c-r} ${c}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z"/><circle cx="${c}" cy="${c}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="3"/><g style="stroke:var(--ink)" stroke-width="1"><line x1="${c-r}" y1="${c}" x2="${c+r}" y2="${c}"/><line x1="${c}" y1="${c-r}" x2="${c}" y2="${c+r}"/>${st?`<line x1="${c-r*.22}" y1="${c-so}" x2="${c+r*.22}" y2="${c-so}"/><line x1="${c-r*.22}" y1="${c+so}" x2="${c+r*.22}" y2="${c+so}"/>`:''}</g></svg>`}
+function aimScope(){const P=Pt(S.pt);let e,t;
+  if(S.m=='lev'){const L=LS[S.l.set];e=v3(L.x,L.y,HI);t=v3(P.x,P.y,P.h+rd(P.x,P.y,P.h))}else{e=v3(TS.x,TS.y,hi);t=v3(P.x,P.y,P.h+ht)}
+  const d=t.clone().sub(e).normalize();scam.position.copy(e).addScaledVector(d,.32);scam.lookAt(t)}
 
 /* ---------- rebuild ---------- */
 const BUILD={base:bBase,tri:bTri,rad:bRad,lev:bLev,ts:bTs};
-function rebuild(){clearG();const P=Pt(S.pt);selRing.position.copy(v3(P.x,P.y,P.h+.006));
-  $('#ro').innerHTML=BUILD[S.m](anim.p);plotBook();for(const p of PTS)PL[p.id].hide=!(S.names||p.id==S.pt)}
+function rebuild(){clearG();const P=Pt(S.pt),k=key();selRing.position.copy(v3(P.x,P.y,P.h+.006));
+  let h=BUILD[S.m](anim.p);if(S.uw&&UWN[k])h+=`<p class="note${['lev','ts','gnss'].includes(k)?' warn':''}">${UWN[k]}</p>`;
+  $('#ro').innerHTML=h;plotBook();drawMC();for(const p of PTS)PL[p.id].hide=!(S.names||p.id==S.pt)}
 function vis(){$('#dsm-extra').hidden=!S.t.dsm;$('#ts-box').hidden=S.s.sub!='ts';$('#gnss-box').hidden=S.s.sub!='gnss';$('#plot-w').style.display=S.m=='lev'?'none':'';
-  $('#book').textContent=S.m=='lev'?'Book intermediate sight':'Book this point'}
-function refresh(){vis();rebuild();renderBook()}
+  $('#book').textContent=S.m=='lev'?'Book intermediate sight':'Book this point';$('#selfbox').hidden=!S.l.self;drawScope()}
+function refresh(){vis();if(S.wash&&computeWash())drawGround();legend();rebuild();renderBook()}
 function setPt(id){S.pt=id;$('#pt').value=id;anim.p=RM?1:0;rebuild()}
 
 /* ---------- controls ---------- */
@@ -515,11 +695,21 @@ $('#l-close').addEventListener('click',()=>{levClose();renderBook()});
 $('#copy').addEventListener('click',async()=>{const k=key(),[h,f]=SPEC[k],q=c=>{c=String(c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
   const csv=[h,...BK[k].map(f)].map(r=>r.map(q).join(',')).join('\n'),b=$('#copy');
   try{await navigator.clipboard.writeText(csv);b.textContent='Copied'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy as CSV',1600)});
+$('#copysvg').addEventListener('click',async()=>{const b=$('#copysvg');try{await navigator.clipboard.writeText($('#sheet').innerHTML);b.textContent='Copied'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy plan as SVG',1600)});
+$('#mc').addEventListener('click',runMC);
+$('#ghost').addEventListener('change',drawSheet);
+$('#vwash').addEventListener('click',e=>{S.wash=!S.wash;const b=e.currentTarget;b.classList.toggle('on',S.wash);b.setAttribute('aria-pressed',S.wash);if(S.wash)computeWash();drawGround();legend()});
+$('#vwater').addEventListener('click',e=>{S.uw=!S.uw;const b=e.currentTarget;b.classList.toggle('on',S.uw);b.setAttribute('aria-pressed',S.uw);applyEnv();rebuild();renderEx()});
+const checkRead=()=>{const v=parseFloat(String($('#rdin').value).replace(',','.')),P=Pt(S.pt),r=rd(P.x,P.y,P.h),fb=$('#rdfb');
+  if(isNaN(v)){fb.textContent='Type the reading in metres, for example 1.234.';return}const d=Math.abs(v-r)*1000;
+  if(d<=2.5){S.quiz++;fb.textContent=`Yes: the staff reads ${f3(r)}. ${S.quiz} right so far. Pick another point and read again.`}else fb.textContent=`Not quite: you read ${f3(v)}, the staff reads ${f3(r)} (${f1(d)} mm out). Find the decimetre number just below the hair, then count the centimetre blocks up from it.`;renderEx()};
+$('#rdchk').addEventListener('click',checkRead);
+$('#rdin').addEventListener('keydown',e=>{if(e.key=='Enter')checkRead()});
 
 /* ---------- views ---------- */
 let tw=null;
 function fly(p,t){const p0=cam.position.clone(),t0=ctl.target.clone(),T=RM?0:800,s=performance.now();tw=now=>{const k=T?Math.min(1,(now-s)/T):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(p0,p,e);ctl.target.lerpVectors(t0,t,e);if(k>=1)tw=null}}
-const vbtn=id=>$$('.views button').forEach(b=>b.classList.toggle('on',b.id==id));
+const vbtn=id=>$$('.views button:not(.tog)').forEach(b=>b.classList.toggle('on',b.id==id));
 $('#vplan').addEventListener('click',()=>{const t=Math.tan(19*R),d=Math.max(13/t,15/(t*cam.aspect));fly(new THREE.Vector3(10,d,-5.49),new THREE.Vector3(10,0,-5.5));vbtn('vplan')});
 $('#v3d').addEventListener('click',()=>{fly(HOME.p.clone(),HOME.t.clone());vbtn('v3d')});
 $('#vreset').addEventListener('click',()=>{fly(HOME.p.clone(),HOME.t.clone());vbtn('v3d')});
@@ -532,21 +722,26 @@ cv.addEventListener('pointerup',e=>{if(down&&hyp(e.clientX-down[0],e.clientY-dow
 cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!e.buttons)cv.style.cursor=pick(e)?'pointer':'grab'});
 
 /* ---------- theme ---------- */
-const VARS=['bg','ink','pencil','blue','red','tape','sand','wood','iron','stone','grid','grid5','kit','cap'];
+const VARS=['paper','bg','ink','pencil','blue','red','tape','sand','wood','iron','stone','grid','grid5','kit','cap'];
 function theme(){const cs=getComputedStyle(document.documentElement);for(const v of VARS)PAL[v]=cs.getPropertyValue('--'+v).trim()||'#888888';
   scene.background=new THREE.Color(PAL.bg);scene.fog=new THREE.Fog(PAL.bg,45,120);
   M.wood.color.set(PAL.wood);M.iron.color.set(PAL.iron);M.stone.color.set(PAL.stone);M.peg.color.set(PAL.wood);M.cap.color.set(PAL.cap);M.kit.color.set(PAL.kit);M.tape.color.set(PAL.tape);
   M.edge.color.set(PAL.ink);M.pen.color.set(PAL.pencil);M.dash.color.set(PAL.pencil);M.blue.color.set(PAL.blue);M.bdash.color.set(PAL.blue);
   M.red.color.set(PAL.red);M.rdash.color.set(PAL.red);M.fill.color.set(PAL.red);M.plane.color.set(PAL.blue);M.pt.color.set(PAL.blue);M.sel.color.set(PAL.red);
-  drawGround();drawStaff()}
+  M.water.color.set(PAL.blue);M.wave.color.set(PAL.blue);M.dots.color.set(PAL.red);
+  drawGround();drawStaff();applyEnv();drawSheet();legend()}
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawGround);
 
 /* ---------- size and loop ---------- */
-const sizer=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});sizer.observe(stage);
+let VIS=0;function updVis(){const t=stage.getBoundingClientRect().top,h=stage.clientHeight;VIS=Math.max(80,Math.min(h,innerHeight-Math.max(0,t)));stage.style.setProperty('--vis',VIS+'px')}
+addEventListener('scroll',updVis,{passive:true});addEventListener('resize',updVis);
+const sizer=new ResizeObserver(()=>{updVis();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();drawScope()});sizer.observe(stage);
 let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(tw)tw(now);if(anim.p<1){anim.p=Math.min(1,anim.p+dt/.7);rebuild()}ctl.update();ren.render(scene,cam);placeLabs()}
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(tw)tw(now);if(anim.p<1){anim.p=Math.min(1,anim.p+dt/.7);rebuild()}ctl.update();ren.render(scene,cam);
+  if(scopeOn){aimScope();const w=stage.clientWidth,h=stage.clientHeight,z=scopeSize();ren.setScissorTest(true);const y0=h-VIS+12;ren.setViewport(w-z-12,y0,z,z);ren.setScissor(w-z-12,y0,z,z);ren.render(scene,scam);ren.setScissorTest(false);ren.setViewport(0,0,w,h)}
+  placeLabs()}
 theme();
 const start=Object.keys(HASH).find(k=>'#'+HASH[k]==location.hash);
 if(start)setMode(start);else refresh();
