@@ -8,241 +8,461 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm field-school notebook; patient, exact, unhurried
-   IDEA: a surveyor's field book open beside a model of the site
-   PICTURE: a rotatable site on graph paper, with tapes, plumb lines and pencil arcs drawn as you measure
-   COLOUR and TYPE: drafting-paper white, graphite, field-book blue ink, red-pencil checks, fibreglass-tape mustard; Kalam hand with Atkinson Hyperlegible
-   LAYOUT: model left and sticky, ruled notebook page right; stacks model above page on narrow screens */
-:root{color-scheme:light;--bg:#f1efe8;--paper:#fbfaf6;--ink:#2d3035;--pencil:#6c7075;--rule:#e0e4e9;--blue:#2f5c8f;--red:#bb4a3f;--tape:#d3a13a;--sand:#f3f1ea;--wood:#cfbb9a;--iron:#8f8d89;--stone:#c4bdb0;--grid:#d3dae0;--grid5:#9eabb7;--kit:#a9b7b0;--cap:#bb4a3f}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b2026;--paper:#20262d;--ink:#e3e0d7;--pencil:#a1a6ab;--rule:#2d353e;--blue:#8fb5de;--red:#e48a7d;--tape:#d8b25a;--sand:#232a32;--wood:#75695a;--iron:#5f6268;--stone:#5f6266;--grid:#323c46;--grid5:#556574;--kit:#6f8279;--cap:#e48a7d}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b2026;--paper:#20262d;--ink:#e3e0d7;--pencil:#a1a6ab;--rule:#2d353e;--blue:#8fb5de;--red:#e48a7d;--tape:#d8b25a;--sand:#232a32;--wood:#75695a;--iron:#5f6268;--stone:#5f6266;--grid:#323c46;--grid5:#556574;--kit:#6f8279;--cap:#e48a7d}
+/* VOICE: a calm day of field school on a beach at low water; patient, practical, a little wry
+   IDEA: the surveyor's field book and the site itself, side by side, with the tide as the only clock
+   PICTURE: a wreck on a gently sloping beach drawn in pencil, tapes and plumb bobs in place, the sea creeping in
+   COLOUR and TYPE: drafting-paper white, graphite, field-book blue ink, red-pencil checks, fibreglass-tape mustard, a grey-blue sea; Kalam hand with Atkinson Hyperlegible
+   LAYOUT: site fills the left, the notebook on the right scrolls with briefing, measuring and plan; stacks on phones */
+:root{color-scheme:light;--bg:#f1efe8;--paper:#fbfaf5;--ink:#2c2f34;--pencil:#6a6e73;--rule:#e1e5ea;--blue:#2d5a8c;--red:#b9483d;--tape:#d6a336;--sand:#f3f0e7;--sand2:#ebe5d6;--wood:#cdb795;--iron:#8d8b87;--stone:#c2bbad;--grid:#d4dbe1;--grid5:#9aa8b5;--kit:#a8b6ae;--cap:#b9483d;--sky:#cad8e0;--sea:#7fa4b8;--dune:#e6dfcf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1f25;--paper:#20262d;--ink:#e4e1d8;--pencil:#a2a7ac;--rule:#2c343d;--blue:#8fb5de;--red:#e48a7d;--tape:#d8b25a;--sand:#242b33;--sand2:#29313a;--wood:#7a6c5b;--iron:#61646b;--stone:#5f6266;--grid:#333d47;--grid5:#566676;--kit:#6f8279;--cap:#e48a7d;--sky:#0d1217;--sea:#34566a;--dune:#2b323a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1f25;--paper:#20262d;--ink:#e4e1d8;--pencil:#a2a7ac;--rule:#2c343d;--blue:#8fb5de;--red:#e48a7d;--tape:#d8b25a;--sand:#242b33;--sand2:#29313a;--wood:#7a6c5b;--iron:#61646b;--stone:#5f6266;--grid:#333d47;--grid5:#566676;--kit:#6f8279;--cap:#e48a7d;--sky:#0d1217;--sea:#34566a;--dune:#2b323a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Kalam,'Comic Sans MS',cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4.4vw,48px);margin-top:2px}
-h2{font-size:32px;margin-bottom:10px}
-h3{font-size:22px;margin:26px 0 6px}
-.top{padding:22px max(4vw,16px) 6px}
-.brand{font-size:14px;color:var(--pencil)}
-.sub{max-width:70ch;margin:6px 0 0;color:var(--pencil)}
-.tabs{display:flex;gap:4px;padding:12px max(4vw,16px) 0;border-bottom:1.5px solid var(--ink);overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;font:700 17px Kalam,cursive;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;padding:8px 14px 4px;min-height:44px;cursor:pointer;position:relative;top:1.5px;opacity:.62}
-.tabs button.on{background:var(--paper);opacity:1}
-.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
-.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;touch-action:none;border-right:1.5px solid var(--ink);background:var(--bg)}
+h1,h2,h3{font-family:Kalam,'Comic Sans MS',cursive;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:32px;margin:0 0 8px}
+h3{font-size:22px;margin:26px 0 8px}
+p{max-width:66ch}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 28px;padding:10px max(3vw,16px) 8px;border-bottom:1.5px solid var(--ink)}
+.ttl{flex:1 1 420px}
+.brand{font-size:13px;color:var(--pencil)}
+h1{font-size:clamp(28px,3vw,40px);margin-top:2px}
+.ttl p{margin:4px 0 0;color:var(--pencil);font-size:15px}
+.sw{display:flex;gap:4px 20px;flex-wrap:wrap}
+.toggle{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+.toggle input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:99px;border:1.5px solid var(--ink);background:var(--paper);position:relative;cursor:pointer;flex:none;margin:0}
+.toggle input::after{content:'';position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.toggle input:checked{background:var(--blue);border-color:var(--blue)}
+.toggle input:checked::after{transform:translateX(18px);background:var(--paper)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(360px,1fr);height:calc(100vh - var(--hd,120px));height:calc(100dvh - var(--hd,120px))}
+.stage{position:relative;overflow:hidden;touch-action:none;border-right:1.5px solid var(--ink);min-height:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
 #labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .lab{position:absolute;left:0;top:0;font:15px/1.1 Kalam,cursive;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:2px 5px;border-radius:4px;white-space:nowrap}
 .lab.d{font-weight:700;font-size:19px;color:var(--red)}
-.lab.m{color:var(--blue)}
-.lab.e{color:var(--red);font-weight:700}
-.lab.s{font-size:13px;color:var(--pencil);background:none}
-.lab.p{font-size:14px}
-.hint{position:absolute;top:10px;left:12px;right:12px;font:15px Kalam,cursive;color:var(--pencil);pointer-events:none}
-.views{position:absolute;left:12px;bottom:12px;display:flex;gap:6px}
-.views button,.btns button{font:15px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.lab.m{color:var(--blue)}.lab.e{color:var(--red);font-weight:700}
+.lab.s{font-size:13px;color:var(--pencil);background:none}.lab.p{font-size:14px}
+.panel{position:absolute;z-index:3;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1.5px solid var(--ink);border-radius:10px}
+.clock{top:10px;left:10px;padding:8px 12px 10px;width:236px;font-size:13px;line-height:1.35}
+.clock .now{font:700 26px/1 Kalam,cursive}
+.clock .lw{color:var(--pencil);margin-left:6px}
+.clock svg{display:block;width:100%;height:44px;margin:4px 0}
+.clock button{font:13px 'Atkinson Hyperlegible',sans-serif;margin-top:6px;min-height:34px;padding:4px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.legend{top:10px;right:10px;padding:8px 10px;font-size:13px;line-height:1.35;max-width:205px;pointer-events:none}
+.legend b{display:block;font:700 15px/1.1 Kalam,cursive;margin-bottom:4px}
+.legend i{display:inline-block;width:18px;height:11px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);vertical-align:-1px;margin-right:6px}
+.legend .strip,.legend .ends{display:none}
+.inst{right:10px;bottom:10px;width:var(--iw,300px);padding:6px 8px 8px;background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.inst.scope{background:transparent;border-color:transparent}.inst.scope .cap{background:color-mix(in srgb,var(--paper) 85%,transparent);border-radius:6px;padding:0 6px;display:inline-block}
+.inst .cap{font:15px Kalam,cursive;color:var(--pencil);margin:0 2px 4px}
+#loupe{display:block;width:100%}
+#scopebox{position:relative;margin:0 auto}
+#scopebox svg{position:absolute;inset:0;width:100%;height:100%}
+.gcard{background:#1d2a25;color:#cfe7d6;border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.gcard b{color:#fff}.gcard .row{display:flex;justify-content:space-between;gap:10px}
+.views{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - var(--iw,300px) - 40px)}
+.views button{font:15px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:8px 13px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
 .views button.on{background:var(--ink);color:var(--paper)}
-.page{padding:26px clamp(18px,3vw,40px) 40px clamp(34px,4vw,58px);background-color:var(--paper);background-image:linear-gradient(to right,transparent 22px,color-mix(in srgb,var(--red) 32%,transparent) 22px 23.5px,transparent 23.5px),repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);min-height:100vh}
-.page p{max-width:66ch}
-.tips{padding-left:20px;margin:10px 0 16px}.tips li{margin:4px 0}
-.eq{font:19px/1.5 Kalam,cursive;color:var(--blue)}
+.views button.tog.on{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.hint{position:absolute;left:12px;bottom:62px;z-index:2;font:14px Kalam,cursive;color:var(--pencil);pointer-events:none;max-width:calc(100% - var(--iw,300px) - 40px)}
+.welcome{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.welcome[hidden]{display:none}
+.wcard{max-width:470px;background:var(--paper);border:1.5px solid var(--ink);border-radius:14px;padding:22px 24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);max-height:100%;overflow:auto}
+.wcard h2{font-size:34px}
+.book{overflow-y:auto;min-height:0;background-color:var(--paper);background-image:linear-gradient(to right,transparent 20px,color-mix(in srgb,var(--red) 30%,transparent) 20px 21.5px,transparent 21.5px),repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);background-attachment:local}
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 16px 0 30px;border-bottom:1.5px solid var(--ink)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;font:700 16px Kalam,cursive;background:transparent;color:var(--ink);border:1.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;padding:7px 12px 3px;min-height:42px;cursor:pointer;opacity:.55}
+.tabs button.on{opacity:1;background:color-mix(in srgb,var(--tape) 22%,var(--paper))}
+.subs{display:flex;gap:4px;border-top:1.5px solid var(--ink);padding:2px 0}
+.subs button{font:17px Kalam,cursive;border:0;background:none;border-bottom:3px solid transparent;min-height:42px;padding:4px 10px;color:var(--pencil);cursor:pointer}
+.subs button.on{color:var(--ink);border-bottom-color:var(--red)}
+.pane{padding:20px clamp(16px,2.6vw,34px) 44px clamp(34px,3.6vw,54px)}
+.lede{font-size:18px;line-height:1.5}
+.dg{display:block;width:100%;max-width:440px;height:auto;margin:14px 0 6px;color:var(--ink)}
+.dg .pen{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dg .thin{fill:none;stroke:currentColor;stroke-width:1;opacity:.6}
+.dg .tp{fill:none;stroke:var(--tape);stroke-width:4;stroke-linecap:round}
+.dg .bl{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5 4}
+.dg .rd{fill:none;stroke:var(--red);stroke-width:1.5}
+.dg .dot{fill:var(--blue)}.dg .dt{fill:var(--red)}
+.dg text{font:15px Kalam,cursive;fill:currentColor}.dg .tb{fill:var(--blue)}.dg .tr{fill:var(--red)}
+.cap2{font-size:14px;color:var(--pencil);margin:0 0 10px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;margin:8px 0}
+ol.steps li::before{content:counter(s);font:700 17px/26px Kalam,cursive;width:26px;height:26px;border:1.5px solid var(--ink);border-radius:50%;text-align:center}
+.kit{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.kit span{font-size:14px;border:1.5px dashed var(--pencil);border-radius:999px;padding:3px 10px}
+ul.watch{list-style:none;padding:0;margin:8px 0}
+ul.watch li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;margin:6px 0}
+ul.watch li::before{content:'✗';color:var(--red);font:700 17px/1.4 Kalam,cursive}
+.go{margin-top:18px}
 .ctl{margin:12px 0}
 .ctl label{display:flex;justify-content:space-between;gap:10px;font-size:15px}
 .ctl output{font-family:Kalam,cursive;font-size:17px;color:var(--blue);white-space:nowrap}
 input[type=range]{width:100%;min-height:36px;accent-color:var(--blue)}
+.ends2{display:flex;justify-content:space-between;font-size:13px;color:var(--pencil);margin-top:-6px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chips button{font:16px Kalam,cursive;min-height:44px;padding:6px 14px;border:1.5px dashed var(--pencil);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
 .chips button.on{border-style:solid;border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
 .lbl{font-size:14px;color:var(--pencil);margin-top:12px}
-.shared{margin-top:22px;padding-top:6px;border-top:1.5px dashed var(--pencil)}
-.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin:14px 0}
-select{font:16px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
-.ro dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:4px 16px;margin:6px 0}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin:0 0 6px}
+.pick label{font:700 18px Kalam,cursive}
+select,input[type=text]{font:16px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px;padding:12px;border:1.5px solid var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 5%,transparent)}
+.reads label{display:grid;gap:4px;font-size:14px;color:var(--blue)}
+.reads input{font:20px Kalam,cursive;color:var(--blue)}
+.reads .hd{grid-column:1/-1;font-size:14px;color:var(--pencil)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.btns button,.wcard button{font:15px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.btns .pri,.wcard .pri{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.msg{font-size:15px;margin:6px 0;min-height:1.4em}.msg.bad{color:var(--red)}.msg.good{color:var(--blue)}
+.ro dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:4px 16px;margin:10px 0 6px}
 .ro dt{font-size:13px;color:var(--pencil)}
 .ro dd{margin:0;font:22px/1.2 Kalam,cursive;font-variant-numeric:tabular-nums;white-space:nowrap}
-.note{font-style:italic;color:var(--pencil);margin:6px 0}
-.note.warn{color:var(--red)}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
-.btns .pri{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-.opts{display:flex;flex-wrap:wrap;gap:0 20px}
+.note{font-style:italic;color:var(--pencil);margin:6px 0}.note.warn{color:var(--red)}
+.mcout{font-size:15px;margin:8px 0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;width:100%}
 th{font:700 16px Kalam,cursive;text-align:right;border-bottom:1.5px solid var(--ink);padding:4px 8px;white-space:nowrap}
 td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+td.hand{font:18px Kalam,cursive;color:var(--blue)}
 th:first-child,td:first-child,td.l,th.l{text-align:left}
+tr.mis td{color:var(--red)}
 td.empty{text-align:left;font-style:italic;color:var(--pencil);white-space:normal}
+.bookhd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}
 .small{font-size:14px;color:var(--pencil)}
 #fbcheck{color:var(--blue);font-size:15px}
-footer{padding:22px max(4vw,16px) 30px;font-size:14px;color:var(--pencil);border-top:1.5px solid var(--ink)}
-footer p{margin:4px 0;max-width:90ch}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:2px dashed var(--blue);outline-offset:2px}
-.legend{position:absolute;top:40px;right:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.35;max-width:200px;pointer-events:none}
-.legend b{display:block;font:700 15px/1.1 Kalam,cursive;margin-bottom:4px;white-space:normal}
-.legend i{display:inline-block;width:18px;height:11px;border:1px solid color-mix(in srgb,var(--red) 45%,transparent);vertical-align:-1px;margin-right:6px}
-.legend div{white-space:nowrap}
-#scope{position:absolute;right:12px;bottom:12px;width:var(--s,200px);height:var(--s,200px);pointer-events:none;z-index:2}
-#scope svg{position:absolute;inset:0;width:100%;height:100%}
-#scope .cap{position:absolute;bottom:100%;right:0;font:15px Kalam,cursive;color:var(--pencil);white-space:nowrap;margin-bottom:2px}
-.views{flex-wrap:wrap;max-width:calc(100% - var(--s,0px) - 36px);bottom:calc(100% - var(--vis,100%) + 12px)}
-#scope{bottom:calc(100% - var(--vis,100%) + 12px)}
-.views button.tog.on{background:var(--blue);border-color:var(--blue);color:var(--paper)}
-.ex{margin:18px 0 6px;border:1.5px dashed var(--pencil);border-radius:10px;padding:2px 14px}
+.tie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+ul.ties{list-style:none;padding:0;margin:8px 0}
+ul.ties li{margin:4px 0;font-size:15px}.ties .ok{color:var(--blue)}.ties .no{color:var(--red)}
+.ex{margin:24px 0 6px;border:1.5px dashed var(--pencil);border-radius:10px;padding:2px 14px}
 .ex summary{font:700 20px Kalam,cursive;cursor:pointer;min-height:44px;display:flex;align-items:center}
 .ex ol{list-style:none;padding:0;margin:0 0 10px}
 .ex li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 6px;margin:10px 0}
 .ex .tk{font:700 19px/1.3 Kalam,cursive;color:var(--pencil)}
 .ex li.done .tk{color:var(--blue)}
 .ex .ans{grid-column:2;color:var(--blue);font-size:15px}
-.mcout{font-size:15px;margin:8px 0;max-width:66ch}
 .sheet{border:1.5px solid var(--ink);margin-top:8px;background:var(--paper)}
 .sheet svg{display:block;width:100%;height:auto}
-input[type=text]{font:16px 'Atkinson Hyperlegible',sans-serif;min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
-@media(max-width:860px){.wrap{grid-template-columns:1fr}.stage{position:relative;height:60vh;min-height:340px;border-right:0;border-bottom:1.5px solid var(--ink)}.page{min-height:0}}
-@media(max-width:600px){table{font-size:13px}.hint{font-size:13px}.legend{top:56px;font-size:11px;padding:6px 8px;max-width:170px}.legend b{font-size:13px}.legend .rows{display:none}.legend .strip.strip{display:flex}.lng{display:none}.sht.sht{display:inline}.views button{padding:8px 11px;font-size:14px}}
-.sht{display:none}.legend .strip{display:none;gap:1px;margin-top:2px}.legend .strip i{flex:1;width:auto;margin:0;height:10px}.legend .ends{display:none;justify-content:space-between}
-@media(max-width:600px){.legend .ends{display:flex}}
+.rep{border:1.5px solid var(--ink);border-radius:10px;padding:14px 16px;margin-top:10px;background:var(--paper)}
+.rep h4{font:700 19px Kalam,cursive;margin:12px 0 4px}
+.rep ol{margin:6px 0;padding-left:20px}
+footer{padding:18px max(3vw,16px) 26px;font-size:14px;color:var(--pencil);border-top:1.5px solid var(--ink)}
+footer p{margin:4px 0;max-width:100ch}
+body.self .auto-only{display:none!important}
+body:not(.self) .self-only{display:none!important}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px dashed var(--blue);outline-offset:2px}
+@media(max-width:900px){.wrap{display:block;height:auto}.stage{height:64vh;min-height:380px;border-right:0;border-bottom:1.5px solid var(--ink)}.book{overflow:visible}.nav{padding-left:24px}}
+@media(max-width:600px){table{font-size:13px}.clock{width:168px;padding:6px 9px}.clock svg,.clock .lw,.clock .sub2{display:none}.clock .now{font-size:21px}
+ .legend{top:10px;max-width:150px;font-size:11px;padding:6px 8px}.legend b{font-size:13px}.legend .rows{display:none}.legend .strip{display:flex;gap:1px;margin-top:2px}.legend .strip i{flex:1;width:auto;margin:0;height:10px}.legend .ends{display:flex;justify-content:space-between}
+ .views button{padding:8px 10px;font-size:14px}.hint{display:none}.lng{display:none}.tie{grid-template-columns:1fr 1fr}.tie button{grid-column:1/-1}}
+.sht{display:none}@media(max-width:600px){.sht{display:inline}}
 </style>
 </head>
-<body>
-<header class="top">
-  <div class="brand">Flinders University · Maritime Archaeology Program</div>
-  <h1>Measured by hand</h1>
-  <p class="sub">Manual survey for archaeologists: baseline and offset, trilateration, radial survey and levelling, with the total station and GNSS for comparison. Pick a point on the wreck, measure it, book it, and watch the plan draw itself from your field book. The red wash on the ground shows where each method is weak.</p>
+<body class="self">
+<header class="top" id="top">
+  <div class="ttl">
+    <div class="brand">Flinders University · Maritime Archaeology Program · Field school</div>
+    <h1>Measured by hand</h1>
+    <p>Record a wreck on the beach before the tide comes back. You take the readings, you book them, you find your own mistakes.</p>
+  </div>
+  <div class="sw">
+    <label class="toggle"><input type="checkbox" id="sw-self" checked> I read the tapes myself</label>
+    <label class="toggle"><input type="checkbox" id="sw-tide" checked> Tide</label>
+  </div>
 </header>
-<nav class="tabs" id="tabs" aria-label="Survey method">
-  <button data-m="base" class="on">Baseline &amp; offset</button>
-  <button data-m="tri">Trilateration</button>
-  <button data-m="rad">Radial</button>
-  <button data-m="lev">Levelling</button>
-  <button data-m="ts">Total station &amp; GNSS</button>
-</nav>
 <main class="wrap">
-  <section class="stage" id="stage" aria-label="3D model of the site">
+  <section class="stage" id="stage" aria-label="3D model of the beach and the wreck">
     <canvas id="cv" tabindex="0"></canvas>
     <div id="labs"></div>
-    <div class="hint">Drag to orbit · scroll or pinch to zoom · tap a blue point to measure it</div>
-    <div class="views"><button id="v3d" class="on">3D</button><button id="vplan">Plan</button><button id="vreset">Reset</button><button id="vwash" class="tog on" aria-pressed="true"><span class="lng">Precision wash</span><span class="sht">Wash</span></button><button id="vwater" class="tog" aria-pressed="false">Underwater</button></div>
-    <div class="legend" id="legend"></div>
-    <div id="scope" hidden></div>
+    <div class="panel clock" id="clock" aria-live="polite"></div>
+    <div class="panel legend" id="legend"></div>
+    <div class="panel inst" id="inst"><div class="cap" id="instcap"></div><div id="instbody"></div></div>
+    <div class="hint">Drag to orbit · scroll or pinch to zoom · tap a blue point</div>
+    <div class="views"><button id="v3d" class="on">3D</button><button id="vplan">Plan</button><button id="vreset">Reset</button><button id="vwash" class="tog on" aria-pressed="true"><span class="lng">Precision wash</span><span class="sht">Wash</span></button></div>
+    <div class="welcome" id="welcome" hidden>
+      <div class="wcard" role="dialog" aria-labelledby="wt">
+        <div class="brand">Field school · Gull Point</div>
+        <h2 id="wt">10:50, the tide is falling</h2>
+        <p>The timbers of a wooden ship lie exposed on the beach. Low water is at 11:50. From early afternoon the sea comes back, seaward side first, and by mid-afternoon it is over the hull. Record what you can.</p>
+        <ol class="steps">
+          <li><span>Read the <b>briefing</b> for a method: how it works, the kit, what goes wrong.</span></li>
+          <li><span><b>Measure</b>: pick a point, read the tapes in the magnifier, write your readings down and book them. Every job takes time off the tide.</span></li>
+          <li><span><b>Check</b> your book with ties and closures, then reveal the truth and draw up the plan.</span></li>
+        </ol>
+        <div class="btns"><button id="wgo" class="pri">Start the field day</button><button id="wfree">Just explore</button></div>
+        <p class="small">Field day: you read the tapes and the tide runs. Explore: readings fill in for you, the tide stays out, and the truth is shown. Both switches are at the top of the page.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="page">
-    <article data-sec="base">
-      <h2>Baseline and offset</h2>
-      <p>A tape is pulled taut and level between two datum pegs, A and B. Every detail is then fixed by two numbers: its <b>chainage</b>, the distance along the baseline, and its <b>offset</b>, the distance out from the baseline at right angles. It needs only two tapes and is how most site plans have been drawn.</p>
-      <ul class="tips">
-        <li>Measure offsets horizontally: hold the tape level and plumb down from the point (the dashed line).</li>
-        <li>Find the right angle by swinging the offset tape across the baseline: the shortest reading is square. For longer offsets, check it with a 3-4-5 triangle or an optical square.</li>
-        <li>Keep offsets short. A right angle judged by eye is easily 2–3° out, and the error grows with the length of the offset.</li>
-        <li>Book which side of the baseline each point lies, left or right looking from A to B.</li>
-      </ul>
-      <div class="ctl"><label for="b-sq">Right angle off by <output>+1°</output></label><input type="range" id="b-sq" data-k="b.sq" data-u="°" min="-6" max="6" step="0.5" value="1"></div>
-      <div class="ctl"><label for="b-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="b-err" data-k="b.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
-      <label class="chk"><input type="checkbox" id="b-345" data-k="b.t345"> Lay out a 3-4-5 check at the foot of the offset</label>
-      <details class="ex" open><summary>Field exercises</summary><ol data-ex="base"></ol></details>
-    </article>
+  <section class="book" id="book" aria-label="Field notebook">
+    <div class="nav">
+      <nav class="tabs" id="tabs" aria-label="Survey method">
+        <button data-m="base" class="on">Offsets</button><button data-m="tri">Trilateration</button><button data-m="rad">Radial</button><button data-m="lev">Levelling</button><button data-m="ts">Instruments</button>
+      </nav>
+      <nav class="subs" id="subs" aria-label="Notebook section">
+        <button data-p="brief" class="on">Briefing</button><button data-p="measure">Measure</button><button data-p="plan">Plan &amp; report</button>
+      </nav>
+    </div>
 
-    <article data-sec="tri" hidden>
-      <h2>Trilateration</h2>
-      <p>Instead of a right angle, fix a point by taping its distance from two known points. It lies where the two arcs cross. With a tape zero held on each datum, this is the most reliable way to plot points well away from a baseline.</p>
-      <ul class="tips">
-        <li>Watch the angle at which the arcs cross. Between about 30° and 150° the fix is firm; outside that, a small tape error slides the point a long way (the shaded error shape).</li>
-        <li>Choose the pair of datums that makes the most open triangle with the point.</li>
-        <li>Two arcs always cross twice, so note which side of the line the point is on.</li>
-      </ul>
-      <div class="lbl">Measure from datums</div>
-      <div class="chips" data-g="t.pair"><button data-v="AB" class="on">A & B</button><button data-v="AD">A & D</button><button data-v="BC">B & C</button><button data-v="CD">C & D</button><button data-v="AC">A & C</button><button data-v="BD">B & D</button></div>
-      <div class="ctl"><label for="t-err">Tape error ± <output>5 cm</output></label><input type="range" id="t-err" data-k="t.err" data-u=" cm" min="0" max="30" step="1" value="5"></div>
-      <label class="chk"><input type="checkbox" id="t-dsm" data-k="t.dsm"> 3D trilateration from all four datums (DSM)</label>
-      <div id="dsm-extra" hidden>
-        <p>Underwater, baselines are hard to keep straight and level, so the Direct Survey Method (Rule 1989) tapes straight <i>slope</i> distances from several datums of known X, Y and Z and solves all three coordinates by least squares, as Site Recorder does. Three distances fix a point; a fourth gives a check. A depth-gauge reading (here ±10 cm) is usually logged too, to seed the solution and steady the height.</p>
-        <p>Height is weak when all the datums sit at about the same level. Lift one on a pole and watch the height error fall.</p>
-        <label class="chk"><input type="checkbox" id="t-pole" data-k="t.pole"> Put datum C on top of a 2 m pole</label>
-      </div>
-      <details class="ex" open><summary>Field exercises</summary><ol data-ex="tri"></ol></details>
-    </article>
+    <div class="pane" data-pane="brief">
+      <article data-brief="base">
+        <h2>Baseline and offset</h2>
+        <p class="lede">The workhorse of site recording. A tape stretched between two datums becomes an axis, and every detail gets a <b>chainage</b> along it and an <b>offset</b> out from it.</p>
+        <svg class="dg" viewBox="0 0 400 200" role="img" aria-label="Plan of a baseline from A to B with one offset at right angles to a point, and a side view of a level tape plumbed down to the point">
+          <line x1="24" y1="150" x2="264" y2="150" class="tp"/>
+          <g class="thin"><path d="M48 150v8M72 150v8M96 150v12M120 150v8M144 150v8M168 150v12M192 150v8M216 150v8M240 150v12"/></g>
+          <circle cx="24" cy="150" r="5" class="dt"/><circle cx="264" cy="150" r="5" class="dt"/>
+          <text x="16" y="138" class="tr">A</text><text x="260" y="138" class="tr">B</text>
+          <line x1="156" y1="150" x2="156" y2="52" class="tp"/>
+          <path d="M156 136h14v14" class="pen"/>
+          <circle cx="156" cy="52" r="5" class="dot"/><text x="166" y="50" class="tb">point</text>
+          <path d="M24 178H156M24 172v12M156 172v12" class="pen"/><text x="62" y="196">chainage</text>
+          <text x="164" y="104">offset</text>
+          <g transform="translate(292 34)"><text x="0" y="0">side view</text>
+          <path d="M0 96 L96 128" class="thin"/><line x1="4" y1="40" x2="92" y2="40" class="tp"/>
+          <path d="M80 40V104" class="bl"/><path d="M75 104l5 10 5-10z" class="pen"/>
+          <text x="0" y="30">level tape</text><text x="40" y="150">plumb bob</text></g>
+        </svg>
+        <p class="cap2">Plan and side view. The offset is read where the plumb line hangs over the point, with the tape held level.</p>
+        <h3>How it's done</h3>
+        <ol class="steps">
+          <li><span>Set two datum pegs and stretch the baseline tape tight and level between them, zero on A. Peg or weight it so it can't creep.</span></li>
+          <li><span>Hold the zero of a second tape on the baseline and take it out to the point, level, with a plumb bob hanging over the point.</span></li>
+          <li><span>Swing the offset tape gently along the baseline: the shortest reading is the square one. Read the chainage where it crosses.</span></li>
+          <li><span>Read the offset at the plumb bob. Book chainage, offset and side (left or right, looking from A to B).</span></li>
+        </ol>
+        <h3>Kit</h3>
+        <div class="kit"><span>Two 30 m fibreglass tapes</span><span>Datum pegs</span><span>Ranging poles</span><span>Plumb bob</span><span>Line level</span><span>Optical square</span><span>Pencil and field book</span></div>
+        <h3>Watch for</h3>
+        <ul class="watch">
+          <li><span>Long offsets. Near square, the offset reading hardly changes as you swing, so a long offset can sit 10–20 cm along the baseline without the tape showing it. Check with a 3-4-5.</span></li>
+          <li><span>Reading the wrong side of a mark, or a 6 for a 9 when the tape is upside down.</span></li>
+          <li><span>A tape sagging or snagged on a timber: a bowed tape reads long.</span></li>
+          <li><span>Booking left for right, or swapping chainage and offset.</span></li>
+        </ul>
+        <div class="btns go"><button class="pri" data-goto="measure">Go and measure</button></div>
+      </article>
 
-    <article data-sec="rad" hidden>
-      <h2>Radial survey</h2>
-      <p>Stand on a station, read the bearing to the point and tape the distance: polar coordinates. A prismatic compass, a plane table with an alidade, or a theodolite all work this way. It is fast for scattered finds around one set-up.</p>
-      <ul class="tips">
-        <li>An angle error throws the point sideways by distance × tan(error): 1° at 10 m is 17 cm.</li>
-        <li>A compass reads magnetic north. Correct for declination (roughly 8° east around Adelaide) and keep it clear of iron, that cannon included.</li>
-        <li>The total station is this same method, done to a few seconds of arc and a few millimetres.</li>
-      </ul>
-      <div class="lbl">Station</div>
-      <div class="chips" data-g="r.st"><button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button></div>
-      <div class="ctl"><label for="r-ang">Bearing error ± <output>0.5°</output></label><input type="range" id="r-ang" data-k="r.ang" data-u="°" min="0" max="3" step="0.25" value="0.5"></div>
-      <div class="ctl"><label for="r-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="r-err" data-k="r.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
-      <details class="ex" open><summary>Field exercises</summary><ol data-ex="rad"></ol></details>
-    </article>
+      <article data-brief="tri" hidden>
+        <h2>Trilateration</h2>
+        <p class="lede">Two tapes, two known points, one fix. Often called triangulation on site, though no angles are measured. It needs no right angles, so it is the method for points well away from a baseline, and for work under water.</p>
+        <svg class="dg" viewBox="0 0 400 200" role="img" aria-label="Two datums A and B with arcs crossing at a point">
+          <line x1="50" y1="170" x2="340" y2="170" class="thin"/>
+          <circle cx="50" cy="170" r="5" class="dt"/><circle cx="340" cy="170" r="5" class="dt"/>
+          <text x="40" y="192" class="tr">A</text><text x="334" y="192" class="tr">B</text>
+          <line x1="50" y1="170" x2="190" y2="60" class="tp"/><line x1="340" y1="170" x2="190" y2="60" class="tp"/>
+          <path d="M140 46 A178 178 0 0 1 228 104" class="pen"/><path d="M150 96 A186 186 0 0 1 236 44" class="pen"/>
+          <circle cx="190" cy="60" r="5" class="dot"/><text x="200" y="40" class="tb">point</text>
+          <text x="96" y="104">from A</text><text x="262" y="104">from B</text>
+          <path d="M175 72 A20 20 0 0 0 206 72" class="rd"/><text x="182" y="94" class="tr">γ</text>
+        </svg>
+        <p class="cap2">The point is where an arc from each datum crosses. The angle γ between the tapes decides how firm the fix is.</p>
+        <h3>How it's done</h3>
+        <ol class="steps">
+          <li><span>Choose two datums that make an open triangle with the point, ideally with the tapes meeting near a right angle.</span></li>
+          <li><span>Hold the zero of each tape on a datum. Bring both tapes level to the point and read each one over the plumb bob.</span></li>
+          <li><span>Book both distances, the datums used, and which side of the line between them the point lies.</span></li>
+          <li><span>Plot with drafting compasses: an arc from each datum, scaled down. The point is where they cross.</span></li>
+        </ol>
+        <h3>Kit</h3>
+        <div class="kit"><span>Two tapes</span><span>Datums of known position</span><span>Plumb bob</span><span>Drafting compasses for plotting</span></div>
+        <h3>Watch for</h3>
+        <ul class="watch">
+          <li><span>Arcs that cross at a shallow angle. Below about 30°, a small tape error slides the point a long way along the arcs.</span></li>
+          <li><span>Forgetting which side: two arcs always cross twice.</span></li>
+          <li><span>Slope. On a sloping site hold the tape level; a tape laid down the slope reads long.</span></li>
+        </ul>
+        <h3>Under water: DSM</h3>
+        <p>Divers find straight baselines hard to keep, so the Direct Survey Method (Rule 1989) tapes straight slope distances from four or more datums of known X, Y and Z, and solves all three coordinates by least squares, as Site Recorder does. Height is the weak part when the datums sit at about the same level, so a depth-gauge reading is logged too, and datums at different heights help. Try it in the Measure section with the DSM switch.</p>
+        <div class="btns go"><button class="pri" data-goto="measure">Go and measure</button></div>
+      </article>
 
-    <article data-sec="lev" hidden>
-      <h2>Levelling with a dumpy</h2>
-      <p>A dumpy or automatic level sights a horizontal line, the plane of collimation. Read the staff on a benchmark of known reduced level (the <b>backsight</b>) and you know the height of that plane: <b>HPC = RL + BS</b>. Every other reading is subtracted from it: <b>RL = HPC − reading</b>. Here the temporary benchmark is the top of peg A, with an assumed RL of 10.000 m.</p>
-      <ul class="tips">
-        <li>Intermediate sights (IS) go to the points you want; the last reading from a set-up is the foresight (FS).</li>
-        <li>Close on a second known point to check the run. Peg B is known: RL 9.950 m.</li>
-        <li>Keep backsight and foresight lengths equal. A collimation error tilts the line of sight, but over equal distances it cancels. Try the set-up close to A with the error turned up.</li>
-        <li>Arithmetic check: ΣBS − ΣFS = last RL − first RL.</li>
-        <li>The short upper and lower hairs are stadia hairs: 100 × (upper − lower) gives the distance to the staff.</li>
-      </ul>
-      <div class="lbl">Set the level up</div>
-      <div class="chips" data-g="l.set"><button data-v="mid" class="on">Between A and B (balanced)</button><button data-v="nearA">Close to A</button></div>
-      <div class="ctl"><label for="l-col">Collimation error <output>0 mm per 10 m</output></label><input type="range" id="l-col" data-k="l.col" data-u=" mm per 10 m" min="-10" max="10" step="1" value="0"></div>
-      <div class="ctl"><label for="l-err">Staff reading error ± <output>1 mm</output></label><input type="range" id="l-err" data-k="l.err" data-u=" mm" min="0" max="3" step="0.5" value="1"></div>
-      <label class="chk"><input type="checkbox" id="l-plane" data-k="l.plane" checked> Show the plane of collimation</label>
-      <div class="btns"><button id="l-close">Close on peg B (foresight)</button></div>
-      <label class="chk"><input type="checkbox" id="l-self" data-k="l.self"> Read the staff yourself, through the telescope</label>
-      <div id="selfbox" hidden>
-        <div class="pick"><label for="rdin">Centre hair reads</label><input type="text" id="rdin" inputmode="decimal" placeholder="metres, e.g. 1.234" autocomplete="off"></div>
-        <div class="btns"><button id="rdchk">Check my reading</button></div>
-        <p id="rdfb" class="note"></p>
-      </div>
-      <details class="ex" open><summary>Field exercises</summary><ol data-ex="lev"></ol></details>
-    </article>
+      <article data-brief="rad" hidden>
+        <h2>Radial survey</h2>
+        <p class="lede">Stand at one station and fix everything around you by bearing and distance: polar coordinates. Fast, and it needs only one tape, but every angular error grows with distance.</p>
+        <svg class="dg" viewBox="0 0 400 200" role="img" aria-label="A station with a north line, a bearing arc and a distance to a point">
+          <circle cx="90" cy="160" r="5" class="dt"/><text x="70" y="186" class="tr">station</text>
+          <path d="M90 160V40" class="bl"/><path d="M84 52l6-14 6 14" class="pen"/><text x="84" y="30" class="tb">N</text>
+          <line x1="90" y1="160" x2="300" y2="70" class="tp"/>
+          <path d="M90 100 A60 60 0 0 1 145 136" class="pen"/><text x="124" y="104">bearing</text>
+          <circle cx="300" cy="70" r="5" class="dot"/><text x="308" y="66" class="tb">point</text>
+          <text x="196" y="134">distance</text>
+          <path d="M90 160 L306 88M90 160 L294 52" class="rd" stroke-dasharray="4 4" opacity=".7"/>
+        </svg>
+        <p class="cap2">The red lines show what a small bearing error does: the further the point, the wider the miss.</p>
+        <h3>How it's done</h3>
+        <ol class="steps">
+          <li><span>Set up over a station of known position, and know your reference direction: grid north, or a backsight to another datum.</span></li>
+          <li><span>Sight the point and read the bearing: a compass to half a degree, a plane-table alidade drawn straight onto the sheet, or a theodolite to seconds.</span></li>
+          <li><span>Tape the horizontal distance from the station to the point.</span></li>
+          <li><span>Book station, bearing and distance. Plot with a protractor and scale rule.</span></li>
+        </ol>
+        <h3>Kit</h3>
+        <div class="kit"><span>Prismatic compass or plane table</span><span>Tripod</span><span>One tape</span><span>Ranging pole</span></div>
+        <h3>Watch for</h3>
+        <ul class="watch">
+          <li><span>Sideways error is distance × tan(angle error): 1° at 10 m is 17 cm.</span></li>
+          <li><span>Magnetic north is not grid north. Correct for declination, roughly 8° east around Adelaide.</span></li>
+          <li><span>Iron on the site, that cannon and anchor included, pulls a compass. So does a steel tape in your pocket.</span></li>
+        </ul>
+        <div class="btns go"><button class="pri" data-goto="measure">Go and measure</button></div>
+      </article>
 
-    <article data-sec="ts" hidden>
-      <h2>Total station and GNSS</h2>
-      <div class="chips" data-g="s.sub"><button data-v="ts" class="on">Total station</button><button data-v="gnss">GNSS</button></div>
-      <div id="ts-box">
-        <p>A total station is an electronic theodolite with a distance meter. Set up on a known station S and oriented on a backsight (peg B), it measures a horizontal angle (HA), a zenith angle (ZA) and a slope distance (SD) to a prism on a pole, and reduces them:</p>
-        <p class="eq">ΔE = SD · sin ZA · sin HA<br>ΔN = SD · sin ZA · cos HA<br>ΔH = SD · cos ZA + hi − ht</p>
-        <p>Here hi is the instrument height (1.550 m) and ht the prism height (1.500 m). It is radial survey with millimetre precision, and it needs a clear line of sight to every point.</p>
-        <div class="ctl"><label for="s-ang">Angle error ± <output>3″</output></label><input type="range" id="s-ang" data-k="s.ang" data-u="″" min="0" max="20" step="1" value="3"></div>
-        <div class="ctl"><label for="s-dist">Distance error ± <output>2 mm</output></label><input type="range" id="s-dist" data-k="s.dist" data-u=" mm" min="0" max="10" step="1" value="2"></div>
-      </div>
-      <div id="gnss-box" hidden>
-        <p>GNSS needs no line to a station, only open sky. Accuracy depends on the kit: a handheld unit or phone gives metres; satellite-based corrections, decimetres; RTK with a base station on a known point, about 1–2 cm in plan and twice that in height. Coordinates come in a map grid (MGA2020 in Australia) and are transformed to the site grid.</p>
-        <p>It cannot see underwater. Offshore, GNSS fixes the boat or the datum buoys, and the site itself is surveyed from those by the manual methods in the other tabs.</p>
-        <div class="lbl">Receiver</div>
-        <div class="chips" data-g="s.cls"><button data-v="hh">Handheld</button><button data-v="sbas">SBAS-corrected</button><button data-v="rtk" class="on">RTK with base</button></div>
-      </div>
-      <details class="ex" open><summary>Field exercises</summary><ol data-ex="ts"></ol></details>
-    </article>
+      <article data-brief="lev" hidden>
+        <h2>Levelling</h2>
+        <p class="lede">Plans give position; levelling gives height. A dumpy or automatic level sights a horizontal plane, and a staff measures down from it.</p>
+        <svg class="dg" viewBox="0 0 400 200" role="img" aria-label="Side view of a level sighting a staff on a benchmark and a staff on a point">
+          <path d="M10 150 L390 180" class="thin"/>
+          <path d="M14 60H386" class="bl"/><text x="250" y="52" class="tb">line of sight (HPC)</text>
+          <path d="M200 66 L180 158M200 66 L220 160M200 66 L200 159" class="pen"/><rect x="186" y="54" width="28" height="10" class="pen"/>
+          <rect x="40" y="22" width="10" height="132" class="pen"/><path d="M40 60h-6" class="rd"/><text x="56" y="110">BS</text>
+          <circle cx="45" cy="156" r="4" class="dt"/><text x="20" y="176" class="tr">benchmark</text>
+          <rect x="340" y="22" width="10" height="160" class="pen"/><text x="300" y="120">IS</text>
+          <circle cx="345" cy="184" r="4" class="dot"/><text x="292" y="198" class="tb">point</text>
+          <path d="M30 60V156M24 60h12M24 156h12" class="pen"/>
+        </svg>
+        <p class="cap2">HPC = RL of the benchmark + backsight. RL of a point = HPC − its staff reading.</p>
+        <h3>How it's done</h3>
+        <ol class="steps">
+          <li><span>Set up the level about midway between the benchmark and where you are working, and centre the bubble.</span></li>
+          <li><span>Backsight (BS) on the benchmark: HPC = RL + BS.</span></li>
+          <li><span>Intermediate sights (IS) on each point: RL = HPC − reading.</span></li>
+          <li><span>Foresight (FS) on a second benchmark to close, then check: ΣBS − ΣFS = last RL − first RL.</span></li>
+        </ol>
+        <h3>Reading an E-staff</h3>
+        <p>Each E is 5 cm tall and each bar 1 cm. The numbers mark decimetres, and the colour changes every metre. Read the decimetre number just below the centre hair, count the centimetre blocks up to the hair, and estimate the millimetres. The short hairs above and below are stadia hairs: 100 × (upper − lower) gives the distance to the staff.</p>
+        <h3>Kit</h3>
+        <div class="kit"><span>Dumpy or automatic level</span><span>Tripod</span><span>E-pattern staff</span><span>Staff bubble</span><span>Benchmark or TBM</span><span>Booking sheet</span></div>
+        <h3>Watch for</h3>
+        <ul class="watch">
+          <li><span>A staff leaning reads high. Rock it gently towards you and away, and book the lowest reading.</span></li>
+          <li><span>Parallax: focus the crosshairs before you read.</span></li>
+          <li><span>Unequal sight lengths let collimation error into your heights.</span></li>
+          <li><span>Reading a stadia hair instead of the centre hair.</span></li>
+        </ul>
+        <div class="btns go"><button class="pri" data-goto="measure">Go and measure</button></div>
+      </article>
 
-    <div class="shared">
+      <article data-brief="ts" hidden>
+        <h2>Total station and GNSS</h2>
+        <p class="lede">These do the geometry electronically. They are faster and more precise, but they don't remove the need to understand what is being measured, or to check it.</p>
+        <svg class="dg" viewBox="0 0 400 200" role="img" aria-label="Side view of a total station measuring a slope distance and zenith angle to a prism on a pole">
+          <path d="M10 170 L390 150" class="thin"/>
+          <path d="M70 80 L50 168M70 80 L90 167M70 80 L70 168" class="pen"/><rect x="60" y="58" width="20" height="22" class="pen"/>
+          <path d="M70 68 L320 60" class="tp"/><text x="170" y="56">slope distance (SD)</text>
+          <path d="M70 68V20" class="bl"/><path d="M70 36 A32 32 0 0 1 102 67" class="rd"/><text x="94" y="36" class="tr">ZA</text>
+          <path d="M320 60V152" class="pen"/><path d="M312 52l8 8 8-8-8-8z" class="pen"/>
+          <path d="M40 68V170M34 68h12M34 170h12" class="pen"/><text x="16" y="126">hi</text>
+          <path d="M346 60V152M340 60h12M340 152h12" class="pen"/><text x="356" y="112">ht</text>
+        </svg>
+        <p class="cap2">ΔE = SD·sin ZA·sin HA · ΔN = SD·sin ZA·cos HA · ΔH = SD·cos ZA + hi − ht</p>
+        <h3>Total station</h3>
+        <p>An electronic theodolite with a distance meter. Set up over a known station, oriented on a backsight, it measures a horizontal angle (HA), a zenith angle (ZA) and a slope distance (SD) to a prism on a pole, and reduces them to coordinates and height. It is radial survey done to a few seconds of arc and a few millimetres. It needs a clear line of sight to every point.</p>
+        <h3>GNSS</h3>
+        <p>No line to a station, only open sky. Accuracy depends on the kit: a handheld unit or phone gives metres; satellite-based corrections, decimetres; RTK with a base station on a known point, about 1–2 cm in plan and twice that in height. Coordinates come in a map grid (MGA2020 in Australia) and are transformed to the site grid.</p>
+        <h3>When manual still wins</h3>
+        <ul class="watch">
+          <li><span>Under water: neither light nor radio gets through. Instruments fix datums from the surface; tapes and DSM do the rest.</span></li>
+          <li><span>When the kit fails, the battery dies, or there is no budget for it.</span></li>
+          <li><span>As an independent check. A tie taped between two points will catch a wrong prism height or a bad backsight.</span></li>
+        </ul>
+        <p>On the beach, both instruments have one more advantage: a prism or GNSS pole stands in water that would float a tape. Watch what that does to your tide window.</p>
+        <div class="btns go"><button class="pri" data-goto="measure">Go and measure</button></div>
+      </article>
+    </div>
+
+    <div class="pane" data-pane="measure" hidden>
       <div class="pick"><label for="pt">Point</label><select id="pt"></select></div>
+      <p class="small" id="ptstate"></p>
+
+      <article data-sec="base">
+        <div class="ctl"><label for="b-s">Swing the offset tape along the baseline <output class="auto-only"></output></label><input type="range" id="b-s" data-k="b.s" min="-0.5" max="0.5" step="0.01" value="0"><div class="ends2"><span>towards A</span><span>towards B</span></div></div>
+        <label class="chk"><input type="checkbox" id="b-345" data-k="b.t345"> Lay out a 3-4-5 check at the foot of the offset</label>
+        <div class="ctl auto-only"><label for="b-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="b-err" data-k="b.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
+        <div class="reads self-only"><div class="hd">Read the tapes in the magnifier and write down what you see</div><label for="in-c">Chainage (m)<input type="text" id="in-c" inputmode="decimal" autocomplete="off" placeholder="0.00"></label><label for="in-o">Offset (m)<input type="text" id="in-o" inputmode="decimal" autocomplete="off" placeholder="0.00"></label></div>
+      </article>
+
+      <article data-sec="tri" hidden>
+        <div class="lbl">Tape from datums</div>
+        <div class="chips" data-g="t.pair"><button data-v="AB" class="on">A & B</button><button data-v="AD">A & D</button><button data-v="BC">B & C</button><button data-v="CD">C & D</button><button data-v="AC">A & C</button><button data-v="BD">B & D</button></div>
+        <label class="chk"><input type="checkbox" id="t-dsm" data-k="t.dsm"> DSM: slope distances from all four datums, solved in 3D</label>
+        <label class="chk" id="t-pole-w" hidden><input type="checkbox" id="t-pole" data-k="t.pole"> Put datum C on top of a 2 m pole</label>
+        <div class="ctl" id="t-err-w"><label for="t-err">Tape error ± <output>5 cm</output></label><input type="range" id="t-err" data-k="t.err" data-u=" cm" min="0" max="30" step="1" value="5"></div>
+        <div class="reads self-only" id="t-reads"><div class="hd">Read both tapes at the plumb bob</div><label for="in-d1"><span id="l-d1">From A (m)</span><input type="text" id="in-d1" inputmode="decimal" autocomplete="off" placeholder="0.00"></label><label for="in-d2"><span id="l-d2">From B (m)</span><input type="text" id="in-d2" inputmode="decimal" autocomplete="off" placeholder="0.00"></label></div>
+        <p class="small" id="dsm-note" hidden>DSM distances are read by the divers and come up on their slates, so they are filled in for you.</p>
+      </article>
+
+      <article data-sec="rad" hidden>
+        <div class="lbl">Station</div>
+        <div class="chips" data-g="r.st"><button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button><button data-v="D">D</button></div>
+        <div class="ctl auto-only"><label for="r-ang">Bearing error ± <output>0.5°</output></label><input type="range" id="r-ang" data-k="r.ang" data-u="°" min="0" max="3" step="0.25" value="0.5"></div>
+        <div class="ctl auto-only"><label for="r-err">Tape reading error ± <output>0.5 cm</output></label><input type="range" id="r-err" data-k="r.err" data-u=" cm" min="0" max="5" step="0.5" value="0.5"></div>
+        <div class="reads self-only"><div class="hd">Read the compass card and the tape</div><label for="in-b">Bearing (°)<input type="text" id="in-b" inputmode="decimal" autocomplete="off" placeholder="000.0"></label><label for="in-d">Distance (m)<input type="text" id="in-d" inputmode="decimal" autocomplete="off" placeholder="0.00"></label></div>
+      </article>
+
+      <article data-sec="lev" hidden>
+        <div class="lbl">Set the level up</div>
+        <div class="chips" data-g="l.set"><button data-v="mid" class="on">Between A and B (balanced)</button><button data-v="nearA">Close to A</button></div>
+        <div class="ctl"><label for="l-col">Collimation error <output>0 mm per 10 m</output></label><input type="range" id="l-col" data-k="l.col" data-u=" mm per 10 m" min="-10" max="10" step="1" value="0"></div>
+        <div class="ctl auto-only"><label for="l-err">Staff reading error ± <output>1 mm</output></label><input type="range" id="l-err" data-k="l.err" data-u=" mm" min="0" max="3" step="0.5" value="1"></div>
+        <label class="chk"><input type="checkbox" id="l-plane" data-k="l.plane" checked> Show the plane of collimation</label>
+        <div class="reads self-only"><div class="hd">Read the staff at the centre hair</div><label for="in-r">Staff reading (m)<input type="text" id="in-r" inputmode="decimal" autocomplete="off" placeholder="0.000"></label></div>
+      </article>
+
+      <article data-sec="ts" hidden>
+        <div class="chips" data-g="s.sub"><button data-v="ts" class="on">Total station</button><button data-v="gnss">GNSS</button></div>
+        <div id="ts-box">
+          <div class="ctl"><label for="s-ang">Angle error ± <output>3″</output></label><input type="range" id="s-ang" data-k="s.ang" data-u="″" min="0" max="20" step="1" value="3"></div>
+          <div class="ctl"><label for="s-dist">Distance error ± <output>2 mm</output></label><input type="range" id="s-dist" data-k="s.dist" data-u=" mm" min="0" max="10" step="1" value="2"></div>
+        </div>
+        <div id="gnss-box" hidden>
+          <div class="lbl">Receiver</div>
+          <div class="chips" data-g="s.cls"><button data-v="hh">Handheld</button><button data-v="sbas">SBAS-corrected</button><button data-v="rtk" class="on">RTK with base</button></div>
+        </div>
+        <p class="small">The instrument reads for you. That is the point of it.</p>
+      </article>
+
+      <div class="btns"><button id="chk" class="self-only">Check my readings</button><button id="bookbtn" class="pri">Book this point</button><button id="bookall" class="auto-only">Book all</button></div>
+      <p class="msg" id="msg" aria-live="polite"></p>
       <div id="ro" class="ro" aria-live="polite"></div>
-      <div class="btns"><button id="book" class="pri">Book this point</button><button id="bookall">Book all</button><button id="clear">Clear book</button><button id="copy">Copy as CSV</button><button id="mc">Survey it 100 times</button></div>
+      <div class="btns"><button id="l-close" hidden>Close on peg B (foresight)</button><button id="mc">What if I measured this 100 times?</button></div>
       <div id="mcout" class="mcout" aria-live="polite"></div>
-      <div class="opts"><label class="chk" id="plot-w"><input type="checkbox" id="plot" checked> Plot booked points (red crosses)</label><label class="chk"><input type="checkbox" id="names"> Name every point</label></div>
-      <h3>Field book</h3>
+
+      <div class="bookhd"><h3>Field book</h3><label class="chk"><input type="checkbox" id="reveal"> Show the truth (Δ)</label></div>
       <div class="scroll"><table id="fb"></table></div>
       <p id="fbcheck"></p>
-      <p class="small">Δ is the teaching view: the distance between where the book puts a point and where it really is. In the field you never see it, which is why closures and checks matter.</p>
-      <h3>Plan from the field book</h3>
-      <p class="small">Drawn only from what you booked, the way you would draw up the plan back at the site hut.</p>
+      <div class="btns"><button id="clear">Clear this book</button><button id="copy">Copy as CSV</button></div>
+
+      <div id="tiebox">
+        <h3>Check with a tie</h3>
+        <p class="small">Tape straight between two booked points and compare with the distance your book gives. If they disagree, one of the points is wrong. Each tie costs a couple of minutes.</p>
+        <div class="tie"><select id="ta" aria-label="First point"></select><select id="tb" aria-label="Second point"></select><button id="tiebtn">Tape the tie</button></div>
+        <ul class="ties" id="ties"></ul>
+      </div>
+
+      <details class="ex" open><summary>Field exercises</summary><ol id="exlist"></ol></details>
+    </div>
+
+    <div class="pane" data-pane="plan" hidden>
+      <h2>Draw up the plan</h2>
+      <p>The plan below is drawn only from what you booked, the way you would draw it up back at the site hut. Booked points are joined into the hull outline, keel, gun and anchor.</p>
+      <div class="pick"><label for="sheetk">Book</label><select id="sheetk"></select></div>
       <label class="chk"><input type="checkbox" id="ghost"> Show the true outline faintly</label>
       <div class="sheet" id="sheet"></div>
       <div class="btns"><button id="copysvg">Copy plan as SVG</button></div>
+      <h2 style="margin-top:34px">Field report</h2>
+      <p>A summary of your day, with the truth revealed, and the questions to answer in your write-up.</p>
+      <div class="rep" id="report"></div>
+      <div class="btns"><button id="copyrep">Copy report as text</button></div>
     </div>
   </section>
 </main>
 <footer>
-  <p>Flinders University Maritime Archaeology Program teaching tool. The wreck site, datums and readings are invented for practice; distances in metres on a local site grid.</p>
+  <p>Flinders University Maritime Archaeology Program teaching tool. Gull Point and its wreck are invented for practice; distances are in metres on a local site grid, heights are reduced levels from an assumed 10.000 m on peg A, and the tide is simplified.</p>
   <p>Rule, N. (1989) The Direct Survey Method (DSM) of underwater survey, and its application underwater. <i>International Journal of Nautical Archaeology</i> 18(2): 157–162.</p>
 </footer>
 
@@ -260,66 +480,106 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const brg=(a,b)=>((Math.atan2(b.x-a.x,b.y-a.y)/R)+360)%360;
 const dms=d=>{d=((d%360)+360)%360;let D=Math.floor(d),m=Math.floor((d-D)*60),s=Math.round(((d-D)*60-m)*60);if(s==60){s=0;m++}if(m==60){m=0;D++}return String(D).padStart(3,'0')+'°'+String(m).padStart(2,'0')+'′'+String(s).padStart(2,'0')+'″'};
 const fmtD=e=>e>=1?f2(e)+' m':f1(e*100)+' cm';
+const num=id=>{const el=$('#'+id);if(!el)return null;const v=parseFloat(String(el.value).replace(',','.'));return isNaN(v)?null:v};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- the site (metres, local grid: x east, y north, h up) ---------- */
-const DAT={A:{x:0,y:0,h:.30},B:{x:20,y:0,h:.25},C:{x:20,y:11,h:.45},D:{x:0,y:11,h:.35}};
-const RLof=h=>10+(h-DAT.A.h);
+const gnd=(x,y)=>-.05*(y-5);
+const DAT={A:{x:0,y:0,peg:.30},B:{x:20,y:0,peg:.25},C:{x:20,y:11,peg:.45},D:{x:0,y:11,peg:.35}};
+for(const k in DAT){const d=DAT[k];d.h=gnd(d.x,d.y)+d.peg}
+const RLof=h=>10+(h-DAT.A.h),RLB=RLof(DAT.B.h);
 const K0={x:3.8,y:6.2},K1={x:16.2,y:5.0},KL=hyp(K1.x-K0.x,K1.y-K0.y);
 const U={x:(K1.x-K0.x)/KL,y:(K1.y-K0.y)/KL},NN={x:-U.y,y:U.x},KA=Math.atan2(U.y,U.x);
 const kp=t=>({x:K0.x+U.x*KL*t,y:K0.y+U.y*KL*t});
 const NF=11,ft=i=>.08+i*.084,fw=t=>1.75*Math.pow(Math.sin(Math.PI*t),.55),fh=t=>.28+.32*Math.sin(Math.PI*t);
-const side=(t,s)=>{const k=kp(t),w=fw(t);return{x:k.x+NN.x*w*s,y:k.y+NN.y*w*s,h:fh(t)}};
+const gh=(o,h)=>({x:o.x,y:o.y,h:gnd(o.x,o.y)+h});
+const side=(t,s)=>{const k=kp(t),w=fw(t);return gh({x:k.x+NN.x*w*s,y:k.y+NN.y*w*s},fh(t))};
 const CA=25*R,C0={x:12.8,y:8.7},CD={x:Math.cos(CA),y:Math.sin(CA)};
 const AC={x:6.2,y:9.1},AR={x:4.4,y:10.3},BS={x:9.2,y:3.3};
 const PTS=[
-  {id:'1',n:'Stem post head',...K0,h:.55},
-  {id:'2',n:'Sternpost head',...K1,h:.50},
-  {id:'3',n:'Keel at floor 6',...kp(ft(5)),h:.34},
+  {id:'1',n:'Stem post head',...gh(K0,.55)},
+  {id:'2',n:'Sternpost head',...gh(K1,.50)},
+  {id:'3',n:'Keel at floor 6',...gh(kp(ft(5)),.34)},
   {id:'4',n:'Frame 3 port head',...side(ft(2),-1)},
   {id:'5',n:'Frame 3 starboard head',...side(ft(2),1)},
   {id:'6',n:'Frame 9 port head',...side(ft(8),-1)},
   {id:'7',n:'Frame 9 starboard head',...side(ft(8),1)},
-  {id:'8',n:'Cannon muzzle',x:C0.x+CD.x*1.2,y:C0.y+CD.y*1.2,h:.2},
-  {id:'9',n:'Cannon cascabel',x:C0.x-CD.x*1.35,y:C0.y-CD.y*1.35,h:.2},
-  {id:'10',n:'Anchor ring',...AR,h:.08},
-  {id:'11',n:'Anchor crown',...AC,h:.12},
-  {id:'12',n:'Ballast stone',...BS,h:.3}
+  {id:'8',n:'Cannon muzzle',...gh({x:C0.x+CD.x*1.2,y:C0.y+CD.y*1.2},.2)},
+  {id:'9',n:'Cannon cascabel',...gh({x:C0.x-CD.x*1.35,y:C0.y-CD.y*1.35},.2)},
+  {id:'10',n:'Anchor ring',...gh(AR,.08)},
+  {id:'11',n:'Anchor crown',...gh(AC,.12)},
+  {id:'12',n:'Ballast stone',...gh(BS,.3)}
 ];
 const Pt=id=>PTS.find(p=>p.id==id);
 
-/* ---------- renderer ---------- */
+const S={m:'base',pane:'brief',pt:'5',self:true,tide:true,reveal:false,wash:true,plot:true,
+  b:{s:0,err:.5,t345:false},t:{pair:'AB',err:5,dsm:false,pole:false},r:{st:'A',ang:.5,err:.5},l:{set:'mid',col:0,err:1,plane:true},s:{sub:'ts',ang:3,dist:2,cls:'rtk'},
+  clock:50,setups:{},reads:{tape:0,compass:0,staff:0}};
+const BK={base:[],tri:[],dsm:[],rad:[],lev:[],ts:[],gnss:[]},TIES={base:[],tri:[],dsm:[],rad:[],ts:[],gnss:[]};
+const key=()=>S.m=='tri'?(S.t.dsm?'dsm':'tri'):S.m=='ts'?S.s.sub:S.m;
+const anim={p:1};let PAL={},LOUPE=[];
+
+const T0=50,TLOW=110,PER=745;
+const level=()=>S.tide?-.6*Math.cos(2*Math.PI*(S.clock-TLOW)/PER):-9;
+const depthAt=P=>level()-gnd(P.x,P.y);
+const hhmm=m=>{const t=Math.round(600+m);return Math.floor(t/60)%24+':'+String(t%60).padStart(2,'0')};
+const COST={base:[15,3],tri:[5,4],dsm:[10,6],rad:[5,2],lev:[10,1.5],ts:[20,1],gnss:[3,.5]};
+const LIM={base:.12,tri:.12,rad:.12,lev:.4,ts:1.1,gnss:1.1,dsm:99};
+const MNAME={base:'Baseline and offset',tri:'Trilateration',dsm:'Trilateration in 3D (DSM)',rad:'Radial survey',lev:'Levelling',ts:'Total station',gnss:'GNSS'};
+
 const stage=$('#stage'),cv=$('#cv'),labs=$('#labs');
 const ren=new THREE.WebGLRenderer({canvas:cv,antialias:true});
 ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(38,1,.1,400);
-const HOME={p:new THREE.Vector3(25,21,13),t:new THREE.Vector3(9.5,0,-3.5)};
+const cam=new THREE.PerspectiveCamera(38,1,.1,600);
+const HOME={p:new THREE.Vector3(26,17,10),t:new THREE.Vector3(9.5,0,-5)};
 cam.position.copy(HOME.p);
 const ctl=new THREE.OrbitControls(cam,cv);
-ctl.target.copy(HOME.t);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=2.5;ctl.maxDistance=90;ctl.screenSpacePanning=true;
+ctl.target.copy(HOME.t);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.485;ctl.minDistance=2.5;ctl.maxDistance=110;ctl.screenSpacePanning=true;
 scene.add(new THREE.HemisphereLight(0xffffff,0xa0a0a0,.8));
-const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(-10,25,12);scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffffff,.5);sun.position.set(-10,25,14);scene.add(sun);
 
-const lam=()=>new THREE.MeshLambertMaterial();
-const M={sand:new THREE.MeshLambertMaterial({color:0xffffff}),wood:lam(),iron:lam(),stone:lam(),peg:lam(),cap:lam(),kit:lam(),tape:lam(),staff:new THREE.MeshLambertMaterial({color:0xffffff}),
+const lam=o=>new THREE.MeshLambertMaterial(o||{});
+const M={sand:lam({color:0xffffff,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),sandOut:lam({color:0xffffff}),wood:lam({color:0xffffff}),iron:lam(),stone:lam(),peg:lam(),cap:lam(),kit:lam(),tape:lam(),dune:lam(),
+  staff:lam({color:0xffffff}),pole:lam({color:0xffffff}),
   pt:new THREE.MeshBasicMaterial(),sel:new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),hit:new THREE.MeshBasicMaterial({visible:false}),
   edge:new THREE.LineBasicMaterial({transparent:true,opacity:.55}),pen:new THREE.LineBasicMaterial({transparent:true,opacity:.75}),
-  dash:new THREE.LineDashedMaterial({dashSize:.12,gapSize:.08,transparent:true,opacity:.85}),
+  dash:new THREE.LineDashedMaterial({dashSize:.08,gapSize:.06,transparent:true,opacity:.9}),
   blue:new THREE.LineBasicMaterial(),bdash:new THREE.LineDashedMaterial({dashSize:.25,gapSize:.15}),
   red:new THREE.LineBasicMaterial(),rdash:new THREE.LineDashedMaterial({dashSize:.14,gapSize:.1}),
   fill:new THREE.MeshBasicMaterial({transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}),
   plane:new THREE.MeshBasicMaterial({transparent:true,opacity:.1,side:THREE.DoubleSide,depthWrite:false}),
-  water:new THREE.MeshBasicMaterial({transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}),wave:new THREE.LineBasicMaterial({transparent:true,opacity:.45}),dots:new THREE.PointsMaterial({size:5,sizeAttenuation:false})};
+  sea:new THREE.MeshBasicMaterial({transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false}),
+  foam:new THREE.LineBasicMaterial({transparent:true,opacity:.9}),gull:new THREE.LineBasicMaterial({transparent:true,opacity:.7}),
+  dots:new THREE.PointsMaterial({size:5,sizeAttenuation:false})};
 
 const site=new THREE.Group();scene.add(site);
 const G=new THREE.Group();scene.add(G);
-function solid(geo,mat,x,y,hc,rot=0,par=site){const m=new THREE.Mesh(geo,mat);m.position.copy(v3(x,y,hc));m.rotation.y=rot;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),M.edge));par.add(m);return m}
+function solid(geo,mat,x,y,hc,rot=0,par=site,edges=true){const m=new THREE.Mesh(geo,mat);m.position.copy(v3(x,y,hc));m.rotation.y=rot;if(edges)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,28),M.edge));par.add(m);return m}
+function slopeGeo(w,h,cx,cy){const g=new THREE.PlaneGeometry(w,h,1,1);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)+cx,Y=-p.getZ(i)+cy;p.setY(i,gnd(X,Y))}g.computeVertexNormals();return g}
 
-/* ground: graph paper */
-const gc=document.createElement('canvas'),gtex=new THREE.CanvasTexture(gc);gtex.anisotropy=4;M.sand.map=gtex;
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(34,24),M.sand);ground.rotation.x=-Math.PI/2;ground.position.set(10,0,-5);scene.add(ground);
-let PAL={};
-const WC=.2,WB={plan:[.01,.02,.05,.1,.2,.5],ht:[.001,.002,.003,.005,.01,.02]},WA=[0,.07,.13,.2,.28,.36,.46];
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const skc=mk(2,256),sktex=new THREE.CanvasTexture(skc);scene.background=sktex;
+const gc=mk(10,10),gtex=new THREE.CanvasTexture(gc);gtex.anisotropy=4;M.sand.map=gtex;
+const sdc=mk(256,256),sdtex=new THREE.CanvasTexture(sdc);sdtex.wrapS=sdtex.wrapT=THREE.RepeatWrapping;sdtex.repeat.set(36,36);sdtex.anisotropy=4;M.sandOut.map=sdtex;
+const wc=mk(256,64),wtex=new THREE.CanvasTexture(wc);M.wood.map=wtex;
+const sc=mk(104,3072),stex=new THREE.CanvasTexture(sc);stex.anisotropy=8;M.staff.map=stex;
+const pc=mk(4,64);{const g=pc.getContext('2d');for(let i=0;i<4;i++){g.fillStyle=i%2?'#f4f1ea':'#c0473b';g.fillRect(0,i*16,4,16)}}M.pole.map=new THREE.CanvasTexture(pc);
+
+function drawSky(){const g=skc.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,PAL.sky);gr.addColorStop(.6,PAL.bg);gr.addColorStop(1,PAL.bg);g.fillStyle=gr;g.fillRect(0,0,2,256);sktex.needsUpdate=true}
+function drawSandOut(){const g=sdc.getContext('2d');g.fillStyle=PAL.sand;g.fillRect(0,0,256,256);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  g.fillStyle=PAL.pencil;g.globalAlpha=.16;for(let i=0;i<220;i++){g.fillRect(r()*256,r()*256,1.4,1.4)}
+  g.strokeStyle=PAL.pencil;g.globalAlpha=.12;g.lineWidth=1.2;for(let j=0;j<7;j++){g.beginPath();const y0=18+j*36+r()*8;for(let x=0;x<=256;x+=8){const y=y0+Math.sin(x/256*Math.PI*4+j)*3;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.globalAlpha=1;sdtex.needsUpdate=true}
+function drawWood(){const g=wc.getContext('2d');g.fillStyle=PAL.wood;g.fillRect(0,0,256,64);g.strokeStyle='rgba(50,32,15,.2)';g.lineWidth=1.1;
+  for(let i=0;i<10;i++){g.beginPath();const y0=3+i*6.3;for(let x=0;x<=256;x+=8){const y=y0+Math.sin(x*.045+i*1.7)*1.5;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+  g.fillStyle='rgba(50,32,15,.22)';for(const[x,y] of[[60,22],[170,44]]){g.beginPath();g.ellipse(x,y,7,3,0,0,7);g.fill()}wtex.needsUpdate=true}
+function drawStaff(){const g=sc.getContext('2d'),k=3072/300;g.fillStyle='#f6f4ee';g.fillRect(0,0,104,3072);
+  for(let cm=0;cm<300;cm++){const y=3072-(cm+1)*k,m=Math.floor(cm/100),c=cm%10;g.fillStyle=m%2?'#b8433a':'#232323';if(c<5){g.fillRect(4,y,9,k+.6);if(c%2==0)g.fillRect(4,y,46,k+.6)}}
+  g.font='bold 34px sans-serif';g.textBaseline='bottom';for(let dm=1;dm<30;dm++){g.fillStyle=Math.floor(dm/10)%2?'#b8433a':'#232323';g.fillText((dm/10).toFixed(1),54,3072-dm*10*k-1)}stex.needsUpdate=true}
+
+const beach=new THREE.Mesh(slopeGeo(320,320,10,5),M.sandOut);scene.add(beach);
+const ground=new THREE.Mesh(slopeGeo(34,24,10,5),M.sand);ground.position.y=.004;scene.add(ground);
+const WC=.2,WB={plan:[.01,.02,.05,.1,.2,.5],ht:[.001,.002,.003,.005,.01,.02]},WA=[0,.04,.08,.13,.19,.26,.34];
 let WASH=null,WSIG='';
 const rgb=h=>{const n=parseInt(String(h).replace('#',''),16)||0;return[n>>16&255,n>>8&255,n&255]};
 function drawGround(){const S0=48,W=34*S0,H=24*S0;gc.width=W;gc.height=H;const g=gc.getContext('2d');g.fillStyle=PAL.sand;g.fillRect(0,0,W,H);
@@ -332,50 +592,51 @@ function drawGround(){const S0=48,W=34*S0,H=24*S0;gc.width=W;gc.height=H;const g
   for(let j=0;j<=24;j++){const Yv=17-j,y=j*S0;g.strokeStyle=Yv%5?PAL.grid:PAL.grid5;g.lineWidth=Yv%5?1.2:2.2;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
   g.fillStyle=PAL.grid5;g.font='26px Kalam, cursive';
   for(let X=0;X<=20;X+=5)g.fillText(X+' E',(X+7)*S0+6,(17+5.5)*S0);
-  for(let Yv=5;Yv<=15;Yv+=5)g.fillText(Yv+' N',(1.2)*S0,(17-Yv)*S0-8);
+  for(let Yv=5;Yv<=15;Yv+=5)g.fillText(Yv+' N',1.2*S0,(17-Yv)*S0-8);
   gtex.needsUpdate=true}
 
-/* levelling staff texture: E-pattern, red and black metres */
-const sc=document.createElement('canvas');sc.width=104;sc.height=3072;const stex=new THREE.CanvasTexture(sc);stex.anisotropy=8;M.staff.map=stex;
-function drawStaff(){const g=sc.getContext('2d'),k=3072/300;g.fillStyle='#f6f4ee';g.fillRect(0,0,104,3072);
-  for(let cm=0;cm<300;cm++){const y=3072-(cm+1)*k,m=Math.floor(cm/100),c=cm%10;g.fillStyle=m%2?'#b8433a':'#232323';
-    if(c<5){g.fillRect(4,y,9,k+.6);if(c%2==0)g.fillRect(4,y,46,k+.6)}}
-  g.font='bold 34px sans-serif';g.textBaseline='bottom';
-  for(let dm=1;dm<30;dm++){g.fillStyle=Math.floor(dm/10)%2?'#b8433a':'#232323';g.fillText((dm/10).toFixed(1),54,3072-dm*10*k-1)}
-  stex.needsUpdate=true}
+const kc=kp(.5);
+solid(new THREE.BoxGeometry(KL,.2,.25),M.wood,kc.x,kc.y,gnd(kc.x,kc.y)+.1,KA);
+for(let i=0;i<NF;i++){const t=ft(i),k=kp(t),w=fw(t),h=fh(t);solid(new THREE.BoxGeometry(.2,.14,2*w),M.wood,k.x,k.y,gnd(k.x,k.y)+.27,KA);for(const s of[-1,1]){const q=side(t,s);solid(new THREE.BoxGeometry(.16,h,.16),M.wood,q.x,q.y,q.h-h/2,KA)}}
+solid(new THREE.BoxGeometry(.24,.55,.24),M.wood,K0.x,K0.y,gnd(K0.x,K0.y)+.275,KA);
+solid(new THREE.BoxGeometry(.24,.5,.24),M.wood,K1.x,K1.y,gnd(K1.x,K1.y)+.25,KA);
+{const m=solid(new THREE.CylinderGeometry(.13,.19,2.45,10),M.iron,C0.x,C0.y,gnd(C0.x,C0.y)+.19);m.rotation.set(0,CA,-Math.PI/2);
+ const cb={x:C0.x-CD.x*1.32,y:C0.y-CD.y*1.32};solid(new THREE.SphereGeometry(.09,8,6),M.iron,cb.x,cb.y,gnd(cb.x,cb.y)+.19);}
+{const sd={x:AR.x-AC.x,y:AR.y-AC.y},L=hyp(sd.x,sd.y);sd.x/=L;sd.y/=L;const a=Math.atan2(sd.y,sd.x),mid={x:(AC.x+AR.x)/2-sd.x*.075,y:(AC.y+AR.y)/2-sd.y*.075};
+ const m=solid(new THREE.CylinderGeometry(.06,.06,L-.15,8),M.iron,mid.x,mid.y,gnd(mid.x,mid.y)+.07);m.rotation.set(0,a,-Math.PI/2);
+ for(const s of[-1,1]){const aa=a+s*50*R,q={x:AC.x+Math.cos(aa)*.42,y:AC.y+Math.sin(aa)*.42};solid(new THREE.BoxGeometry(.9,.09,.11),M.iron,q.x,q.y,gnd(q.x,q.y)+.06,aa)}
+ const st={x:AR.x-sd.x*.35,y:AR.y-sd.y*.35};solid(new THREE.BoxGeometry(1.5,.1,.12),M.iron,st.x,st.y,gnd(st.x,st.y)+.12,a+Math.PI/2);
+ const r=solid(new THREE.TorusGeometry(.15,.03,6,18),M.iron,AR.x,AR.y,gnd(AR.x,AR.y)+.05);r.rotation.x=Math.PI/2;}
+{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;solid(new THREE.IcosahedronGeometry(.28,0),M.stone,BS.x,BS.y,gnd(BS.x,BS.y)+.1);
+ for(let i=0;i<18;i++){const a=r()*6.283,d=.45+r()*1.3,rr=.08+r()*.14,x=BS.x+Math.cos(a)*d*1.3,y=BS.y+Math.sin(a)*d*.8;solid(new THREE.IcosahedronGeometry(rr,0),M.stone,x,y,gnd(x,y)+rr*.45,r()*3)}}
+for(const k in DAT){const d=DAT[k],g0=gnd(d.x,d.y);solid(new THREE.CylinderGeometry(.035,.05,d.peg,6),M.peg,d.x,d.y,g0+d.peg/2);solid(new THREE.CylinderGeometry(.06,.06,.04,8),M.cap,d.x,d.y,d.h);
+  solid(new THREE.CylinderGeometry(.022,.022,2,8),M.pole,d.x+.3,d.y+.15,gnd(d.x+.3,d.y+.15)+1,0,site,false)}
 
-/* wreck */
-solid(new THREE.BoxGeometry(KL,.2,.25),M.wood,kp(.5).x,kp(.5).y,.1,KA);
-for(let i=0;i<NF;i++){const t=ft(i),k=kp(t),w=fw(t),h=fh(t);solid(new THREE.BoxGeometry(.2,.14,2*w),M.wood,k.x,k.y,.27,KA);for(const s of[-1,1]){const q=side(t,s);solid(new THREE.BoxGeometry(.16,h,.16),M.wood,q.x,q.y,h/2,KA)}}
-solid(new THREE.BoxGeometry(.24,.55,.24),M.wood,K0.x,K0.y,.275,KA);
-solid(new THREE.BoxGeometry(.24,.5,.24),M.wood,K1.x,K1.y,.25,KA);
-{const m=solid(new THREE.CylinderGeometry(.13,.19,2.45,10),M.iron,C0.x,C0.y,.19);m.rotation.set(0,CA,-Math.PI/2);
- solid(new THREE.SphereGeometry(.09,8,6),M.iron,C0.x-CD.x*1.32,C0.y-CD.y*1.32,.19);}
-{const sd={x:AR.x-AC.x,y:AR.y-AC.y},L=hyp(sd.x,sd.y);sd.x/=L;sd.y/=L;const a=Math.atan2(sd.y,sd.x);
- const m=solid(new THREE.CylinderGeometry(.06,.06,L-.15,8),M.iron,(AC.x+AR.x)/2-sd.x*.075,(AC.y+AR.y)/2-sd.y*.075,.07);m.rotation.set(0,a,-Math.PI/2);
- for(const s of[-1,1]){const aa=a+s*50*R;solid(new THREE.BoxGeometry(.9,.09,.11),M.iron,AC.x+Math.cos(aa)*.42,AC.y+Math.sin(aa)*.42,.06,aa)}
- solid(new THREE.BoxGeometry(1.5,.1,.12),M.iron,AR.x-sd.x*.35,AR.y-sd.y*.35,.12,a+Math.PI/2);
- const r=solid(new THREE.TorusGeometry(.15,.03,6,18),M.iron,AR.x,AR.y,.05);r.rotation.x=Math.PI/2;}
-{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;solid(new THREE.IcosahedronGeometry(.28,0),M.stone,BS.x,BS.y,.1);
- for(let i=0;i<18;i++){const a=r()*6.283,d=.45+r()*1.3,rr=.08+r()*.14;solid(new THREE.IcosahedronGeometry(rr,0),M.stone,BS.x+Math.cos(a)*d*1.3,BS.y+Math.sin(a)*d*.8,rr*.45,r()*3)}}
-for(const k in DAT){const d=DAT[k];solid(new THREE.CylinderGeometry(.035,.05,d.h,6),M.peg,d.x,d.y,d.h/2);solid(new THREE.CylinderGeometry(.06,.06,.04,8),M.cap,d.x,d.y,d.h)}
+for(const[x,y,sx,sy,sz] of[[-16,-24,13,2.4,6],[3,-28,15,3,7],[22,-25,12,2.2,6],[40,-29,14,2.8,7],[-34,-30,13,2.6,7]]){const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,14),M.dune);m.scale.set(sx,sy,sz);m.position.copy(v3(x,y,gnd(x,y)-.4));scene.add(m);
+  const pts=[];for(let i=0;i<7;i++){const tx=x+(i-3)*sx*.2,ty=y+(i%2?1:-1)*sz*.2,th=gnd(x,y)-.4+sy*.85;for(let j=0;j<3;j++)pts.push(v3(tx+j*.25,ty,th),v3(tx+j*.25+(j-1)*.35,ty,th+.9))}scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),M.pen))}
+{const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,12),M.dune);m.scale.set(34,3.2,7);m.position.copy(v3(30,95,-1.2));scene.add(m)}
+const gulls=[0,1,2].map(i=>{const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-.4,.12,0),new THREE.Vector3(0,0,0),new THREE.Vector3(.4,.12,0)]);const l=new THREE.Line(geo,M.gull);scene.add(l);return{l,r:15+i*6,sp:.05+i*.013,ph:i*2.1,h:8+i*1.6}});
 
-/* survey points */
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(320,320),M.sea);sea.rotation.x=-Math.PI/2;sea.position.set(10,-.6,-5);scene.add(sea);
+const NFO=241,mkFoam=()=>{const l=new THREE.Line(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(NFO*3),3)),M.foam);l.frustumCulled=false;scene.add(l);return l};
+const foam=mkFoam(),foam2=mkFoam();
+function drawFoam(t){const lv=level(),y0=5-lv/.05;for(const[l,off,amp] of[[foam,0,.22],[foam2,.9,.14]]){const a=l.geometry.attributes.position;for(let i=0;i<NFO;i++){const x=-110+i;const y=y0+off+amp*Math.sin(x*.45+t*.6+off*3)+.12*Math.sin(x*.13-t*.3);a.setXYZ(i,x,lv+.01,-y)}a.needsUpdate=true}}
+
 const HIT=[];
 for(const p of PTS){const m=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),M.pt);m.position.copy(v3(p.x,p.y,p.h));scene.add(m);
   const h=new THREE.Mesh(new THREE.SphereGeometry(.42,8,6),M.hit);h.position.copy(m.position);h.userData.id=p.id;scene.add(h);HIT.push(h)}
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.13,.2,28),M.sel);selRing.rotation.x=-Math.PI/2;scene.add(selRing);
 
-/* labels */
 const LB=[];
 function mkLab(pos,txt,cls,perm){const el=document.createElement('div');el.className='lab '+(cls||'');el.textContent=txt;labs.appendChild(el);const o={el,pos,perm,hide:false};LB.push(o);return o}
 function clearLabs(){for(let i=LB.length-1;i>=0;i--)if(!LB[i].perm){LB[i].el.remove();LB.splice(i,1)}}
-for(const k in DAT){const d=DAT[k];mkLab(v3(d.x,d.y,d.h+.12),k,'d',1)}
+for(const k in DAT){const d=DAT[k];mkLab(v3(d.x,d.y,d.h+.14),k,'d',1)}
 const PL={};for(const p of PTS)PL[p.id]=mkLab(v3(p.x,p.y,p.h+.12),p.id+' · '+p.n,'p',1);
-const tmp=new THREE.Vector3();
-function placeLabs(){const w=stage.clientWidth,h=stage.clientHeight;for(const o of LB){if(o.hide){o.el.style.display='none';continue}tmp.copy(o.pos).project(cam);if(tmp.z>1||tmp.z<-1||Math.abs(tmp.x)>1.2||Math.abs(tmp.y)>1.2){o.el.style.display='none';continue}const lx=(tmp.x+1)/2*w,ly=(1-tmp.y)/2*h;if(scopeOn){const z=scopeSize();if(lx>w-z-60&&ly>VIS-z-30&&ly<VIS){o.el.style.display='none';continue}}o.el.style.display='';o.el.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-115%)`}}
+const tmp=new THREE.Vector3();let IR=null;
+function placeLabs(){const w=stage.clientWidth,h=stage.clientHeight;for(const o of LB){if(o.hide){o.el.style.display='none';continue}tmp.copy(o.pos).project(cam);if(tmp.z>1||tmp.z<-1||Math.abs(tmp.x)>1.2||Math.abs(tmp.y)>1.2){o.el.style.display='none';continue}
+  const lx=(tmp.x+1)/2*w,ly=(1-tmp.y)/2*h;if(IR&&lx>IR.x0-50&&ly>IR.y0-8&&lx<IR.x1+50&&ly<IR.y1+30){o.el.style.display='none';continue}
+  o.el.style.display='';o.el.style.transform=`translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px) translate(-50%,-115%)`}}
 
-/* construction helpers */
 const UPV=new THREE.Vector3(0,1,0);
 function clearG(){G.traverse(o=>{if(o.geometry)o.geometry.dispose()});while(G.children.length)G.remove(G.children[0]);clearLabs()}
 function tube(a,b,r=.018,mat=M.tape){const d=b.clone().sub(a),L=d.length();if(L<.005)return;const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,6,1),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(UPV,d.divideScalar(L));G.add(m)}
@@ -385,61 +646,71 @@ function flat(geo,mat,h){const m=new THREE.Mesh(geo,mat);m.rotation.x=-Math.PI/2
 const lab=(p,t,c)=>mkLab(p,t,c,0);
 const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
 function cross(x,y,h,s,mat){line([v3(x-s,y-s,h),v3(x+s,y+s,h)],mat);line([v3(x-s,y+s,h),v3(x+s,y-s,h)],mat)}
-function tripod(x,y,top){for(let i=0;i<3;i++){const a=i*2.094+.4;tube(v3(x,y,top),v3(x+Math.cos(a)*.55,y+Math.sin(a)*.55,0),.02,M.kit)}}
+function tripod(x,y,top){for(let i=0;i<3;i++){const a=i*2.094+.4,fx=x+Math.cos(a)*.55,fy=y+Math.sin(a)*.55;tube(v3(x,y,top),v3(fx,fy,gnd(fx,fy)),.02,M.kit)}}
+function plumb(P,h){line([v3(P.x,P.y,h),v3(P.x,P.y,P.h+.09)],M.dash);const c=solid(new THREE.ConeGeometry(.035,.09,8),M.cap,P.x,P.y,P.h+.06,0,G,false);c.rotation.x=Math.PI}
 const RO=(rows,note='',warn=false)=>'<dl>'+rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl>'+(note?`<p class="note${warn?' warn':''}">${note}</p>`:'');
+const waterRow=P=>{if(!S.tide)return[];const d=depthAt(P);return[['Sea at the point',d>0?f2(d)+' m deep':'dry, '+f2(-d)+' m above']]};
 const cx2=(a,ra,b,rb)=>{const dx=b.x-a.x,dy=b.y-a.y,d=hyp(dx,dy);if(d>ra+rb||d<Math.abs(ra-rb))return null;const l=(ra*ra-rb*rb+d*d)/(2*d),hh=Math.sqrt(Math.max(0,ra*ra-l*l)),mx=a.x+dx*l/d,my=a.y+dy*l/d;return[{x:mx-dy*hh/d,y:my+dx*hh/d},{x:mx+dy*hh/d,y:my-dx*hh/d}]};
 const sideOf=(a,b,s)=>(b.x-a.x)*(s.y-a.y)-(b.y-a.y)*(s.x-a.x);
 
-/* ---------- state ---------- */
-const S={m:'base',pt:'5',b:{sq:1,err:.5,t345:false},t:{pair:'AB',err:5,dsm:false,pole:false},r:{st:'A',ang:.5,err:.5},l:{set:'mid',col:0,err:1,plane:true,self:false},s:{sub:'ts',ang:3,dist:2,cls:'rtk'},plot:true,names:false,wash:true,uw:false,quiz:0};
-const BK={base:[],tri:[],dsm:[],rad:[],lev:[],ts:[],gnss:[]};
-const key=()=>S.m=='tri'?(S.t.dsm?'dsm':'tri'):S.m=='ts'?S.s.sub:S.m;
-const anim={p:1};
+const hb=x=>DAT.A.h+(DAT.B.h-DAT.A.h)*x/20;
+function tgBase(P){const s=S.b.s,fx=P.x+s,o=hyp(P.y,s),u=fx<17?1:-1,v={x:(P.x-fx)/o,y:P.y/o},a={x:fx+u*3,y:0},b={x:fx+v.x*4,y:v.y*4};return{c:fx,o,u,v,diag:hyp(a.x-b.x,a.y-b.y)}}
+function tgTri(P){const A=DAT[S.t.pair[0]],B=DAT[S.t.pair[1]];return{d1:hyp(P.x-A.x,P.y-A.y),d2:hyp(P.x-B.x,P.y-B.y)}}
+function tgRad(P){const St=DAT[S.r.st];return{b:brg(St,P),d:hyp(P.x-St.x,P.y-St.y)}}
+const LS={mid:{x:10,y:-3.5},nearA:{x:1.6,y:-2.2}},HI=1.45;
+const eyeH=()=>{const L=LS[S.l.set];return gnd(L.x,L.y)+HI};
+const ldist=(x,y)=>{const L=LS[S.l.set];return hyp(x-L.x,y-L.y)};
+const rd=(x,y,h,noise)=>eyeH()-h+ldist(x,y)*S.l.col*1e-4+(noise?gs()*S.l.err/1000:0);
+const RD={base:[['in-c','c','tape','Chainage'],['in-o','o','tape','Offset']],tri:[['in-d1','d1','tape','First tape'],['in-d2','d2','tape','Second tape']],rad:[['in-b','b','compass','Bearing'],['in-d','d','tape','Distance']],lev:[['in-r','r','staff','Staff']]};
+const TOL={tape:.01,compass:.75,staff:.0025};
+const target=(k,P)=>k=='base'?tgBase(P):k=='tri'?tgTri(P):k=='rad'?tgRad(P):k=='lev'?{r:rd(P.x,P.y,P.h)}:null;
+const angd=(a,b)=>Math.abs(((a-b+540)%360)-180);
 
-/* ---------- baseline and offset ---------- */
-function bBase(p){const P=Pt(S.pt),A=DAT.A,B=DAT.B,th=S.b.sq*R,g=.03;
-  tube(v3(A.x,A.y,g),v3(B.x,B.y,g),.02);
-  for(let c=0;c<=20;c++)line([v3(c,0,g),v3(c,-(c%5?.12:.28),g)],M.pen);
-  for(let c=5;c<20;c+=5)lab(v3(c,-.55,0),String(c),'s');
-  const fx=P.x+P.y*Math.tan(th),off=P.y/Math.cos(th),E=mix({x:fx,y:0},P,p);
-  tube(v3(fx,0,g),v3(E.x,E.y,g),.016);
-  line([v3(P.x,P.y,P.h),v3(P.x,P.y,g)],M.dash);
-  const vx=(P.x-fx)/off,vy=P.y/off,ux=P.x<17?1:-1,s=.35;
-  line([v3(fx+ux*s,0,g),v3(fx+ux*s+vx*s,vy*s,g),v3(fx+vx*s,vy*s,g)],M.blue);
-  if(th){line([v3(P.x,0,g),v3(P.x,P.y,g)],M.bdash);lab(v3(P.x,-.3,0),'true foot','s')}
-  lab(v3(fx,0,.05),'ch '+f2(fx),'m');lab(v3((fx+P.x)/2,P.y/2,.05),f2(off)+' m','m');
-  let note='';
-  if(S.b.t345){const a={x:fx+ux*3,y:0},b={x:fx+vx*4,y:vy*4},hy=hyp(a.x-b.x,a.y-b.y),h2=g+.012;
+function bBase(p){const P=Pt(S.pt),A=DAT.A,B=DAT.B,T=tgBase(P),fx=T.c,h0=hb(fx),self=S.self;
+  tube(v3(A.x,A.y,A.h),v3(B.x,B.y,B.h),.02);
+  for(let c=0;c<=20;c++)line([v3(c,0,hb(c)),v3(c,-(c%5?.12:.28),hb(c))],M.pen);
+  for(let c=5;c<20;c+=5)lab(v3(c,-.55,hb(c)),String(c),'s');
+  const E=mix({x:fx,y:0},P,p);tube(v3(fx,0,h0),v3(E.x,E.y,h0),.016);
+  if(p>=1)plumb(P,h0);
+  const s=.35,{u,v}=T;line([v3(fx+u*s,0,h0),v3(fx+u*s+v.x*s,v.y*s,h0),v3(fx+v.x*s,v.y*s,h0)],M.blue);
+  if((!self||S.reveal)&&Math.abs(S.b.s)>.004){line([v3(P.x,0,hb(P.x)),v3(P.x,P.y,hb(P.x))],M.bdash);lab(v3(P.x,-.3,hb(P.x)),'square','s')}
+  if(!self){lab(v3(fx,0,h0+.05),'ch '+f2(fx),'m');lab(v3((fx+P.x)/2,P.y/2,h0+.05),f2(T.o)+' m','m')}
+  LOUPE=[{l:'Chainage (baseline tape)',v:T.c},{l:'Offset (at the plumb bob)',v:T.o}];
+  let note=self?'Swing the offset tape until its reading at the plumb bob is smallest, or lay out a 3-4-5. Then read both tapes in the magnifier.':'';
+  if(S.b.t345){const a={x:fx+u*3,y:0},b={x:fx+v.x*4,y:v.y*4},h2=h0+.012,ok=Math.abs(T.diag-5)<.005;
     line([v3(fx,0,h2),v3(a.x,0,h2)],M.red);line([v3(fx,0,h2),v3(b.x,b.y,h2)],M.red);line([v3(a.x,0,h2),v3(b.x,b.y,h2)],M.rdash);
-    lab(v3(fx+ux*1.5,-.1,.05),'3','e');lab(v3((a.x+b.x)/2,(a.y+b.y)/2,.05),Math.abs(hy-5)<.005?'5.00 ✓':f2(hy)+' ≠ 5','e');
-    note=Math.abs(hy-5)<.005?'The 3-4-5 triangle closes: the offset is square.':`The diagonal reads ${f2(hy)} m, not 5 m: the offset is not square. Swing it until the diagonal reads 5.00.`}
-  const e=hyp(fx-P.x,off-P.y);
-  if(!note)note=th?`Off square by ${Math.abs(S.b.sq)}°, this point would plot ${fmtD(e)} from where it really is, almost all of it along the baseline.`:'Square offset: the point plots where it is, apart from tape reading error.';
-  if(P.y>5)note+=` This is a long offset (${f2(P.y)} m); trilateration would be safer.`;
-  return RO([['Chainage',f2(fx)+' m'],['Offset (left)',f2(off)+' m'],['Height above tape',f2(P.h-g)+' m']],note,th!=0||P.y>5)}
-function bookBase(P){const th=S.b.sq*R,e=S.b.err/100,fx=P.x+P.y*Math.tan(th),off=P.y/Math.cos(th),c=rnd(fx+gs()*e,.01),o=rnd(off+gs()*e,.01);return{id:P.id,c,o,px:c,py:o,e:hyp(c-P.x,o-P.y)}}
+    lab(v3(fx+u*1.5,-.1,h2),'3','e');lab(v3(fx+v.x*2+.2,v.y*2,h2),'4','e');lab(v3((a.x+b.x)/2,(a.y+b.y)/2,h2),self?'5 ?':ok?'5.00 ✓':f2(T.diag),'e');
+    LOUPE.push({l:'3-4-5 diagonal (aim for 5.00)',v:T.diag})}
+  const e=hyp(fx-P.x,T.o-P.y);
+  if(!self)note=Math.abs(S.b.s)>.004?`Off square by ${f1(Math.abs(S.b.s)*100)} cm along the baseline: this point would plot ${fmtD(e)} from where it is.`:'Square: the point plots where it is, apart from reading error.';
+  if(P.y>5)note+=` A long offset (${f1(P.y)} m): trilateration would be safer.`;
+  const rows=self?[['Plumb drop',f2(h0-P.h)+' m'],...waterRow(P)]:[['Chainage',f2(fx)+' m'],['Offset (left)',f2(T.o)+' m'],['Plumb drop',f2(h0-P.h)+' m'],...waterRow(P)];
+  return RO(rows,note,!self&&(Math.abs(S.b.s)>.004||P.y>5))}
+function bookBase(P,auto){const T=tgBase(P);let c,o;
+  if(S.self&&!auto){c=num('in-c');o=num('in-o');if(c==null||o==null)return'Write the chainage and the offset in the boxes first.'}
+  else{const e=S.b.err/100;c=rnd(T.c+gs()*e,.01);o=rnd(T.o+gs()*e,.01)}
+  return{id:P.id,c,o,s:S.b.s,dg:S.b.t345?T.diag:null,px:c,py:o,e:hyp(c-P.x,o-P.y),mis:S.self&&!auto&&(Math.abs(c-T.c)>TOL.tape||Math.abs(o-T.o)>TOL.tape)}}
 
-/* ---------- trilateration ---------- */
 function triFix(A,B,da,db,ref){const s=cx2(A,da,B,db);if(!s)return null;return sideOf(A,B,s[0])*sideOf(A,B,ref)>0?s[0]:s[1]}
-function bTri(p){if(S.t.dsm)return bDsm(p);const P=Pt(S.pt),[a,b]=S.t.pair.split(''),A=DAT[a],B=DAT[b],g=.03,e=S.t.err/100;
-  const dA=hyp(P.x-A.x,P.y-A.y),dB=hyp(P.x-B.x,P.y-B.y);
-  for(const[D,d] of[[A,dA],[B,dB]]){const E=mix(D,P,p);tube(v3(D.x,D.y,g),v3(E.x,E.y,g),.016);
-    const am=Math.atan2(P.y-D.y,P.x-D.x);arc(D.x,D.y,d,g,M.pen,am-.3,am+.3,40);
-    if(e>0){arc(D.x,D.y,d+e,g,M.rdash,am-.12,am+.12,24);if(d>e)arc(D.x,D.y,d-e,g,M.rdash,am-.12,am+.12,24)}
-    lab(v3((D.x+P.x)/2,(D.y+P.y)/2,.05),f2(d)+' m','m')}
-  line([v3(P.x,P.y,P.h),v3(P.x,P.y,g)],M.dash);
-  const ga=Math.acos(((A.x-P.x)*(B.x-P.x)+(A.y-P.y)*(B.y-P.y))/(dA*dB))/R;
-  let size=0;
-  if(e>0){const q=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>triFix(A,B,dA+i*e,dB+j*e,P));
-    if(q.every(Boolean)){flat(new THREE.ShapeGeometry(new THREE.Shape(q.map(o=>new THREE.Vector2(o.x,o.y)))),M.fill,g+.006);for(const o of q)for(const r of q)size=Math.max(size,hyp(o.x-r.x,o.y-r.y)/2)}}
+function bTri(p){if(S.t.dsm)return bDsm(p);const P=Pt(S.pt),[a,b]=S.t.pair.split(''),A=DAT[a],B=DAT[b],self=S.self,e=self?.01:S.t.err/100,T=tgTri(P);
+  for(const[D,d] of[[A,T.d1],[B,T.d2]]){const E=mix(D,P,p);tube(v3(D.x,D.y,D.h),v3(E.x,E.y,D.h),.016);if(p>=1)line([v3(P.x,P.y,D.h),v3(P.x,P.y,P.h+.09)],M.dash);
+    const am=Math.atan2(P.y-D.y,P.x-D.x);arc(D.x,D.y,d,D.h,M.pen,am-.3,am+.3,40);
+    if(!self&&e>0){arc(D.x,D.y,d+e,D.h,M.rdash,am-.12,am+.12,24);if(d>e)arc(D.x,D.y,d-e,D.h,M.rdash,am-.12,am+.12,24)}
+    if(!self)lab(v3((D.x+P.x)/2,(D.y+P.y)/2,D.h+.05),f2(d)+' m','m')}
+  if(p>=1){const c=solid(new THREE.ConeGeometry(.035,.09,8),M.cap,P.x,P.y,P.h+.06,0,G,false);c.rotation.x=Math.PI}
+  const ga=Math.acos(((A.x-P.x)*(B.x-P.x)+(A.y-P.y)*(B.y-P.y))/(T.d1*T.d2))/R;let size=0;
+  const q=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>triFix(A,B,T.d1+i*e,T.d2+j*e,P));
+  if(e>0&&q.every(Boolean)){flat(new THREE.ShapeGeometry(new THREE.Shape(q.map(o=>new THREE.Vector2(o.x,o.y)))),M.fill,P.h+.01);for(const o of q)for(const r of q)size=Math.max(size,hyp(o.x-r.x,o.y-r.y)/2)}
   lab(v3(P.x,P.y,P.h+.45),'γ '+Math.round(ga)+'°','e');
-  const weak=ga<30||ga>150;
-  return RO([[`From ${a}`,f2(dA)+' m'],[`From ${b}`,f2(dB)+' m'],['Arcs cross at',Math.round(ga)+'°'],['Point could be out by',e?'± '+fmtD(size):'—']],
-    weak?'Weak fix: the arcs cross at a shallow angle, so the point can slide along them. Try another pair of datums.':'Strong fix: the arcs cross cleanly.',weak)}
-function bookTri(P){const[a,b]=S.t.pair.split(''),A=DAT[a],B=DAT[b],e=S.t.err/100,d1=rnd(hyp(P.x-A.x,P.y-A.y)+gs()*e,.01),d2=rnd(hyp(P.x-B.x,P.y-B.y)+gs()*e,.01),f=triFix(A,B,d1,d2,P);
-  return f?{id:P.id,pr:a+'–'+b,d1,d2,px:f.x,py:f.y,e:hyp(f.x-P.x,f.y-P.y)}:{id:P.id,pr:a+'–'+b,d1,d2,e:null}}
+  LOUPE=[{l:`Tape from ${a}`,v:T.d1},{l:`Tape from ${b}`,v:T.d2}];
+  const weak=ga<30||ga>150,rows=self?[['Tapes cross at',Math.round(ga)+'°'],['A 1 cm misread moves it',fmtD(size)],...waterRow(P)]:[[`From ${a}`,f2(T.d1)+' m'],[`From ${b}`,f2(T.d2)+' m'],['Tapes cross at',Math.round(ga)+'°'],['Could be out by',e?'± '+fmtD(size):'—'],...waterRow(P)];
+  return RO(rows,weak?'Weak fix: the tapes cross at a shallow angle, so the point can slide along the arcs (the shaded shape). Try another pair of datums.':'Strong fix: the tapes cross cleanly.',weak)}
+function bookTri(P,auto){const[a,b]=S.t.pair.split(''),A=DAT[a],B=DAT[b],T=tgTri(P);let d1,d2;
+  if(S.self&&!auto){d1=num('in-d1');d2=num('in-d2');if(d1==null||d2==null)return'Write both tape readings in the boxes first.'}
+  else{const e=S.t.err/100;d1=rnd(T.d1+gs()*e,.01);d2=rnd(T.d2+gs()*e,.01)}
+  const f=triFix(A,B,d1,d2,P),mis=S.self&&!auto&&(Math.abs(d1-T.d1)>TOL.tape||Math.abs(d2-T.d2)>TOL.tape);
+  return f?{id:P.id,pr:a+'–'+b,d1,d2,px:f.x,py:f.y,e:hyp(f.x-P.x,f.y-P.y),mis}:{id:P.id,pr:a+'–'+b,d1,d2,e:null,mis}}
 
-/* DSM: slope distances from all datums, least squares in 3D */
 function dsmDat(){const o={};for(const k in DAT)o[k]={...DAT[k]};if(S.t.pole)o.C.h+=2;return o}
 function inv3(m){const[a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2],A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;if(Math.abs(det)<1e-14)return null;
   return[[A/det,-(b*i-c*h)/det,(b*f-c*e)/det],[B/det,(a*i-c*g)/det,-(a*f-c*d)/det],[C/det,-(a*h-b*g)/det,(a*e-b*d)/det]]}
@@ -448,165 +719,218 @@ function nrm(X,Dd,ds,e,hg){const A=[[0,0,0],[0,0,0],[0,0,0]],g=[0,0,0],w=1/Math.
   for(const k in Dd){const o=Dd[k],dx=X[0]-o.x,dy=X[1]-o.y,dz=X[2]-o.h,r=hyp(dx,dy,dz)||1e-9,J=[dx/r,dy/r,dz/r],res=(ds?ds[i]:r)-r;i++;for(let u=0;u<3;u++){g[u]+=w*J[u]*res;for(let v=0;v<3;v++)A[u][v]+=w*J[u]*J[v]}}
   A[2][2]+=1/GAUGE**2;g[2]+=(hg==null?0:hg-X[2])/GAUGE**2;return{A,g}}
 function lsq(Dd,ds,e,hg){let X=[10,5.5,hg];for(let it=0;it<60;it++){const{A,g}=nrm(X,Dd,ds,e,hg),I=inv3(A);if(!I)break;let s=I.map(r=>r[0]*g[0]+r[1]*g[1]+r[2]*g[2]);const n=hyp(...s);if(n>2)s=s.map(v=>v*2/n);X=X.map((v,j)=>v+s[j]);if(n<1e-9)break}return X}
-function bDsm(p){const P=Pt(S.pt),Dd=dsmDat(),e=S.t.err/100,T=v3(P.x,P.y,P.h),rows=[];
+function bDsm(p){const P=Pt(S.pt),Dd=dsmDat(),e=S.t.err/100,T=v3(P.x,P.y,P.h),rows=[];LOUPE=[];
   if(S.t.pole){const C=DAT.C;tube(v3(C.x,C.y,C.h),v3(C.x,C.y,C.h+2),.03,M.kit);lab(v3(C.x,C.y,C.h+2.15),'C on pole','d')}
   for(const k in Dd){const d=Dd[k],a=v3(d.x,d.y,d.h),L=a.distanceTo(T);tube(a,a.clone().lerp(T,p),.014);lab(a.clone().lerp(T,.5),f2(L),'m');rows.push([`Slope from ${k}`,f2(L)+' m'])}
   const I=inv3(nrm([P.x,P.y,P.h],Dd,null,e).A),sh=Math.sqrt(I[0][0]+I[1][1]),sz=Math.sqrt(I[2][2]);
-  rows.push(['Expected error, plan','± '+fmtD(sh)],['Expected error, height','± '+fmtD(sz)]);
-  return RO(rows,sz>3*sh?'Height is poorly fixed: the tapes run nearly level, so it leans on the depth gauge (±10 cm). A datum at a different height would tighten it.':'The datums are spread in height too, so the vertical is well fixed.',sz>3*sh)}
+  rows.push(['Expected error, plan','± '+fmtD(sh)],['Expected error, height','± '+fmtD(sz)],...waterRow(P));
+  return RO(rows,sz>3*sh?'Height is poorly fixed: the tapes run nearly level, so it leans on the depth gauge (±10 cm). A datum at a different height, and careful taping, would tighten it.':'The datums are spread in height too, so the vertical is well fixed.',sz>3*sh)}
 function bookDsm(P){const Dd=dsmDat(),e=S.t.err/100,d=Object.keys(Dd).map(k=>{const o=Dd[k];return rnd(hyp(P.x-o.x,P.y-o.y,P.h-o.h)+gs()*e,.01)}),hg=rnd(P.h+gs()*GAUGE,.01),X=lsq(Dd,d,e,hg);
   return{id:P.id,d,px:X[0],py:X[1],e:hyp(X[0]-P.x,X[1]-P.y),ez:Math.abs(X[2]-P.h)}}
 
-/* ---------- radial ---------- */
-function bRad(p){const P=Pt(S.pt),St=DAT[S.r.st],g=.03,b=brg(St,P),d=hyp(P.x-St.x,P.y-St.y),ang=S.r.ang;
-  const E=mix(St,P,p);tube(v3(St.x,St.y,g),v3(E.x,E.y,g),.016);
-  line([v3(P.x,P.y,P.h),v3(P.x,P.y,g)],M.dash);
-  line([v3(St.x,St.y,g),v3(St.x,St.y+2.6,g)],M.bdash);lab(v3(St.x,St.y+2.8,.05),'N','m');
-  const r=1.5;arc(St.x,St.y,r,g,M.blue,Math.PI/2,(90-b*p)*R,72);
-  const am=(90-b/2)*R;lab(v3(St.x+Math.cos(am)*(r+.4),St.y+Math.sin(am)*(r+.4),.05),f1(b)+'°','m');
-  lab(v3((St.x+P.x)/2,(St.y+P.y)/2,.05),f2(d)+' m','m');
-  if(ang>0)for(const s of[-1,1]){const bb=(b+s*ang)*R;line([v3(St.x,St.y,g),v3(St.x+(d+.6)*Math.sin(bb),St.y+(d+.6)*Math.cos(bb),g)],M.rdash)}
-  const lat=d*Math.tan(ang*R);
-  return RO([['From station',S.r.st],['Bearing (grid)',f1(b)+'°'],['Distance',f2(d)+' m'],['Sideways error',ang?'± '+fmtD(lat):'—']],ang?`± ${ang}° at ${f2(d)} m swings the point ${fmtD(lat)} either side of the true line (the red fan).`:'')}
-function bookRad(P){const St=DAT[S.r.st],b=rnd(brg(St,P)+gs()*S.r.ang,.1),d=rnd(hyp(P.x-St.x,P.y-St.y)+gs()*S.r.err/100,.01),x=St.x+d*Math.sin(b*R),y=St.y+d*Math.cos(b*R);return{id:P.id,st:S.r.st,b,d,px:x,py:y,e:hyp(x-P.x,y-P.y)}}
+function bRad(p){const P=Pt(S.pt),St=DAT[S.r.st],T=tgRad(P),b=T.b,d=T.d,ang=S.r.ang,self=S.self,h=St.h;
+  const E=mix(St,P,p);tube(v3(St.x,St.y,h),v3(E.x,E.y,h),.016);if(p>=1)plumb(P,h);
+  line([v3(St.x,St.y,h),v3(St.x,St.y+2.6,h)],M.bdash);lab(v3(St.x,St.y+2.8,h+.05),'N','m');
+  const r=1.5;arc(St.x,St.y,r,h,M.blue,Math.PI/2,(90-b*p)*R,72);
+  if(!self){const am=(90-b/2)*R;lab(v3(St.x+Math.cos(am)*(r+.4),St.y+Math.sin(am)*(r+.4),h+.05),f1(b)+'°','m');lab(v3((St.x+P.x)/2,(St.y+P.y)/2,h+.05),f2(d)+' m','m')}
+  if(!self&&ang>0)for(const s of[-1,1]){const bb=(b+s*ang)*R;line([v3(St.x,St.y,h),v3(St.x+(d+.6)*Math.sin(bb),St.y+(d+.6)*Math.cos(bb),h)],M.rdash)}
+  LOUPE=[{k:'comp',l:'Compass card',v:b},{l:'Tape (at the plumb bob)',v:d}];
+  const lat=d*Math.tan((self?.5:ang)*R);
+  const rows=self?[['From station',S.r.st],['Half a degree here is',fmtD(lat)+' sideways'],...waterRow(P)]:[['From station',S.r.st],['Bearing (grid)',f1(b)+'°'],['Distance',f2(d)+' m'],['Sideways error',ang?'± '+fmtD(lat):'—'],...waterRow(P)];
+  return RO(rows,self?'Read the compass card at the red lubber line to half a degree, and the tape at the plumb bob.':ang?`± ${ang}° at ${f2(d)} m swings the point ${fmtD(lat)} either side of the true line (the red fan).`:'')}
+function bookRad(P,auto){const St=DAT[S.r.st],T=tgRad(P);let b,d;
+  if(S.self&&!auto){b=num('in-b');d=num('in-d');if(b==null||d==null)return'Write the bearing and the distance in the boxes first.'}
+  else{b=rnd(T.b+gs()*S.r.ang,.1);d=rnd(T.d+gs()*S.r.err/100,.01)}
+  b=((b%360)+360)%360;const x=St.x+d*Math.sin(b*R),y=St.y+d*Math.cos(b*R);
+  return{id:P.id,st:S.r.st,b,d,px:x,py:y,e:hyp(x-P.x,y-P.y),mis:S.self&&!auto&&(angd(b,T.b)>TOL.compass||Math.abs(d-T.d)>TOL.tape)}}
 
-/* ---------- levelling ---------- */
-const LS={mid:{x:10,y:-3.5},nearA:{x:1.6,y:-2.2}},HI=1.45;
-const ldist=(x,y)=>{const L=LS[S.l.set];return hyp(x-L.x,y-L.y)};
-const rd=(x,y,h,noise)=>HI-h+ldist(x,y)*S.l.col*1e-4+(noise?gs()*S.l.err/1000:0);
 function staff(x,y,h){const L=LS[S.l.set];solid(new THREE.BoxGeometry(.1,3,.035),M.staff,x,y,h+1.5,Math.atan2(L.x-x,-(L.y-y)),G)}
-function bLev(p){const P=Pt(S.pt),L=LS[S.l.set],A=DAT.A,az=Math.atan2(P.y-L.y,P.x-L.x);
-  tripod(L.x,L.y,HI-.1);
-  solid(new THREE.BoxGeometry(.42,.1,.12),M.kit,L.x,L.y,HI,az,G);solid(new THREE.CylinderGeometry(.08,.09,.05,10),M.kit,L.x,L.y,HI-.08,0,G);
+function bLev(p){const P=Pt(S.pt),L=LS[S.l.set],A=DAT.A,az=Math.atan2(P.y-L.y,P.x-L.x),eh=eyeH(),self=S.self;LOUPE=[];
+  tripod(L.x,L.y,eh-.1);
+  solid(new THREE.BoxGeometry(.42,.1,.12),M.kit,L.x,L.y,eh,az,G);solid(new THREE.CylinderGeometry(.08,.09,.05,10),M.kit,L.x,L.y,eh-.08,0,G);
   staff(P.x,P.y,P.h);staff(A.x,A.y,A.h);
-  const o=v3(L.x,L.y,HI),rI=rd(P.x,P.y,P.h),rB=rd(A.x,A.y,A.h),tI=v3(P.x,P.y,P.h+rI),tB=v3(A.x,A.y,A.h+rB);
+  const o=v3(L.x,L.y,eh),rI=rd(P.x,P.y,P.h),rB=rd(A.x,A.y,A.h),tI=v3(P.x,P.y,P.h+rI),tB=v3(A.x,A.y,A.h+rB);
   line([o,o.clone().lerp(tI,p)],M.bdash);line([o,o.clone().lerp(tB,p)],M.bdash);
-  lab(tI.clone().add(new THREE.Vector3(0,.12,0)),'IS '+(S.l.self?'?':f3(rI)),'m');lab(tB.clone().add(new THREE.Vector3(0,.12,0)),'BS '+f3(rB),'m');
-  if(S.l.plane){const m=flat(new THREE.PlaneGeometry(34,24),M.plane,HI);m.position.x=10;m.position.z=-5}
-  const hpc=10+rB,dA=ldist(A.x,A.y),dB=ldist(DAT.B.x,DAT.B.y),bal=Math.abs(dA-dB)<.5;
-  const dI=ldist(P.x,P.y),hd=S.l.self;
-  return RO([['Backsight on A',f3(rB)],['HPC',f3(hpc)],['Staff on point',hd?'?':f3(rI)],['RL of point',hd?'?':f3(hpc-rI)+' m'],['Stadia upper / lower',hd?'? / ?':f3(rI+.005*dI)+' / '+f3(rI-.005*dI)],['100 × (U − L)',hd?'?':f1(dI)+' m']],
-    `Backsight ${f1(dA)} m, foresight to B ${f1(dB)} m: ${bal?'balanced, so collimation error cancels at the closure.':'unbalanced, so any collimation error shows up in the closure.'}`,!bal&&S.l.col!=0)}
+  lab(tI.clone().add(new THREE.Vector3(0,.12,0)),'IS '+(self?'?':f3(rI)),'m');lab(tB.clone().add(new THREE.Vector3(0,.12,0)),'BS '+f3(rB),'m');
+  if(S.l.plane){const m=flat(new THREE.PlaneGeometry(34,24),M.plane,eh);m.position.x=10;m.position.z=-5}
+  const hpc=10+rB,dA=ldist(A.x,A.y),dB=ldist(DAT.B.x,DAT.B.y),bal=Math.abs(dA-dB)<.5,dI=ldist(P.x,P.y);
+  const rows=[['Backsight on A',f3(rB)],['HPC',f3(hpc)],['Staff on point',self?'?':f3(rI)],['RL of point',self?'?':f3(hpc-rI)+' m'],['Stadia upper / lower',self?'? / ?':f3(rI+.005*dI)+' / '+f3(rI-.005*dI)],['100 × (U − L)',self?'?':f1(dI)+' m'],...waterRow(P)];
+  return RO(rows,`Backsight ${f1(dA)} m, foresight to B ${f1(dB)} m: ${bal?'balanced, so collimation error cancels at the closure.':'unbalanced, so any collimation error shows up in the closure.'}`,!bal&&S.l.col!=0)}
 function levStart(){if(BK.lev.length)return;const A=DAT.A,r=rnd(rd(A.x,A.y,A.h,1),.001);BK.lev.push({stn:'A (TBM)',bs:r,hpc:10+r,rl:10,rem:'RL 10.000 assumed'})}
 const levClosed=()=>BK.lev.some(o=>o.fs!=null);
-function levIS(P){levStart();if(levClosed())return;const hpc=BK.lev[0].hpc,r=rnd(rd(P.x,P.y,P.h,1),.001),rl=hpc-r;BK.lev.push({stn:P.id,id:P.id,is:r,rl,e:(rl-RLof(P.h))*1000,rem:P.n})}
-function levClose(){levStart();if(levClosed())return;const B=DAT.B,hpc=BK.lev[0].hpc,r=rnd(rd(B.x,B.y,B.h,1),.001),rl=hpc-r;BK.lev.push({stn:'B',fs:r,rl,e:(rl-9.95)*1000,rem:'closing peg, RL 9.950'})}
+function levIS(P,auto){if(levClosed())return'This run is closed. Clear the book to start a new one.';let r;
+  if(S.self&&!auto){r=num('in-r');if(r==null)return'Write the staff reading in the box first.'}else r=rnd(rd(P.x,P.y,P.h,1),.001);
+  levStart();const hpc=BK.lev[0].hpc,rl=hpc-r,t=rd(P.x,P.y,P.h);BK.lev.push({stn:P.id,id:P.id,is:r,rl,e:(rl-RLof(P.h))*1000,rem:P.n,mis:S.self&&!auto&&Math.abs(r-t)>.003});return null}
+function levClose(){levStart();if(levClosed())return;const B=DAT.B,hpc=BK.lev[0].hpc,r=rnd(rd(B.x,B.y,B.h,1),.001),rl=hpc-r;BK.lev.push({stn:'B',fs:r,rl,e:(rl-RLB)*1000,rem:'closing peg, RL '+f3(RLB)})}
 function levCheck(){const r=BK.lev;if(!r.length)return'';const c=r.find(o=>o.fs!=null);if(!c)return'Close on peg B to check the run.';
   const sb=r.reduce((s,o)=>s+(o.bs||0),0),sf=r.reduce((s,o)=>s+(o.fs||0),0);
   return`Arithmetic check: ΣBS − ΣFS = ${f3(sb-sf)}, last RL − first RL = ${f3(c.rl-r[0].rl)} ✓<br>Misclosure on B: ${f1(c.e)} mm. On a small site, aim for a few millimetres.`}
 
-/* ---------- total station and GNSS ---------- */
-const TS={x:-2,y:-3,h:0},hi=1.55,ht=1.5;
-const tsObs=P=>{const H=hyp(P.x-TS.x,P.y-TS.y),dh=P.h+ht-hi;return{ha:brg(TS,P),za:Math.atan2(H,dh)/R,sd:hyp(H,dh)}};
-const tsRed=o=>{const s=Math.sin(o.za*R)*o.sd;return{x:TS.x+s*Math.sin(o.ha*R),y:TS.y+s*Math.cos(o.ha*R),h:TS.h+hi+o.sd*Math.cos(o.za*R)-ht}};
-function bTs(p){if(S.s.sub=='gnss')return bGn(p);const P=Pt(S.pt),az=Math.atan2(P.y-TS.y,P.x-TS.x);
-  tripod(TS.x,TS.y,hi-.2);solid(new THREE.BoxGeometry(.22,.3,.24),M.kit,TS.x,TS.y,hi-.03,az,G);
-  tube(v3(TS.x,TS.y,hi),v3(TS.x+Math.cos(az)*.26,TS.y+Math.sin(az)*.26,hi),.045,M.kit);
+const TS={x:-2,y:-3},TSg=gnd(-2,-3),hi=1.55,ht=1.5;
+const tsObs=P=>{const H=hyp(P.x-TS.x,P.y-TS.y),dh=P.h+ht-(TSg+hi);return{ha:brg(TS,P),za:Math.atan2(H,dh)/R,sd:hyp(H,dh)}};
+const tsRed=o=>{const s=Math.sin(o.za*R)*o.sd;return{x:TS.x+s*Math.sin(o.ha*R),y:TS.y+s*Math.cos(o.ha*R),h:TSg+hi+o.sd*Math.cos(o.za*R)-ht}};
+function bTs(p){if(S.s.sub=='gnss')return bGn(p);const P=Pt(S.pt),az=Math.atan2(P.y-TS.y,P.x-TS.x),eh=TSg+hi;LOUPE=[];
+  tripod(TS.x,TS.y,eh-.2);solid(new THREE.BoxGeometry(.22,.3,.24),M.kit,TS.x,TS.y,eh-.03,az,G);
+  tube(v3(TS.x,TS.y,eh),v3(TS.x+Math.cos(az)*.26,TS.y+Math.sin(az)*.26,eh),.045,M.kit);
   tube(v3(P.x,P.y,P.h),v3(P.x,P.y,P.h+ht),.014,M.kit);solid(new THREE.OctahedronGeometry(.07),M.cap,P.x,P.y,P.h+ht,0,G);
-  const a=v3(TS.x,TS.y,hi),b=v3(P.x,P.y,P.h+ht);line([a,a.clone().lerp(b,p)],M.red);
-  line([a,v3(DAT.B.x,DAT.B.y,DAT.B.h+.05)],M.bdash);lab(v3(DAT.B.x-1.2,DAT.B.y-.9,.05),'backsight','s');
-  lab(v3(TS.x,TS.y,hi+.35),'S','d');
+  const a=v3(TS.x,TS.y,eh),b=v3(P.x,P.y,P.h+ht);line([a,a.clone().lerp(b,p)],M.red);
+  line([a,v3(DAT.B.x,DAT.B.y,DAT.B.h+.05)],M.bdash);lab(v3(DAT.B.x-1.2,DAT.B.y-.9,DAT.B.h),'backsight','s');
+  lab(v3(TS.x,TS.y,eh+.35),'S','d');
   const o=tsObs(P),c=tsRed(o);lab(a.clone().lerp(b,.5),'SD '+f3(o.sd),'m');
-  return RO([['HA',dms(o.ha)],['ZA',dms(o.za)],['SD',f3(o.sd)+' m'],['E',f3(c.x)],['N',f3(c.y)],['RL',f3(RLof(c.h))]],'Station S: E −2.000, N −3.000, ground RL 9.700, oriented on peg B.')}
+  return RO([['HA',dms(o.ha)],['ZA',dms(o.za)],['SD',f3(o.sd)+' m'],['E',f3(c.x)],['N',f3(c.y)],['RL',f3(RLof(c.h))],...waterRow(P)],`Station S: E −2.000, N −3.000, ground RL ${f3(RLof(TSg))}, oriented on peg B.`)}
 function bookTs(P){const o=tsObs(P),n={ha:rnd(o.ha+gs()*S.s.ang/3600,1/3600),za:rnd(o.za+gs()*S.s.ang/3600,1/3600),sd:rnd(o.sd+gs()*S.s.dist/1000,.001)},c=tsRed(n);
-  return{id:P.id,...n,x:c.x,y:c.y,rl:RLof(c.h),px:c.x,py:c.y,e:hyp(c.x-P.x,c.y-P.y,c.h-P.h)}}
-const GC={hh:{n:'Handheld',h:3,v:5,q:.1},sbas:{n:'SBAS',h:.6,v:1,q:.01},rtk:{n:'RTK',h:.015,v:.03,q:.001}};
+  return{id:P.id,...n,x:c.x,y:c.y,rl:RLof(c.h),px:c.x,py:c.y,e:hyp(c.x-P.x,c.y-P.y,c.h-P.h),aw:S.tide&&depthAt(P)>0}}
+const GC={hh:{n:'Handheld',fix:'Autonomous',h:3,v:5,q:.1},sbas:{n:'SBAS',fix:'SBAS',h:.6,v:1,q:.01},rtk:{n:'RTK',fix:'RTK fixed',h:.015,v:.03,q:.001}};
 const SAT=[[30,62],[105,38],[190,70],[245,28],[315,48],[160,18]];
-function bGn(p){const P=Pt(S.pt),c=GC[S.s.cls],top=v3(P.x,P.y,P.h+2),g=.03;
+let GSAMP={};
+function gSample(P){const k=P.id+S.s.cls;if(!GSAMP[k]){const c=GC[S.s.cls];GSAMP[k]={x:P.x+gs()*c.h/Math.SQRT2,y:P.y+gs()*c.h/Math.SQRT2,h:P.h+gs()*c.v}}return GSAMP[k]}
+function bGn(p){const P=Pt(S.pt),c=GC[S.s.cls],top=v3(P.x,P.y,P.h+2);LOUPE=[];
   tube(v3(P.x,P.y,P.h),top,.014,M.kit);solid(new THREE.CylinderGeometry(.13,.13,.06,14),M.cap,P.x,P.y,P.h+2.03,0,G);
   for(const[az,el] of SAT){const r=15,hz=r*Math.cos(el*R),x=10+hz*Math.sin(az*R),y=5+hz*Math.cos(az*R),h=r*Math.sin(el*R);
-    solid(new THREE.BoxGeometry(.6,.4,.4),M.kit,x,y,h,az*R,G);solid(new THREE.BoxGeometry(2.2,.04,.5),M.cap,x,y,h,az*R,G);
-    const s=v3(x,y,h);line([s,s.clone().lerp(top,p)],M.bdash)}
-  const r2=2*c.h;arc(P.x,P.y,r2,g,M.red);flat(new THREE.CircleGeometry(r2,48),M.fill,g+.004).position.set(P.x,g+.004,-P.y);
-  lab(v3(P.x+r2*.7,P.y-r2*.7,.05),'95% within '+fmtD(r2),'e');
-  if(S.s.cls=='rtk'){const C=DAT.C,ct=v3(C.x,C.y,1.75);tripod(C.x,C.y,1.6);solid(new THREE.CylinderGeometry(.13,.13,.06,14),M.cap,C.x,C.y,1.75,0,G);line([ct,ct.clone().lerp(top,p)],M.rdash);lab(v3(C.x,C.y,2.1),'base on C','m')}
-  return RO([['Receiver',c.n],['Plan, 95%','± '+fmtD(2*c.h)],['Height, 95%','± '+fmtD(2*c.v)]],
-    S.s.cls=='hh'?'At this accuracy the whole wreck fits inside one error circle: fine for finding the site again, useless for planning it.':S.s.cls=='sbas'?'Good enough to locate datums on a regional map, not to plan timbers.':'RTK fixes points to a centimetre or two, if the base sits on a known point and the sky is open.',S.s.cls=='hh')}
-function bookGn(P){const c=GC[S.s.cls],x=rnd(P.x+gs()*c.h/Math.SQRT2,c.q),y=rnd(P.y+gs()*c.h/Math.SQRT2,c.q),h=rnd(P.h+gs()*c.v,c.q);return{id:P.id,k:c.n,x,y,rl:RLof(h),px:x,py:y,e:hyp(x-P.x,y-P.y),ez:Math.abs(h-P.h)}}
+    solid(new THREE.BoxGeometry(.6,.4,.4),M.kit,x,y,h,az*R,G);solid(new THREE.BoxGeometry(2.2,.04,.5),M.cap,x,y,h,az*R,G);const s=v3(x,y,h);line([s,s.clone().lerp(top,p)],M.bdash)}
+  const r2=2*c.h,gp=gnd(P.x,P.y)+.02;arc(P.x,P.y,r2,gp,M.red);flat(new THREE.CircleGeometry(r2,48),M.fill,gp).position.set(P.x,gp,-P.y);
+  lab(v3(P.x+r2*.7,P.y-r2*.7,gp),'95% within '+fmtD(r2),'e');
+  if(S.s.cls=='rtk'){const C=DAT.C,ct=v3(C.x,C.y,C.h+1.6);tripod(C.x,C.y,C.h+1.5);solid(new THREE.CylinderGeometry(.13,.13,.06,14),M.cap,C.x,C.y,C.h+1.6,0,G);line([ct,ct.clone().lerp(top,p)],M.rdash);lab(v3(C.x,C.y,C.h+2),'base on C','m')}
+  const g=gSample(P),gc2=$('#gcard');if(gc2)gc2.innerHTML=`<div class="row"><b>${c.fix}</b><span>14 sats · PDOP 1.6</span></div><div class="row"><span>HRMS</span><span>${fmtD(c.h)}</span></div><div class="row"><span>VRMS</span><span>${fmtD(c.v)}</span></div><div class="row"><span>E</span><span>${f3(g.x)}</span></div><div class="row"><span>N</span><span>${f3(g.y)}</span></div><div class="row"><span>RL</span><span>${f3(RLof(g.h))}</span></div>`;
+  return RO([['Receiver',c.n],['Plan, 95%','± '+fmtD(2*c.h)],['Height, 95%','± '+fmtD(2*c.v)],...waterRow(P)],
+    S.s.cls=='hh'?'At this accuracy the whole wreck fits inside one error circle: fine for finding the site again, useless for drawing it.':S.s.cls=='sbas'?'Good enough to put the datums on a regional map, not to plan timbers.':'RTK fixes points to a centimetre or two, if the base sits on a known point and the sky is open.',S.s.cls=='hh')}
+function bookGn(P){const c=GC[S.s.cls],x=rnd(P.x+gs()*c.h/Math.SQRT2,c.q),y=rnd(P.y+gs()*c.h/Math.SQRT2,c.q),h=rnd(P.h+gs()*c.v,c.q);return{id:P.id,k:c.n,x,y,rl:RLof(h),px:x,py:y,e:hyp(x-P.x,y-P.y),ez:Math.abs(h-P.h),aw:S.tide&&depthAt(P)>0}}
 
-/* ---------- field book ---------- */
-const SPEC={
-  base:[['Pt','Chainage','Offset L','Δ cm'],o=>[o.id,f2(o.c),f2(o.o),f1(o.e*100)]],
-  tri:[['Pt','Datums','Dist 1','Dist 2','Δ cm'],o=>[o.id,o.pr,f2(o.d1),f2(o.d2),o.e==null?'no fix':f1(o.e*100)]],
-  dsm:[['Pt','A','B','C','D','Δ plan cm','Δ ht cm'],o=>[o.id,...o.d.map(f2),f1(o.e*100),f1(o.ez*100)]],
-  rad:[['Pt','Stn','Bearing','Dist','Δ cm'],o=>[o.id,o.st,f1(o.b)+'°',f2(o.d),f1(o.e*100)]],
-  lev:[['Stn','BS','IS','FS','HPC','RL','Δ mm','Remarks'],o=>[o.stn,o.bs!=null?f3(o.bs):'',o.is!=null?f3(o.is):'',o.fs!=null?f3(o.fs):'',o.hpc!=null?f3(o.hpc):'',f3(o.rl),o.e!=null?f1(o.e):'',o.rem||'']],
-  ts:[['Pt','HA','ZA','SD','E','N','RL','Δ mm'],o=>[o.id,dms(o.ha),dms(o.za),f3(o.sd),f3(o.x),f3(o.y),f3(o.rl),f1(o.e*1000)]],
-  gnss:[['Pt','Kit','E','N','RL','Δ plan','Δ ht'],o=>[o.id,o.k,f3(o.x),f3(o.y),f3(o.rl),fmtD(o.e),fmtD(o.ez)]]};
-function renderBook(){const k=key(),[h,f]=SPEC[k],rows=BK[k],last=h.length-1;
-  $('#fb').innerHTML='<thead><tr>'+h.map((x,i)=>`<th${k=='lev'&&i==last?' class="l"':''}>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+
-    (rows.length?rows.map(o=>'<tr>'+f(o).map((c,i)=>`<td${k=='lev'&&i==last?' class="l"':''}>${esc(c)}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${h.length}" class="empty">Nothing booked yet. Pick a point and book it.</td></tr>`)+'</tbody>';
-  $('#fbcheck').innerHTML=k=='lev'?levCheck():(k=='tri'&&rows.some(o=>o.e==null)?'“No fix”: with these readings the arcs did not meet. Re-measure.':'');drawSheet();renderEx()}
 const BOOK={base:bookBase,tri:bookTri,dsm:bookDsm,rad:bookRad,ts:bookTs,gnss:bookGn};
-function bookOne(P){const k=key();if(k=='lev'){levIS(P);return}
-  const o=BOOK[k](P);BK[k]=BK[k].filter(r=>r.id!=P.id);BK[k].push(o)}
-function plotBook(){if(!S.plot||S.m=='lev')return;for(const o of BK[key()]){if(o.px==null)continue;const t=Pt(o.id);cross(o.px,o.py,.05,.14,M.red);line([v3(t.x,t.y,.05),v3(o.px,o.py,.05)],M.red)}}
+const setupKey=k=>k=='lev'?'lev:'+S.l.set:k=='rad'?'rad:'+S.r.st:k=='gnss'?'gnss:'+S.s.cls:k;
+function blocked(P,k){if(!S.tide)return'';const d=depthAt(P);if(d<=LIM[k])return'';
+  return k=='lev'?`Point ${P.id} is under ${f2(d)} m of water: too deep to stand the staff. Try the total station from the shore, or come back at the next low tide.`:
+    k=='ts'||k=='gnss'?`Point ${P.id} is under ${f2(d)} m of water: the pole won't reach. It needs a diver now.`:
+    `Point ${P.id} is under ${f2(d)} m of water: the tapes float and the plumb bob swings. Record it with the total station or DSM, or come back at the next low tide.`}
+function charge(k,P){if(!S.tide)return 0;const sk=setupKey(k);let m=0;if(!S.setups[sk]){S.setups[sk]=1;m+=COST[k][0]+(k=='gnss'&&S.s.cls=='rtk'?12:0)}m+=COST[k][1]*(k=='dsm'&&depthAt(P)>0?2:1);S.clock+=m;return m}
+function bookOne(P,auto){const k=key(),b=blocked(P,k);if(b)return b;
+  if(k=='lev'){const r=levIS(P,auto);if(r)return r;charge(k,P);return null}
+  const o=BOOK[k](P,auto);if(typeof o=='string')return o;BK[k]=BK[k].filter(r=>r.id!=P.id);BK[k].push(o);charge(k,P);return null}
+function setMsg(t,cls){const m=$('#msg');m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')}
+function clearInputs(){for(const id of['in-c','in-o','in-d1','in-d2','in-b','in-d','in-r']){const el=$('#'+id);if(el)el.value=''}}
+const CHECKED=new Set();
+function checkReads(){const k=key(),L=RD[k];if(!L||!S.self)return;const P=Pt(S.pt),T=target(k,P),out=[];let any=false;
+  for(const[id,f,kind,name] of L){const v=num(id);if(v==null)continue;any=true;const d=kind=='compass'?angd(v,T[f]):Math.abs(v-T[f]),good=d<=TOL[kind];
+    const tag=S.pt+'|'+id+'|'+v;if(good&&!CHECKED.has(tag)){CHECKED.add(tag);S.reads[kind]++}out.push(`${name} ${good?'✓':'✗ look again'}`)}
+  if(!any){setMsg('Write a reading in a box first, then check it.','bad');return}
+  setMsg(out.join(' · '),out.some(s=>s.includes('✗'))?'bad':'good');renderEx()}
 
-/* ---------- underwater ---------- */
-const water=new THREE.Group();scene.add(water);water.visible=false;
-{const m=new THREE.Mesh(new THREE.PlaneGeometry(34,24),M.water);m.rotation.x=-Math.PI/2;m.position.set(10,4.5,-5);water.add(m);
- for(let j=0;j<9;j++){const p=[];for(let i=0;i<=90;i++){const x=-7+i*34/90;p.push(v3(x,-6+j*2.7+.22*Math.sin(x*.8+j*1.7),4.5))}water.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),M.wave))}}
-function applyEnv(){water.visible=S.uw;const bg=new THREE.Color(PAL.bg);if(S.uw)bg.lerp(new THREE.Color(PAL.blue),.22);scene.background=bg;scene.fog=new THREE.Fog(bg,S.uw?16:45,S.uw?75:120)}
-const UWN={base:'Under water, keep the baseline taut and clear of the timbers: currents bow long tapes, and every bow adds to the chainage.',
-  tri:'Under water, taping from datums is the standard method: it needs no right angles and copes with poor visibility.',
-  dsm:'This is what DSM is for: divers tape between datums and points, and the software does the geometry.',
-  rad:'A compass works under water, but iron on the site, that cannon included, will pull the needle.',
-  lev:'Under water there is no line of sight to a staff. Heights come from a depth gauge corrected for tide, or from DSM.',
-  ts:'Under water the total station is blind. Use it from the shore or a pole above the surface to fix datums, then tape from those.',
-  gnss:'GNSS signals do not pass through water. Fix the boat or the datum buoys, not the timbers.'};
+function clockHTML(){if(!S.tide)return'<div class="now">No tide</div><div class="sub2">The tide is switched off: the site stays dry and nothing costs time.</div>';
+  const lv=level(),aw=PTS.filter(p=>depthAt(p)>0).length,rising=S.clock>TLOW,W=200,y=l=>22-l*28;
+  let d='';for(let t=0;t<=360;t+=6){const l=-.6*Math.cos(2*Math.PI*(t-TLOW)/PER);d+=(t?'L':'M')+(t/360*W).toFixed(1)+' '+y(l).toFixed(1)}
+  const cx=Math.min(W,Math.max(0,S.clock/360*W));
+  return`<div><span class="now">${hhmm(S.clock)}</span><span class="lw">low water 11:50</span></div>
+  <svg viewBox="0 0 ${W} 44" aria-hidden="true"><path d="M0 ${y(0)}H${W}" style="stroke:var(--grid5)" stroke-dasharray="3 3"/><path d="${d}" fill="none" style="stroke:var(--blue)" stroke-width="1.6"/><circle cx="${cx}" cy="${y(lv)}" r="4" style="fill:var(--red)"/><text x="2" y="42" style="fill:var(--pencil);font:10px sans-serif">10:00</text><text x="${W-30}" y="42" style="fill:var(--pencil);font:10px sans-serif">16:00</text></svg>
+  <div>${rising?'Tide rising':'Tide falling'} · ${aw?aw+' of 12 points awash':'all points dry'}</div>
+  <div class="sub2" style="color:var(--pencil)">Seaward points go under first.</div><button id="newday" class="sub2">Start the next day</button>`}
+function updateTide(){sea.visible=foam.visible=foam2.visible=S.tide;sea.position.y=level();drawFoam(0);$('#clock').innerHTML=clockHTML();const nd=$('#newday');if(nd)nd.onclick=()=>{S.clock=T0;S.setups={};updateTide();setMsg('A new day at Gull Point. Your books are as you left them.','good')};
+  ptOptions();rebuild();renderReport()}
+function ptOptions(){const sel=$('#pt'),v=S.pt;sel.innerHTML=PTS.map(p=>{const d=S.tide?depthAt(p):-1;return`<option value="${p.id}">${p.id} · ${esc(p.n)}${d>0?' (awash)':''}</option>`}).join('');sel.value=v;
+  const P=Pt(S.pt),d=depthAt(P);$('#ptstate').textContent=S.tide?(d>0?`Under ${f2(d)} m of water.`:d>-.15?'Just above the water. Hurry.':''):''}
 
-/* ---------- precision wash: expected error at every spot on the site ---------- */
+function drawTape(g,x,y,w,h,v){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='#f3e5b0';g.fillRect(x,y,w,h);const pc2=w/26,c0=Math.ceil(v*100-13),c1=Math.floor(v*100+13);
+  for(let c=c0;c<=c1;c++){const X=x+w/2+(c-v*100)*pc2,big=c%10==0,mid=c%5==0,mtr=c%100==0,L=big?h*.6:mid?h*.42:h*.26;g.lineWidth=big?2:1.2;g.strokeStyle=mtr?'#b8433a':'#2a2520';g.beginPath();g.moveTo(X,y);g.lineTo(X,y+L);g.stroke();
+    if(big){g.fillStyle=mtr?'#b8433a':'#2a2520';g.font=(mtr?'bold ':'')+'15px "Atkinson Hyperlegible",sans-serif';g.textBaseline='bottom';g.fillText(mtr?(c/100)+' m':(c/100).toFixed(1),X+3,y+h-2)}}
+  g.restore();g.strokeStyle='#2a2520';g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1);
+  g.strokeStyle='#c0392b';g.lineWidth=2;g.beginPath();g.moveTo(x+w/2,y-5);g.lineTo(x+w/2,y+h+5);g.stroke()}
+function drawComp(g,x,y,w,h,v){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='#f6f2e8';g.fillRect(x,y,w,h);const pc2=w/32,d0=Math.ceil(v-16),d1=Math.floor(v+16);
+  for(let d=d0;d<=d1;d++){const X=x+w/2+(d-v)*pc2,dd=((d%360)+360)%360,big=dd%10==0,mid=dd%5==0,card=dd%90==0,L=big?h*.55:mid?h*.4:h*.24;g.lineWidth=big?1.8:1;g.strokeStyle='#2a2520';g.beginPath();g.moveTo(X,y);g.lineTo(X,y+L);g.stroke();
+    if(big){g.fillStyle=card?'#b8433a':'#2a2520';g.font=(card?'bold ':'')+'14px "Atkinson Hyperlegible",sans-serif';g.textBaseline='bottom';g.textAlign='center';g.fillText(card?['N','E','S','W'][dd/90]:String(dd).padStart(3,'0'),X,y+h-2);g.textAlign='left'}}
+  g.restore();g.strokeStyle='#2a2520';g.lineWidth=1;g.strokeRect(x+.5,y+.5,w-1,h-1);g.strokeStyle='#c0392b';g.lineWidth=2;g.beginPath();g.moveTo(x+w/2,y-5);g.lineTo(x+w/2,y+h+5);g.stroke()}
+function drawLoupe(){const LP=$('#loupe');if(!LP)return;const dpr=Math.min(window.devicePixelRatio||1,2),W=LP.clientWidth||280,n=LOUPE.length,H=n*68+4;LP.style.height=H+'px';LP.width=Math.round(W*dpr);LP.height=Math.round(H*dpr);
+  const g=LP.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  LOUPE.forEach((s,i)=>{const y=i*68;g.fillStyle=PAL.ink;g.font='14px Kalam, cursive';g.textBaseline='top';g.fillText(s.l,2,y+1);(s.k=='comp'?drawComp:drawTape)(g,2,y+22,W-4,40,s.v)})}
+
+const scam=new THREE.PerspectiveCamera(1.6,1,.05,300);let INST='none';
+function instKind(){const k=key();return k=='base'||k=='tri'||k=='rad'?'loupe':k=='lev'||k=='ts'?'scope':k=='gnss'?'gnss':'none'}
+function buildInst(){INST=instKind();const w=stage.clientWidth,box=$('#inst'),body=$('#instbody');
+  if(INST=='none'){box.hidden=true;stage.style.setProperty('--iw','0px');IR=null;return}box.hidden=false;box.classList.toggle('scope',INST=='scope');
+  let iw;if(INST=='loupe'){iw=Math.round(Math.min(340,Math.max(220,w*.44)));$('#instcap').textContent={base:'Magnifier: the tapes',tri:'Magnifier: both tapes at the plumb bob',rad:'Magnifier: compass card and tape'}[key()];if(!$('#loupe'))body.innerHTML='<canvas id="loupe"></canvas>'}
+  else if(INST=='scope'){iw=Math.round(Math.min(214,Math.max(130,w*.3)));scam.fov=key()=='lev'?1.6:1.2;scam.updateProjectionMatrix();const z=iw-16,c=z/2,r=c-2,so=Math.tan(.005)/Math.tan(scam.fov*R/2)*r,st=key()=='lev';
+    $('#instcap').textContent=st?'Through the level':'Through the total station';
+    body.innerHTML=`<div id="scopebox" style="width:${z}px;height:${z}px"><svg viewBox="0 0 ${z} ${z}" aria-hidden="true"><path style="fill:var(--paper)" fill-rule="evenodd" d="M0 0H${z}V${z}H0Z M${c-r} ${c}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z"/><circle cx="${c}" cy="${c}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="3"/><g style="stroke:var(--ink)" stroke-width="1"><line x1="${c-r}" y1="${c}" x2="${c+r}" y2="${c}"/><line x1="${c}" y1="${c-r}" x2="${c}" y2="${c+r}"/>${st?`<line x1="${c-r*.22}" y1="${c-so}" x2="${c+r*.22}" y2="${c-so}"/><line x1="${c-r*.22}" y1="${c+so}" x2="${c+r*.22}" y2="${c+so}"/>`:''}</g></svg></div>`}
+  else{iw=240;$('#instcap').textContent='GNSS controller';if(!$('#gcard'))body.innerHTML='<div class="gcard" id="gcard"></div>'}
+  stage.style.setProperty('--iw',iw+'px');requestAnimationFrame(()=>{const a=box.getBoundingClientRect(),s=stage.getBoundingClientRect();IR={x0:a.left-s.left,y0:a.top-s.top,x1:a.right-s.left,y1:a.bottom-s.top}})}
+function aimScope(){const P=Pt(S.pt);let e,t;
+  if(key()=='lev'){const L=LS[S.l.set];e=v3(L.x,L.y,eyeH());t=v3(P.x,P.y,P.h+rd(P.x,P.y,P.h))}else{e=v3(TS.x,TS.y,TSg+hi);t=v3(P.x,P.y,P.h+ht)}
+  const d=t.clone().sub(e).normalize();scam.position.copy(e).addScaledVector(d,.32);scam.lookAt(t)}
+
 const uvec=(A,x,y)=>{const dx=x-A.x,dy=y-A.y,d=hyp(dx,dy)||1e-6;return{x:dx/d,y:dy/d,d}};
 function precAt(x,y){const k=key();
-  if(k=='base'){const st=Math.max(S.b.err/100,.001);return hyp(2.45*st,Math.abs(y)*Math.tan(Math.abs(S.b.sq)*R))}
-  if(k=='tri'){const st=Math.max(S.t.err/100,.001),u=uvec(DAT[S.t.pair[0]],x,y),v=uvec(DAT[S.t.pair[1]],x,y),det=Math.abs(u.x*v.y-u.y*v.x);return det<1e-3?9:1.73*st*Math.SQRT2/det}
-  if(k=='dsm'){const I=inv3(nrm([x,y,.3],dsmDat(),null,S.t.err/100).A);return I?1.73*Math.sqrt(I[0][0]+I[1][1]):9}
-  if(k=='rad'){const u=uvec(DAT[S.r.st],x,y);return 1.73*hyp(Math.max(S.r.err/100,.001),u.d*Math.tan(S.r.ang*R))}
-  if(k=='lev'){const L=LS[S.l.set],dd=Math.abs(hyp(x-L.x,y-L.y)-ldist(DAT.A.x,DAT.A.y));return dd*Math.abs(S.l.col)*1e-4+2.77*S.l.err/1000}
+  if(k=='base'){const st=S.self?.005:Math.max(S.b.err/100,.001);return hyp(2.45*st,Math.abs(y)*Math.tan(1*R))}
+  if(k=='tri'){const st=S.self?.005:Math.max(S.t.err/100,.001),u=uvec(DAT[S.t.pair[0]],x,y),v=uvec(DAT[S.t.pair[1]],x,y),det=Math.abs(u.x*v.y-u.y*v.x);return det<1e-3?9:1.73*st*Math.SQRT2/det}
+  if(k=='dsm'){const I=inv3(nrm([x,y,gnd(x,y)+.3],dsmDat(),null,S.t.err/100).A);return I?1.73*Math.sqrt(I[0][0]+I[1][1]):9}
+  if(k=='rad'){const u=uvec(DAT[S.r.st],x,y);return 1.73*hyp(S.self?.005:Math.max(S.r.err/100,.001),u.d*Math.tan((S.self?.5:S.r.ang)*R))}
+  if(k=='lev'){const L=LS[S.l.set],dd=Math.abs(hyp(x-L.x,y-L.y)-ldist(DAT.A.x,DAT.A.y));return dd*Math.abs(S.l.col)*1e-4+2.77*(S.self?.001:S.l.err/1000)}
   if(k=='ts'){const d=hyp(x-TS.x,y-TS.y);return 1.73*hyp(S.s.dist/1000,d*S.s.ang/3600*R)}
   return 2*GC[S.s.cls].h}
-function computeWash(){const sig=key()+JSON.stringify([S.b,S.t,S.r,S.l.set,S.l.col,S.l.err,S.s]);if(sig==WSIG&&WASH)return false;WSIG=sig;
+function computeWash(){const sig=key()+S.self+JSON.stringify([S.t,S.r,S.l.set,S.l.col,S.l.err,S.s,S.b.err]);if(sig==WSIG&&WASH)return false;WSIG=sig;
   const nx=170,ny=120,a=new Uint8Array(nx*ny),b=key()=='lev'?WB.ht:WB.plan;
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const e=precAt(-7+(i+.5)*WC,17-(j+.5)*WC);let k=0;while(k<6&&!(e<b[k]))k++;a[j*nx+i]=k}
   WASH={nx,ny,a};return true}
 function legend(){const el=$('#legend');if(!S.wash){el.hidden=true;return}el.hidden=false;
   const k=key(),ht=k=='lev',b=ht?WB.ht:WB.plan,u=ht?1000:100,un=ht?' mm':' cm',[r,g,bb]=rgb(PAL.red),n=i=>Math.round(b[i]*u);
-  const T={base:'Plan error, 95%: offsets from A–B',tri:`Plan error, 95%: tapes from ${S.t.pair[0]} and ${S.t.pair[1]}`,dsm:'Plan error, 95%: DSM from four datums',rad:`Plan error, 95%: radial from ${S.r.st}`,lev:'Height error, 95%: this set-up',ts:'Plan error, 95%: total station at S',gnss:'Plan error, 95%: '+GC[S.s.cls].n}[k];
-  const lb=i=>i==0?'under '+n(0)+un:i==6?'over '+n(5)+un:n(i-1)+'–'+n(i)+un;
-  const sw=i=>`<i style="background:rgba(${r},${g},${bb},${WA[i]})"></i>`,ix=[0,1,2,3,4,5,6];
+  const T={base:'Plan error, 95%: offsets from A–B, square to about 1°',tri:`Plan error, 95%: tapes from ${S.t.pair[0]} and ${S.t.pair[1]}`,dsm:'Plan error, 95%: DSM from four datums',rad:`Plan error, 95%: radial from ${S.r.st}`,lev:'Height error, 95%: this set-up',ts:'Plan error, 95%: total station at S',gnss:'Plan error, 95%: '+GC[S.s.cls].n}[k];
+  const lb=i=>i==0?'under '+n(0)+un:i==6?'over '+n(5)+un:n(i-1)+'–'+n(i)+un,sw=i=>`<i style="background:rgba(${r},${g},${bb},${WA[i]})"></i>`,ix=[0,1,2,3,4,5,6];
   el.innerHTML=`<b>${esc(T)}</b><div class="rows">`+ix.map(i=>`<div>${sw(i)}${lb(i)}</div>`).join('')+`</div><div class="strip">${ix.map(sw).join('')}</div><div class="ends"><span>${n(0)}${un}</span><span>${n(5)}${un}+</span></div>`}
 
-/* ---------- 100 repeat surveys: bias versus scatter ---------- */
 let MC=null;
-const sigMC=()=>key()+S.pt+JSON.stringify([S.b,S.t,S.r,S.l.set,S.l.col,S.l.err,S.s]);
-function runMC(){const P=Pt(S.pt),k=key(),v=[];
-  for(let i=0;i<100;i++){if(k=='lev'){const A=DAT.A;v.push(10+rd(A.x,A.y,A.h,1)-rd(P.x,P.y,P.h,1))}else{const o=BOOK[k](P);if(o.px!=null)v.push({x:o.px,y:o.py})}}
-  MC={sig:sigMC(),v};rebuild()}
+const sigMC=()=>key()+S.pt+S.self+JSON.stringify([S.b,S.t,S.r,S.l.set,S.l.col,S.l.err,S.s]);
+function runMC(){const P=Pt(S.pt),k=key(),v=[],keep={self:S.self,be:S.b.err,te:S.t.err,re:S.r.err,ra:S.r.ang,le:S.l.err};
+  if(S.self){S.self=false;S.b.err=S.t.err=S.r.err=.5;S.r.ang=.5;S.l.err=1}
+  for(let i=0;i<100;i++){if(k=='lev'){const A=DAT.A;v.push(10+rd(A.x,A.y,A.h,1)-rd(P.x,P.y,P.h,1))}else{const o=BOOK[k](P,true);if(o.px!=null)v.push({x:o.px,y:o.py})}}
+  S.self=keep.self;S.b.err=keep.be;S.t.err=keep.te;S.r.err=keep.re;S.r.ang=keep.ra;S.l.err=keep.le;MC={sig:sigMC(),v};rebuild()}
 const pct95=a=>{a=a.slice().sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor(a.length*.95))]};
-function mcText(b,s,k,ht){const F=ht?x=>f1(x*1000)+' mm':fmtD,sys=b>.5*s&&b>(ht?.0005:.002),cause={base:'the off-square right angle',lev:'the collimation error, because the backsight and this sight are different lengths'}[k];
-  return`<b>100 surveys of point ${esc(S.pt)}:</b> bias ${F(b)}, scatter ${F(s)} (95%). `+(sys?`Mostly <b>bias</b>${cause?' from '+cause:''}: every survey is pushed the same way, so repeating it does not help. Only an independent check (a 3-4-5, a closure, a second method) will catch it.`:`Mostly <b>scatter</b> from random reading errors: the surveys cluster around the truth, and averaging repeats would tighten them.`)}
+function mcText(b,s,k,ht){const F=ht?x=>f1(x*1000)+' mm':fmtD,sys=b>.5*s&&b>(ht?.0005:.002),cause={base:'the off-square offset',lev:'the collimation error, because the backsight and this sight are different lengths'}[k];
+  return`<b>100 imaginary surveys of point ${esc(S.pt)}</b>${S.self?' (with careful readings to half a centimetre)':''}: bias ${F(b)}, scatter ${F(s)} (95%). `+(sys?`Mostly <b>bias</b>${cause?' from '+cause:''}: every survey is pushed the same way, so repeating it doesn't help. Only an independent check, such as a 3-4-5, a closure or a tie, will catch it.`:`Mostly <b>scatter</b> from random reading errors: the surveys cluster around the truth, and averaging repeats would tighten them.`)}
 function drawMC(){const out=$('#mcout');if(!MC||MC.sig!=sigMC()||!MC.v.length){out.innerHTML='';return}
   const P=Pt(S.pt),k=key(),v=MC.v;
   if(k=='lev'){const m=v.reduce((s,x)=>s+x,0)/v.length;out.innerHTML=mcText(Math.abs(m-RLof(P.h)),pct95(v.map(x=>Math.abs(x-m))),k,true);return}
-  const mx=v.reduce((s,o)=>s+o.x,0)/v.length,my=v.reduce((s,o)=>s+o.y,0)/v.length;
-  G.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(v.map(o=>v3(o.x,o.y,.07))),M.dots));
-  cross(mx,my,.075,.1,M.blue);
+  const mx=v.reduce((s,o)=>s+o.x,0)/v.length,my=v.reduce((s,o)=>s+o.y,0)/v.length,h=P.h+.03;
+  G.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(v.map(o=>v3(o.x,o.y,h))),M.dots));cross(mx,my,h,.1,M.blue);
   let sxx=0,syy=0,sxy=0;for(const o of v){const dx=o.x-mx,dy=o.y-my;sxx+=dx*dx;syy+=dy*dy;sxy+=dx*dy}sxx/=v.length;syy/=v.length;sxy/=v.length;
   const tr=(sxx+syy)/2,df=Math.sqrt(((sxx-syy)/2)**2+sxy**2),l1=tr+df,l2=Math.max(tr-df,0),th=Math.atan2(2*sxy,sxx-syy)/2,kk=Math.sqrt(5.991),pp=[];
-  for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,a=kk*Math.sqrt(l1)*Math.cos(t),b=kk*Math.sqrt(l2)*Math.sin(t);pp.push(v3(mx+a*Math.cos(th)-b*Math.sin(th),my+a*Math.sin(th)+b*Math.cos(th),.075))}
-  line(pp,M.red);
-  out.innerHTML=mcText(hyp(mx-P.x,my-P.y),pct95(v.map(o=>hyp(o.x-mx,o.y-my))),k,false)}
+  for(let i=0;i<=72;i++){const t=i/72*Math.PI*2,a=kk*Math.sqrt(l1)*Math.cos(t),b=kk*Math.sqrt(l2)*Math.sin(t);pp.push(v3(mx+a*Math.cos(th)-b*Math.sin(th),my+a*Math.sin(th)+b*Math.cos(th),h))}
+  line(pp,M.red);out.innerHTML=mcText(hyp(mx-P.x,my-P.y),pct95(v.map(o=>hyp(o.x-mx,o.y-my))),k,false)}
 
-/* ---------- plan sheet drawn from the field book ---------- */
+const SPEC={
+  base:[['Pt','Chainage','Offset L'],o=>[o.id,f2(o.c),f2(o.o)],o=>[f1(o.e*100)],['Δ cm']],
+  tri:[['Pt','Datums','Dist 1','Dist 2'],o=>[o.id,o.pr,f2(o.d1),f2(o.d2)],o=>[o.e==null?'no fix':f1(o.e*100)],['Δ cm']],
+  dsm:[['Pt','A','B','C','D'],o=>[o.id,...o.d.map(f2)],o=>[f1(o.e*100),f1(o.ez*100)],['Δ plan cm','Δ ht cm']],
+  rad:[['Pt','Stn','Bearing','Dist'],o=>[o.id,o.st,f1(o.b)+'°',f2(o.d)],o=>[f1(o.e*100)],['Δ cm']],
+  lev:[['Stn','BS','IS','FS','HPC','RL'],o=>[o.stn,o.bs!=null?f3(o.bs):'',o.is!=null?f3(o.is):'',o.fs!=null?f3(o.fs):'',o.hpc!=null?f3(o.hpc):'',f3(o.rl)],o=>[o.e!=null?f1(o.e):''],['Δ mm'],'Remarks'],
+  ts:[['Pt','HA','ZA','SD','E','N','RL'],o=>[o.id,dms(o.ha),dms(o.za),f3(o.sd),f3(o.x),f3(o.y),f3(o.rl)],o=>[f1(o.e*1000)],['Δ mm']],
+  gnss:[['Pt','Kit','E','N','RL'],o=>[o.id,o.k,f3(o.x),f3(o.y),f3(o.rl)],o=>[fmtD(o.e),fmtD(o.ez)],['Δ plan','Δ ht']]};
+const HANDK=new Set(['base','tri','rad','lev']);
+function bookRows(k,withTruth){const[h,f,fd,hd,rem]=SPEC[k];const head=[...h,...(withTruth?hd:[]),...(rem?[rem]:[])];
+  const rows=BK[k].map(o=>[...f(o),...(withTruth?fd(o):[]),...(rem?[o.rem||'']:[])]);return{head,rows}}
+function renderBook(){const k=key(),{head,rows}=bookRows(k,S.reveal),hand=HANDK.has(k),rem=!!SPEC[k][4],nh=SPEC[k][0].length;
+  $('#fb').innerHTML='<thead><tr>'+head.map((x,i)=>`<th${rem&&i==head.length-1?' class="l"':''}>${esc(x)}</th>`).join('')+'</tr></thead><tbody>'+
+    (rows.length?rows.map((r,ri)=>`<tr${S.reveal&&BK[k][ri].mis?' class="mis" title="misread"':''}>`+r.map((c,i)=>`<td class="${hand&&i>0&&i<nh?'hand':''}${rem&&i==r.length-1?' l':''}">${esc(c)}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${head.length}" class="empty">Nothing booked yet. Pick a point, read it and book it.</td></tr>`)+'</tbody>';
+  const mis=S.reveal?BK[k].filter(o=>o.mis).length:0;
+  $('#fbcheck').innerHTML=(k=='lev'?levCheck():(k=='tri'&&BK.tri.some(o=>o.e==null)?'“No fix”: with these readings the arcs did not meet. Re-measure.':''))+(mis?`<br><span style="color:var(--red)">${mis} misread${mis>1?'s':''} (red rows): what you wrote differs from what the tape showed.</span>`:'');
+  renderTies();drawSheet();renderEx();renderReport()}
+function plotBook(){if(!S.plot||S.m=='lev')return;for(const o of BK[key()]){if(o.px==null)continue;const t=Pt(o.id),h=gnd(o.px,o.py)+.05;cross(o.px,o.py,h,.14,M.red);if(S.reveal)line([v3(t.x,t.y,gnd(t.x,t.y)+.05),v3(o.px,o.py,h)],M.red)}}
+
+function renderTies(){const k=key(),box=$('#tiebox');if(k=='lev'){box.hidden=true;return}box.hidden=false;
+  const ids=BK[k].filter(o=>o.px!=null).map(o=>o.id),opt=ids.map(i=>`<option value="${i}">${i} · ${esc(Pt(i).n)}</option>`).join('');
+  const a=$('#ta').value,b=$('#tb').value;$('#ta').innerHTML=opt;$('#tb').innerHTML=opt;if(ids.includes(a))$('#ta').value=a;if(ids.includes(b)&&b!=$('#ta').value)$('#tb').value=b;else if(ids.length>1)$('#tb').value=ids.find(i=>i!=$('#ta').value);
+  $('#tiebtn').disabled=ids.length<2;
+  $('#ties').innerHTML=ids.length<2?'<li class="small">Book two points first.</li>':TIES[k].map(t=>`<li class="${t.ok?'ok':'no'}">${t.ok?'✓':'✗'} ${esc(t.a)}–${esc(t.b)}: taped ${f2(t.meas)} m, your book gives ${f2(t.book)} m (${t.ok?'agrees':fmtD(Math.abs(t.diff))+' out: re-measure one of them'})</li>`).join('')}
+function doTie(){const k=key(),a=$('#ta').value,b=$('#tb').value;if(!a||!b||a==b){setMsg('Choose two different booked points.','bad');return}
+  const ra=BK[k].find(o=>o.id==a),rb=BK[k].find(o=>o.id==b),Pa=Pt(a),Pb=Pt(b),meas=rnd(hyp(Pa.x-Pb.x,Pa.y-Pb.y)+gs()*.004,.01),book=hyp(ra.px-rb.px,ra.py-rb.py),diff=meas-book;
+  TIES[k]=TIES[k].filter(t=>!((t.a==a&&t.b==b)||(t.a==b&&t.b==a)));TIES[k].push({a,b,meas,book,diff,ok:Math.abs(diff)<.03});if(S.tide)S.clock+=2;
+  setMsg(Math.abs(diff)<.03?`Tie ${a}–${b} agrees with your book.`:`Tie ${a}–${b} is ${fmtD(Math.abs(diff))} out. One of those points is wrong.`,Math.abs(diff)<.03?'good':'bad');updateTide();renderBook()}
+
 const FEAT=[[1,4,6,2,7,5,1],[1,3,2],[8,9],[10,11]];
-const MNAME={base:'Baseline and offset',tri:'Trilateration with tapes',dsm:'Trilateration in 3D (DSM)',rad:'Radial survey',lev:'Levelling: spot heights (RL, m)',ts:'Total station',gnss:'GNSS'};
-function drawSheet(){const k=key(),c=PAL,u=40,ox=36,oy=24,X=x=>+(ox+(x+1)*u).toFixed(1),Yy=y=>+(oy+(12-y)*u).toFixed(1),W=ox*2+22*u,H=oy+13*u+100;
+function drawSheet(){const sk=$('#sheetk'),cur=sk.value,ks=Object.keys(BK).filter(k=>BK[k].length);const list=ks.length?ks:[key()];
+  sk.innerHTML=list.map(k=>`<option value="${k}">${MNAME[k]}</option>`).join('');sk.value=list.includes(cur)?cur:list.includes(key())?key():list[0];
+  const k=sk.value,c=PAL,u=40,ox=36,oy=24,X=x=>+(ox+(x+1)*u).toFixed(1),Yy=y=>+(oy+(12-y)*u).toFixed(1),W=ox*2+22*u,H=oy+13*u+100;
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Kalam, 'Comic Sans MS', cursive" role="img" aria-label="Site plan drawn from the field book"><rect width="${W}" height="${H}" fill="${c.paper}"/>`;
   for(let x=-1;x<=21;x++)s+=`<line x1="${X(x)}" y1="${Yy(-1)}" x2="${X(x)}" y2="${Yy(12)}" stroke="${x%5?c.grid:c.grid5}" stroke-width="${x%5?.6:1.1}"/>`;
   for(let y=-1;y<=12;y++)s+=`<line x1="${X(-1)}" y1="${Yy(y)}" x2="${X(21)}" y2="${Yy(y)}" stroke="${y%5?c.grid:c.grid5}" stroke-width="${y%5?.6:1.1}"/>`;
   const pos={};
-  if(k=='lev'){for(const o of BK.lev)if(o.id){const p=Pt(o.id);pos[o.id]={x:p.x,y:p.y,t:f3(o.rl)}}}
-  else for(const o of BK[k])if(o.px!=null)pos[o.id]={x:o.px,y:o.py};
+  if(k=='lev'){for(const o of BK.lev)if(o.id){const p=Pt(o.id);pos[o.id]={x:p.x,y:p.y,t:f3(o.rl)}}}else for(const o of BK[k])if(o.px!=null)pos[o.id]={x:o.px,y:o.py};
   if($('#ghost').checked)for(const f of FEAT)s+=`<polyline points="${f.map(i=>{const p=Pt(String(i));return X(p.x)+','+Yy(p.y)}).join(' ')}" fill="none" stroke="${c.pencil}" stroke-width="1" stroke-dasharray="4 4"/>`;
   if(k=='base')s+=`<line x1="${X(0)}" y1="${Yy(0)}" x2="${X(20)}" y2="${Yy(0)}" stroke="${c.blue}" stroke-width="1.4"/>`;
   if(k!='lev')for(const f of FEAT)for(let i=1;i<f.length;i++){const a=pos[f[i-1]],b=pos[f[i]];if(a&&b)s+=`<line x1="${X(a.x)}" y1="${Yy(a.y)}" x2="${X(b.x)}" y2="${Yy(b.y)}" stroke="${c.ink}" stroke-width="1.8" stroke-linecap="round"/>`}
@@ -614,137 +938,148 @@ function drawSheet(){const k=key(),c=PAL,u=40,ox=36,oy=24,X=x=>+(ox+(x+1)*u).toF
   for(const d in DAT){const p=DAT[d],x=X(p.x),y=Yy(p.y);s+=`<path d="M${x} ${y-8}L${x+7} ${y+5}L${x-7} ${y+5}Z" fill="none" stroke="${c.red}" stroke-width="1.6"/><text x="${x+9}" y="${y+18}" font-size="17" font-weight="700" fill="${c.red}">${d}</text>`}
   const nx=X(20.3),ny=Yy(11.1);s+=`<path d="M${nx} ${ny-26}L${nx+8} ${ny}L${nx} ${ny-7}L${nx-8} ${ny}Z" fill="${c.ink}"/><text x="${nx}" y="${ny-31}" font-size="18" text-anchor="middle" fill="${c.ink}">N</text>`;
   const by=oy+13*u+36,bx=X(0);for(let i=0;i<5;i++)s+=`<rect x="${bx+i*u}" y="${by}" width="${u}" height="8" fill="${i%2?c.paper:c.ink}" stroke="${c.ink}" stroke-width="1"/>`;
-  for(let i=0;i<=5;i++)s+=`<text x="${bx+i*u}" y="${by+28}" font-size="15" text-anchor="middle" fill="${c.ink}">${i}</text>`;
-  s+=`<text x="${bx+5*u+14}" y="${by+10}" font-size="15" fill="${c.ink}">metres</text>`;
+  for(let i=0;i<=5;i++)s+=`<text x="${bx+i*u}" y="${by+28}" font-size="15" text-anchor="middle" fill="${c.ink}">${i}</text>`;s+=`<text x="${bx+5*u+14}" y="${by+10}" font-size="15" fill="${c.ink}">metres</text>`;
   const tw=410,tx=W-ox-tw,ty=oy+13*u+14;
-  s+=`<rect x="${tx}" y="${ty}" width="${tw}" height="76" fill="none" stroke="${c.ink}" stroke-width="1.4"/><text x="${tx+12}" y="${ty+26}" font-size="21" font-weight="700" fill="${c.ink}">Wreck site plan</text><text x="${tx+12}" y="${ty+47}" font-size="16" fill="${c.ink}">${esc(MNAME[k])}</text><text x="${tx+12}" y="${ty+66}" font-size="14" fill="${c.pencil}">Local grid · datum A, RL 10.000 assumed · from the field book</text>`;
+  s+=`<rect x="${tx}" y="${ty}" width="${tw}" height="76" fill="none" stroke="${c.ink}" stroke-width="1.4"/><text x="${tx+12}" y="${ty+26}" font-size="21" font-weight="700" fill="${c.ink}">Gull Point wreck · site plan</text><text x="${tx+12}" y="${ty+47}" font-size="16" fill="${c.ink}">${esc(MNAME[k])}${k=='lev'?': spot heights (RL, m)':''}</text><text x="${tx+12}" y="${ty+66}" font-size="14" fill="${c.pencil}">Local grid · datum A, RL 10.000 assumed · from the field book</text>`;
   if(!Object.keys(pos).length)s+=`<text x="${W/2}" y="${Yy(5.5)}" font-size="22" text-anchor="middle" fill="${c.pencil}">Book some points and the plan draws itself here</text>`;
   $('#sheet').innerHTML=s+'</svg>'}
 
-/* ---------- field exercises ---------- */
 const PAIRS=['AB','AD','BC','CD','AC','BD'];
 const gam=(P,pr)=>{const A=DAT[pr[0]],B=DAT[pr[1]],a={x:A.x-P.x,y:A.y-P.y},b={x:B.x-P.x,y:B.y-P.y};return Math.acos((a.x*b.x+a.y*b.y)/(hyp(a.x,a.y)*hyp(b.x,b.y)))/R};
 const bestPair=P=>PAIRS.reduce((w,p)=>Math.abs(gam(P,p)-90)<Math.abs(gam(P,w)-90)?p:w,'AB');
 const dsmSz=P=>{const I=inv3(nrm([P.x,P.y,P.h],dsmDat(),null,S.t.err/100).A);return I?Math.sqrt(I[2][2]):9};
-const radLat=id=>{const P=Pt(id),St=DAT[S.r.st];return hyp(P.x-St.x,P.y-St.y)*Math.tan(S.r.ang*R)};
 const row=(k,id)=>BK[k].find(o=>o.id==id),levC=()=>BK.lev.find(o=>o.fs!=null);
-const CANL=hyp(Pt('8').x-Pt('9').x,Pt('8').y-Pt('9').y),d2=hyp(Pt('2').x,Pt('2').y);
+const nearSt=P=>Object.keys(DAT).reduce((w,k)=>hyp(DAT[k].x-P.x,DAT[k].y-P.y)<hyp(DAT[w].x-P.x,DAT[w].y-P.y)?k:w,'A');
+const CANL=hyp(Pt('8').x-Pt('9').x,Pt('8').y-Pt('9').y);
+const tieOK=(k,a,b)=>TIES[k].some(t=>((t.a==a&&t.b==b)||(t.a==b&&t.b==a))&&t.ok);
 const EX={
  base:[
-  {q:'Book the four frame heads (points 4–7) with the right angle at least 2° out. Which plots worst?',ok:()=>Math.abs(S.b.sq)>=2&&['4','5','6','7'].every(i=>row('base',i)),a:()=>{const w=['4','5','6','7'].map(i=>row('base',i)).sort((a,b)=>b.e-a.e)[0];return`Point ${w.id}, ${fmtD(w.e)} out. It has the longest offset, and an off-square offset errs by offset × tan θ.`}},
-  {q:'Prove an offset is square: lay out the 3-4-5 check, then bring the right angle back until the diagonal reads 5.00.',ok:()=>S.b.t345&&S.b.sq==0,a:()=>'Square. On site, hold 5 m of tape as the diagonal and swing the offset tape until its 4 m mark meets it.'},
-  {q:'Book the cannon muzzle (8) and cascabel (9) and get the plotted length of the gun within 2 cm.',ok:()=>{const a=row('base','8'),b=row('base','9');return!!(a&&b&&Math.abs(hyp(a.px-b.px,a.py-b.py)-CANL)<.02)},a:()=>{const a=row('base','8'),b=row('base','9');return`Plotted ${f2(hyp(a.px-b.px,a.py-b.py))} m against a true ${f2(CANL)} m.`}}],
+  {q:'Read three tape readings correctly, using “Check my readings”.',ok:()=>S.reads.tape>=3,a:()=>'Read the decimetre number to the left of the red line, count the centimetre ticks, and estimate the millimetres.'},
+  {q:'Square an offset by swinging: book point 5 with the offset within 3 cm of square along the baseline.',ok:()=>{const r=row('base','5');return!!(r&&Math.abs(r.s)<.03)},a:()=>'Did you notice how little the offset reading changed as you swung near square? On point 5, 20 cm of swing changes it by under 3 mm. That is why long offsets need a 3-4-5.'},
+  {q:'Lay out a 3-4-5 and book a point with the diagonal reading 5.00, within 5 mm.',ok:()=>BK.base.some(o=>o.dg!=null&&Math.abs(o.dg-5)<.005),a:()=>'The diagonal changes nearly as fast as you swing, so it finds square far better than watching the offset reading.'},
+  {q:'Check yourself: tape a tie between the cannon muzzle and cascabel (8 and 9) and get it to agree with your book within 3 cm.',ok:()=>tieOK('base','8','9'),a:()=>`The gun is ${f2(CANL)} m long. A tie is an independent check: if it disagrees, one of the two points is wrong.`}],
  tri:[
-  {q:'Find the pair of datums that gives the strongest fix on the anchor ring (point 10).',ok:()=>!S.t.dsm&&S.pt=='10'&&S.t.pair==bestPair(Pt('10')),a:()=>`${S.t.pair[0]} and ${S.t.pair[1]}: the arcs cross at ${Math.round(gam(Pt('10'),S.t.pair))}°, nearest a right angle.`},
-  {q:'Make a bad fix on purpose: find a point and pair where the arcs cross at less than 25°.',ok:()=>!S.t.dsm&&gam(Pt(S.pt),S.t.pair)<25,a:()=>'See how the shaded error shape stretches along the arcs. Points near the line joining two datums are always weak from that pair.'},
-  {q:'In DSM, get the expected height error on the cannon cascabel (point 9) under 5 cm. You will need a datum off the seabed and careful taping.',ok:()=>S.t.dsm&&S.pt=='9'&&dsmSz(Pt('9'))<.05,a:()=>'Lifting a datum gives the tapes a vertical slope, so the geometry fixes the height instead of the depth gauge alone.'}],
+  {q:'Read three tape readings correctly, using “Check my readings”.',ok:()=>S.reads.tape>=3,a:()=>'Both tapes are read at the same plumb bob. Read each from its own side and don’t mix them up.'},
+  {q:'Find the pair of datums that gives the strongest fix on the anchor ring (point 10).',ok:()=>!S.t.dsm&&S.pt=='10'&&S.t.pair==bestPair(Pt('10')),a:()=>`${S.t.pair[0]} and ${S.t.pair[1]}: the tapes cross at ${Math.round(gam(Pt('10'),S.t.pair))}°, nearest a right angle.`},
+  {q:'Make a bad fix on purpose: find a point and pair where the tapes cross at less than 25°.',ok:()=>!S.t.dsm&&gam(Pt(S.pt),S.t.pair)<25,a:()=>'The shaded error shape stretches along the arcs. Points near the line joining two datums are always weak from that pair.'},
+  {q:'In DSM, get the expected height error on the cannon cascabel (point 9) under 5 cm. You will need a datum off the seabed and careful taping.',ok:()=>S.t.dsm&&S.pt=='9'&&dsmSz(Pt('9'))<.05,a:()=>'Lifting a datum gives the tapes a vertical slope, so geometry fixes the height instead of the depth gauge alone.'}],
  rad:[
-  {q:'From station A, keep the sternpost (point 2) within 10 cm sideways. How small must the bearing error be?',ok:()=>S.r.st=='A'&&S.pt=='2'&&S.r.ang>0&&radLat('2')<=.1,a:()=>`± ${S.r.ang}° or better. At ${f1(d2)} m, every 0.1° is ${f1(d2*Math.tan(.1*R)*100)} cm sideways.`},
-  {q:'With a 1° bearing error, choose the station that keeps both anchor points (10 and 11) within 12 cm sideways.',ok:()=>S.r.ang>=1&&radLat('10')<.12&&radLat('11')<.12,a:()=>`Station ${S.r.st}, the closest. Sideways error grows with distance.`},
-  {q:'Book all 12 points from one station with every point within 10 cm of the truth.',ok:()=>BK.rad.length==12&&BK.rad.every(o=>o.e<.1)&&new Set(BK.rad.map(o=>o.st)).size==1,a:()=>'Done. With the precision wash on, you can see where that station stops being good enough.'}],
+  {q:'Read three compass bearings correctly, to half a degree, using “Check my readings”.',ok:()=>S.reads.compass>=3,a:()=>'Read the number under the red lubber line and estimate between the degree ticks.'},
+  {q:'Work from the station nearest the anchor: book the ring and crown (10 and 11) from it.',ok:()=>{const a=row('rad','10'),b=row('rad','11'),n=nearSt(Pt('10'));return!!(a&&b&&a.st==n&&b.st==n)},a:()=>`Station ${nearSt(Pt('10'))}. Sideways error grows with distance, so the nearest station gives the tightest fix.`},
+  {q:'Book all 12 points from one station with every point within 10 cm of the truth.',ok:()=>BK.rad.length==12&&BK.rad.every(o=>o.e<.1)&&new Set(BK.rad.map(o=>o.st)).size==1,a:()=>'Done. Turn on the precision wash to see where that station stops being good enough.'}],
  lev:[
-  {q:'Turn on “read the staff yourself” and get three readings right.',ok:()=>S.quiz>=3,a:()=>'Read the decimetre number just below the centre hair, count the centimetre blocks up, then estimate the millimetres.'},
+  {q:'Read three staff readings correctly through the level, using “Check my readings”.',ok:()=>S.reads.staff>=3,a:()=>'Decimetre number below the hair, centimetre blocks up to it, millimetres by eye.'},
   {q:'Set the collimation error to 8 mm per 10 m or more, book a run from the balanced set-up and close it under 3 mm.',ok:()=>{const c=levC();return!!(c&&Math.abs(S.l.col)>=8&&S.l.set=='mid'&&Math.abs(c.e)<3)},a:()=>'The tilt adds the same amount to the backsight and the foresight, so it cancels.'},
   {q:'Now close a run from the set-up close to A, with the same error. What happens?',ok:()=>{const c=levC();return!!(c&&Math.abs(S.l.col)>=8&&S.l.set=='nearA')},a:()=>`Misclosure ${f1(levC().e)} mm. The backsight is short and the foresight long, so the tilt no longer cancels: the error is about tilt × (foresight length − backsight length).`}],
  ts:[
-  {q:'Book every point with the total station. Is any more than 5 mm out?',ok:()=>BK.ts.length>=12,a:()=>`Worst: ${f1(Math.max(...BK.ts.map(o=>o.e))*1000)} mm. Millimetres, as long as the station and the backsight are right.`},
+  {q:'Book every point with the total station. How far out is the worst?',ok:()=>BK.ts.length>=12,a:()=>`Worst: ${f1(Math.max(...BK.ts.map(o=>o.e))*1000)} mm. Millimetres, as long as the station and backsight are right.`},
   {q:'Which GNSS receiver can plot the frame heads (4–7) to within 5 cm? Book them to find out.',ok:()=>['4','5','6','7'].every(i=>{const o=row('gnss',i);return o&&o.e<.05}),a:()=>'Only RTK. Handheld and SBAS fixes are for finding the site, not drawing it.'},
-  {q:'Put the site under water. Does either tool still work?',ok:()=>S.uw,a:()=>'Neither. Water stops light and radio. Fix the datums from the surface, then survey the site from them with tapes or DSM.'}]};
+  {q:'Beat the tide: with the tide on, book a point that is already awash, using the total station.',ok:()=>BK.ts.some(o=>o.aw),a:()=>'A prism pole stands in water that would float a tape. Instruments widen your tide window, which is half the case for them on an intertidal site.'}]};
 const DONE={};
-function renderEx(){const L=EX[S.m],ol=document.querySelector(`[data-ex="${S.m}"]`);
-  L.forEach((e,i)=>{const id=S.m+i;if(DONE[id]==null){try{if(e.ok())DONE[id]=e.a()}catch(err){}}});
-  if(ol)ol.innerHTML=L.map((e,i)=>{const d=DONE[S.m+i];return`<li class="${d!=null?'done':''}"><span class="tk">${d!=null?'✓':'○'}</span><span>${e.q}</span>${d!=null?`<div class="ans">${d}</div>`:''}</li>`}).join('')}
+function renderEx(){const L=EX[S.m];L.forEach((e,i)=>{const id=S.m+i;if(DONE[id]==null){try{if(e.ok())DONE[id]=e.a()}catch(err){}}});
+  $('#exlist').innerHTML=L.map((e,i)=>{const d=DONE[S.m+i];return`<li class="${d!=null?'done':''}"><span class="tk">${d!=null?'✓':'○'}</span><span>${e.q}</span>${d!=null?`<div class="ans">${d}</div>`:''}</li>`}).join('')}
 
-/* ---------- telescope view ---------- */
-const scam=new THREE.PerspectiveCamera(1.6,1,.05,300),scopeEl=$('#scope');let scopeOn=false;
-const scopeSize=()=>Math.round(Math.min(210,Math.max(120,stage.clientWidth*.3)));
-function drawScope(){scopeOn=S.m=='lev'||(S.m=='ts'&&S.s.sub=='ts');scopeEl.hidden=!scopeOn;stage.style.setProperty('--s',(scopeOn?scopeSize():0)+'px');if(!scopeOn)return;
-  scam.fov=S.m=='lev'?1.6:1.2;scam.updateProjectionMatrix();
-  const z=scopeSize(),c=z/2,r=c-2,so=Math.tan(.005)/Math.tan(scam.fov*R/2)*r,st=S.m=='lev';
-  scopeEl.innerHTML=`<div class="cap">Through the telescope</div><svg viewBox="0 0 ${z} ${z}" aria-hidden="true"><path style="fill:var(--bg)" fill-rule="evenodd" d="M0 0H${z}V${z}H0Z M${c-r} ${c}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z"/><circle cx="${c}" cy="${c}" r="${r}" style="fill:none;stroke:var(--ink)" stroke-width="3"/><g style="stroke:var(--ink)" stroke-width="1"><line x1="${c-r}" y1="${c}" x2="${c+r}" y2="${c}"/><line x1="${c}" y1="${c-r}" x2="${c}" y2="${c+r}"/>${st?`<line x1="${c-r*.22}" y1="${c-so}" x2="${c+r*.22}" y2="${c-so}"/><line x1="${c-r*.22}" y1="${c+so}" x2="${c+r*.22}" y2="${c+so}"/>`:''}</g></svg>`}
-function aimScope(){const P=Pt(S.pt);let e,t;
-  if(S.m=='lev'){const L=LS[S.l.set];e=v3(L.x,L.y,HI);t=v3(P.x,P.y,P.h+rd(P.x,P.y,P.h))}else{e=v3(TS.x,TS.y,hi);t=v3(P.x,P.y,P.h+ht)}
-  const d=t.clone().sub(e).normalize();scam.position.copy(e).addScaledVector(d,.32);scam.lookAt(t)}
+const QS=['Which method gave your best plan of the hull, and which point came out worst? Why there?','Where did a check (a tie, a closure, a 3-4-5) catch a mistake, and what had gone wrong?','If you came back at the next low tide, what would you record first, and with what?','What would change if this wreck lay 6 m under water?'];
+function repData(){const out=[];for(const k in BK){if(!BK[k].length)continue;const r=BK[k].filter(o=>o.e!=null),es=r.map(o=>k=='lev'?Math.abs(o.e)/1000:o.e),t=TIES[k]||[];
+  out.push({k,n:BK[k].filter(o=>o.id).length,mis:BK[k].filter(o=>o.mis).length,ties:t.length,tf:t.filter(x=>!x.ok).length,rms:es.length?Math.sqrt(es.reduce((s,e)=>s+e*e,0)/es.length):null,worst:es.length?Math.max(...es):null,ht:k=='lev'})}return out}
+function renderReport(){const d=repData(),ex=Object.keys(DONE).length,tot=Object.values(EX).reduce((s,l)=>s+l.length,0),F=(x,ht)=>x==null?'—':ht?f1(x*1000)+' mm':fmtD(x);
+  const time=S.tide?`Worked ${hhmm(T0)} to ${hhmm(S.clock)} (${Math.round(S.clock-T0)} minutes). ${PTS.filter(p=>depthAt(p)>0).length} of 12 points are now awash.`:'Tide switched off: no time limit.';
+  $('#report').innerHTML=`<p>${time} Exercises completed: ${ex} of ${tot}. Readings checked correctly: ${S.reads.tape} tape, ${S.reads.compass} compass, ${S.reads.staff} staff.</p>`+
+    (d.length?`<div class="scroll"><table><thead><tr><th>Method</th><th>Points</th><th>Misreads</th><th>Ties (failed)</th><th>RMS error</th><th>Worst</th></tr></thead><tbody>${d.map(r=>`<tr><td>${esc(MNAME[r.k])}</td><td>${r.n}</td><td>${r.mis}</td><td>${r.ties} (${r.tf})</td><td>${F(r.rms,r.ht)}</td><td>${F(r.worst,r.ht)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small">Nothing booked yet.</p>')+
+    `<h4>For your write-up</h4><ol>${QS.map(q=>`<li>${q}</li>`).join('')}</ol>`}
+function reportText(){const d=repData(),F=(x,ht)=>x==null?'-':ht?f1(x*1000)+' mm':fmtD(x);
+  return['Gull Point field day: survey report',S.tide?`Time: ${hhmm(T0)}–${hhmm(S.clock)}`:'Tide off','',...d.map(r=>`${MNAME[r.k]}: ${r.n} points, ${r.mis} misreads, ${r.ties} ties (${r.tf} failed), RMS ${F(r.rms,r.ht)}, worst ${F(r.worst,r.ht)}`),'',`Readings checked correctly: tape ${S.reads.tape}, compass ${S.reads.compass}, staff ${S.reads.staff}`,'','Questions:',...QS.map((q,i)=>`${i+1}. ${q}`)].join('\n')}
 
-/* ---------- rebuild ---------- */
 const BUILD={base:bBase,tri:bTri,rad:bRad,lev:bLev,ts:bTs};
-function rebuild(){clearG();const P=Pt(S.pt),k=key();selRing.position.copy(v3(P.x,P.y,P.h+.006));
-  let h=BUILD[S.m](anim.p);if(S.uw&&UWN[k])h+=`<p class="note${['lev','ts','gnss'].includes(k)?' warn':''}">${UWN[k]}</p>`;
-  $('#ro').innerHTML=h;plotBook();drawMC();for(const p of PTS)PL[p.id].hide=!(S.names||p.id==S.pt)}
-function vis(){$('#dsm-extra').hidden=!S.t.dsm;$('#ts-box').hidden=S.s.sub!='ts';$('#gnss-box').hidden=S.s.sub!='gnss';$('#plot-w').style.display=S.m=='lev'?'none':'';
-  $('#book').textContent=S.m=='lev'?'Book intermediate sight':'Book this point';$('#selfbox').hidden=!S.l.self;drawScope()}
+function rebuild(){clearG();const P=Pt(S.pt);selRing.position.copy(v3(P.x,P.y,P.h+.006));
+  $('#ro').innerHTML=BUILD[S.m](anim.p);plotBook();drawMC();for(const p of PTS)PL[p.id].hide=!(p.id==S.pt);if(INST=='loupe')drawLoupe()}
+function vis(){const k=key();document.body.classList.toggle('self',S.self);
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.m));$$('#subs button').forEach(b=>b.classList.toggle('on',b.dataset.p==S.pane));
+  $$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!=S.pane);$$('[data-brief]').forEach(a=>a.hidden=a.dataset.brief!=S.m);$$('[data-sec]').forEach(a=>a.hidden=a.dataset.sec!=S.m);
+  $('#t-pole-w').hidden=!S.t.dsm;$('#t-reads').style.display=S.t.dsm?'none':'';$('#dsm-note').hidden=!S.t.dsm;$('#t-err-w').style.display=S.self&&!S.t.dsm?'none':'';
+  $('#l-d1').textContent=`From ${S.t.pair[0]} (m)`;$('#l-d2').textContent=`From ${S.t.pair[1]} (m)`;
+  $('#ts-box').hidden=S.s.sub!='ts';$('#gnss-box').hidden=S.s.sub!='gnss';
+  $('#chk').style.display=RD[k]?'':'none';$('#bookbtn').textContent=k=='lev'?'Book the staff reading':'Book this point';$('#l-close').hidden=k!='lev';
+  $('#bookall').style.display=S.self&&RD[k]?'none':'';
+  $('#b-s').value=S.b.s;const bo=$('#b-s').parentElement.querySelector('output');bo.textContent=(S.b.s>0?'+':'')+Math.round(S.b.s*100)+' cm';
+  buildInst()}
 function refresh(){vis();if(S.wash&&computeWash())drawGround();legend();rebuild();renderBook()}
-function setPt(id){S.pt=id;$('#pt').value=id;anim.p=RM?1:0;rebuild()}
+function setPt(id){S.pt=id;$('#pt').value=id;anim.p=RM?1:0;
+  if(S.self&&S.m=='base'){S.b.s=Math.round(((Math.random()<.5?-1:1)*(.12+Math.random()*.3))*100)/100;$('#b-s').value=S.b.s;vis()}
+  clearInputs();setMsg('');ptOptions();rebuild();renderEx()}
 
-/* ---------- controls ---------- */
-$('#pt').innerHTML=PTS.map(p=>`<option value="${p.id}">${p.id} · ${esc(p.n)}</option>`).join('');$('#pt').value=S.pt;
-$('#pt').addEventListener('change',e=>setPt(e.target.value));
-const HASH={base:'baseline',tri:'trilateration',rad:'radial',lev:'levelling',ts:'total-station'};
-function setMode(m){S.m=m;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));$$('[data-sec]').forEach(s=>s.hidden=s.dataset.sec!=m);anim.p=RM?1:0;refresh();try{history.replaceState(null,'','#'+HASH[m])}catch(e){}}
+const HASH={base:'offsets',tri:'trilateration',rad:'radial',lev:'levelling',ts:'instruments'};
+function setMode(m){S.m=m;anim.p=RM?1:0;clearInputs();setMsg('');if(S.self&&m=='base'&&Math.abs(S.b.s)<.005){S.b.s=.25;$('#b-s').value=.25}refresh();try{history.replaceState(null,'','#'+HASH[m])}catch(e){}}
+function setPane(p){S.pane=p;vis();$('#book').scrollTop=0;if(p=='plan'){drawSheet();renderReport()}}
 $$('#tabs button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$$('#subs button').forEach(b=>b.addEventListener('click',()=>setPane(b.dataset.p)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>setPane(b.dataset.goto)));
+$('#pt').addEventListener('change',e=>setPt(e.target.value));
 const setK=(k,v)=>{const[a,b]=k.split('.');S[a][b]=v};
-$$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));setK(g.dataset.g,b.dataset.v);if(g.dataset.g=='l.set')BK.lev=[];anim.p=RM?1:0;refresh()}));
-$$('input[type=range][data-k]').forEach(r=>r.addEventListener('input',()=>{setK(r.dataset.k,+r.value);r.parentElement.querySelector('output').textContent=(r.dataset.k=='b.sq'&&+r.value>0?'+':'')+r.value+r.dataset.u;if(r.dataset.k=='l.col')BK.lev=[];refresh()}));
+$$('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));setK(g.dataset.g,b.dataset.v);if(g.dataset.g=='l.set')BK.lev=[];GSAMP={};anim.p=RM?1:0;clearInputs();setMsg('');refresh()}));
+$$('input[type=range][data-k]').forEach(r=>r.addEventListener('input',()=>{setK(r.dataset.k,+r.value);const o=r.parentElement.querySelector('output');if(o&&r.dataset.u)o.textContent=r.value+r.dataset.u;if(r.dataset.k=='l.col')BK.lev=[];refresh()}));
 $$('input[type=checkbox][data-k]').forEach(c=>c.addEventListener('change',()=>{setK(c.dataset.k,c.checked);anim.p=RM?1:0;refresh()}));
-$('#plot').addEventListener('change',e=>{S.plot=e.target.checked;rebuild()});
-$('#names').addEventListener('change',e=>{S.names=e.target.checked;rebuild()});
-$('#book').addEventListener('click',()=>{bookOne(Pt(S.pt));rebuild();renderBook()});
-$('#bookall').addEventListener('click',()=>{for(const p of PTS)bookOne(p);rebuild();renderBook()});
-$('#clear').addEventListener('click',()=>{BK[key()]=[];rebuild();renderBook()});
-$('#l-close').addEventListener('click',()=>{levClose();renderBook()});
-$('#copy').addEventListener('click',async()=>{const k=key(),[h,f]=SPEC[k],q=c=>{c=String(c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};
-  const csv=[h,...BK[k].map(f)].map(r=>r.map(q).join(',')).join('\n'),b=$('#copy');
-  try{await navigator.clipboard.writeText(csv);b.textContent='Copied'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy as CSV',1600)});
-$('#copysvg').addEventListener('click',async()=>{const b=$('#copysvg');try{await navigator.clipboard.writeText($('#sheet').innerHTML);b.textContent='Copied'}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy plan as SVG',1600)});
+$('#reveal').addEventListener('change',e=>{S.reveal=e.target.checked;rebuild();renderBook()});
+$('#chk').addEventListener('click',checkReads);
+$$('.reads input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key=='Enter')$('#bookbtn').click()}));
+$('#bookbtn').addEventListener('click',()=>{const P=Pt(S.pt),t0=S.clock,r=bookOne(P,false);if(r){setMsg(r,'bad');return}
+  const spent=Math.round(S.clock-t0);setMsg(`Booked point ${P.id}.${S.tide&&spent?` That took ${spent} minutes.`:''} ${S.self?'Pick another point, or tape a tie to check.':''}`,'good');clearInputs();MC=null;updateTide();renderBook()});
+$('#bookall').addEventListener('click',()=>{let n=0;const skip=[];for(const p of PTS){const r=bookOne(p,true);if(r)skip.push(p.id);else n++}setMsg(`Booked ${n} points.${skip.length?' Could not book: '+skip.join(', ')+'.':''}`,skip.length?'bad':'good');updateTide();renderBook()});
+$('#clear').addEventListener('click',()=>{const k=key();BK[k]=[];if(TIES[k])TIES[k]=[];MC=null;rebuild();renderBook()});
+$('#l-close').addEventListener('click',()=>{const b=blocked(DAT.B,'lev');if(b){setMsg(b,'bad');return}levClose();setMsg('Closed on peg B. See the check under the book.','good');renderBook()});
 $('#mc').addEventListener('click',runMC);
-$('#ghost').addEventListener('change',drawSheet);
-$('#vwash').addEventListener('click',e=>{S.wash=!S.wash;const b=e.currentTarget;b.classList.toggle('on',S.wash);b.setAttribute('aria-pressed',S.wash);if(S.wash)computeWash();drawGround();legend()});
-$('#vwater').addEventListener('click',e=>{S.uw=!S.uw;const b=e.currentTarget;b.classList.toggle('on',S.uw);b.setAttribute('aria-pressed',S.uw);applyEnv();rebuild();renderEx()});
-const checkRead=()=>{const v=parseFloat(String($('#rdin').value).replace(',','.')),P=Pt(S.pt),r=rd(P.x,P.y,P.h),fb=$('#rdfb');
-  if(isNaN(v)){fb.textContent='Type the reading in metres, for example 1.234.';return}const d=Math.abs(v-r)*1000;
-  if(d<=2.5){S.quiz++;fb.textContent=`Yes: the staff reads ${f3(r)}. ${S.quiz} right so far. Pick another point and read again.`}else fb.textContent=`Not quite: you read ${f3(v)}, the staff reads ${f3(r)} (${f1(d)} mm out). Find the decimetre number just below the hair, then count the centimetre blocks up from it.`;renderEx()};
-$('#rdchk').addEventListener('click',checkRead);
-$('#rdin').addEventListener('keydown',e=>{if(e.key=='Enter')checkRead()});
+$('#tiebtn').addEventListener('click',doTie);
+$('#ghost').addEventListener('change',drawSheet);$('#sheetk').addEventListener('change',drawSheet);
+const copyBtn=async(btn,text,label)=>{try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch(e){btn.textContent='Copy was blocked'}setTimeout(()=>btn.textContent=label,1600)};
+$('#copy').addEventListener('click',e=>{const{head,rows}=bookRows(key(),S.reveal),q=c=>{c=String(c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c};copyBtn(e.currentTarget,[head,...rows].map(r=>r.map(q).join(',')).join('\n'),'Copy as CSV')});
+$('#copysvg').addEventListener('click',e=>copyBtn(e.currentTarget,$('#sheet').innerHTML,'Copy plan as SVG'));
+$('#copyrep').addEventListener('click',e=>copyBtn(e.currentTarget,reportText(),'Copy report as text'));
+$('#sw-self').addEventListener('change',e=>{S.self=e.target.checked;clearInputs();setMsg('');refresh()});
+$('#sw-tide').addEventListener('change',e=>{S.tide=e.target.checked;updateTide();refresh()});
+function startDay(free){S.self=!free;S.tide=!free;S.reveal=!!free;$('#sw-self').checked=S.self;$('#sw-tide').checked=S.tide;$('#reveal').checked=S.reveal;$('#welcome').hidden=true;store.set('mbh-welcomed','1');updateTide();refresh();if(!free)setPane('brief')}
+$('#wgo').addEventListener('click',()=>startDay(false));$('#wfree').addEventListener('click',()=>startDay(true));
 
-/* ---------- views ---------- */
 let tw=null;
 function fly(p,t){const p0=cam.position.clone(),t0=ctl.target.clone(),T=RM?0:800,s=performance.now();tw=now=>{const k=T?Math.min(1,(now-s)/T):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.position.lerpVectors(p0,p,e);ctl.target.lerpVectors(t0,t,e);if(k>=1)tw=null}}
 const vbtn=id=>$$('.views button:not(.tog)').forEach(b=>b.classList.toggle('on',b.id==id));
 $('#vplan').addEventListener('click',()=>{const t=Math.tan(19*R),d=Math.max(13/t,15/(t*cam.aspect));fly(new THREE.Vector3(10,d,-5.49),new THREE.Vector3(10,0,-5.5));vbtn('vplan')});
 $('#v3d').addEventListener('click',()=>{fly(HOME.p.clone(),HOME.t.clone());vbtn('v3d')});
 $('#vreset').addEventListener('click',()=>{fly(HOME.p.clone(),HOME.t.clone());vbtn('v3d')});
+$('#vwash').addEventListener('click',e=>{S.wash=!S.wash;const b=e.currentTarget;b.classList.toggle('on',S.wash);b.setAttribute('aria-pressed',S.wash);if(S.wash)computeWash();drawGround();legend()});
 
-/* ---------- picking ---------- */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
 const pick=e=>{const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(HIT)[0];return h&&h.object.userData.id};
 cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-cv.addEventListener('pointerup',e=>{if(down&&hyp(e.clientX-down[0],e.clientY-down[1])<6){const id=pick(e);if(id)setPt(id)}down=null});
+cv.addEventListener('pointerup',e=>{if(down&&hyp(e.clientX-down[0],e.clientY-down[1])<6){const id=pick(e);if(id){setPt(id);if(S.pane=='brief')setPane('measure')}}down=null});
 cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&!e.buttons)cv.style.cursor=pick(e)?'pointer':'grab'});
 
-/* ---------- theme ---------- */
-const VARS=['paper','bg','ink','pencil','blue','red','tape','sand','wood','iron','stone','grid','grid5','kit','cap'];
+const VARS=['paper','bg','ink','pencil','blue','red','tape','sand','sand2','wood','iron','stone','grid','grid5','kit','cap','sky','sea','dune'];
 function theme(){const cs=getComputedStyle(document.documentElement);for(const v of VARS)PAL[v]=cs.getPropertyValue('--'+v).trim()||'#888888';
-  scene.background=new THREE.Color(PAL.bg);scene.fog=new THREE.Fog(PAL.bg,45,120);
-  M.wood.color.set(PAL.wood);M.iron.color.set(PAL.iron);M.stone.color.set(PAL.stone);M.peg.color.set(PAL.wood);M.cap.color.set(PAL.cap);M.kit.color.set(PAL.kit);M.tape.color.set(PAL.tape);
-  M.edge.color.set(PAL.ink);M.pen.color.set(PAL.pencil);M.dash.color.set(PAL.pencil);M.blue.color.set(PAL.blue);M.bdash.color.set(PAL.blue);
+  scene.fog=new THREE.Fog(PAL.bg,70,230);
+  M.iron.color.set(PAL.iron);M.stone.color.set(PAL.stone);M.peg.color.set(PAL.wood);M.cap.color.set(PAL.cap);M.kit.color.set(PAL.kit);M.tape.color.set(PAL.tape);M.dune.color.set(PAL.dune);
+  M.edge.color.set(PAL.ink);M.pen.color.set(PAL.pencil);M.dash.color.set(PAL.ink);M.blue.color.set(PAL.blue);M.bdash.color.set(PAL.blue);
   M.red.color.set(PAL.red);M.rdash.color.set(PAL.red);M.fill.color.set(PAL.red);M.plane.color.set(PAL.blue);M.pt.color.set(PAL.blue);M.sel.color.set(PAL.red);
-  M.water.color.set(PAL.blue);M.wave.color.set(PAL.blue);M.dots.color.set(PAL.red);
-  drawGround();drawStaff();applyEnv();drawSheet();legend()}
+  M.sea.color.set(PAL.sea);M.foam.color.set(PAL.paper);M.gull.color.set(PAL.ink);M.dots.color.set(PAL.red);
+  drawSky();drawSandOut();drawWood();drawGround();drawStaff();legend();drawSheet();if(INST=='loupe')drawLoupe()}
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawGround);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawGround();if(INST=='loupe')drawLoupe()});
 
-/* ---------- size and loop ---------- */
-let VIS=0;function updVis(){const t=stage.getBoundingClientRect().top,h=stage.clientHeight;VIS=Math.max(80,Math.min(h,innerHeight-Math.max(0,t)));stage.style.setProperty('--vis',VIS+'px')}
-addEventListener('scroll',updVis,{passive:true});addEventListener('resize',updVis);
-const sizer=new ResizeObserver(()=>{updVis();const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();drawScope()});sizer.observe(stage);
-let last=performance.now();
-function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(tw)tw(now);if(anim.p<1){anim.p=Math.min(1,anim.p+dt/.7);rebuild()}ctl.update();ren.render(scene,cam);
-  if(scopeOn){aimScope();const w=stage.clientWidth,h=stage.clientHeight,z=scopeSize();ren.setScissorTest(true);const y0=h-VIS+12;ren.setViewport(w-z-12,y0,z,z);ren.setScissor(w-z-12,y0,z,z);ren.render(scene,scam);ren.setScissorTest(false);ren.setViewport(0,0,w,h)}
+function sizeAll(){document.documentElement.style.setProperty('--hd',$('#top').offsetHeight+'px');const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();buildInst();if(INST=='loupe')drawLoupe()}
+const sizer=new ResizeObserver(sizeAll);sizer.observe(stage);sizer.observe($('#top'));
+{const a=stage.clientWidth/Math.max(1,stage.clientHeight);if(a<.95){const d=HOME.p.clone().sub(HOME.t).multiplyScalar(1.55);HOME.p.copy(HOME.t).add(d);cam.position.copy(HOME.p)}}
+let last=performance.now(),tt=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;tt+=dt;if(tw)tw(now);if(anim.p<1){anim.p=Math.min(1,anim.p+dt/.7);rebuild()}
+  if(!RM){if(S.tide)drawFoam(tt);gulls.forEach((g,i)=>{const a=g.ph+tt*g.sp;g.l.position.set(10+g.r*Math.cos(a),g.h+.4*Math.sin(tt*.5+i),-5-g.r*Math.sin(a));g.l.rotation.y=a;g.l.scale.y=1+.7*Math.sin(tt*5+i*2)})}
+  ctl.update();ren.render(scene,cam);
+  if(INST=='scope'){const sb=$('#scopebox');if(sb){aimScope();const a=sb.getBoundingClientRect(),s=cv.getBoundingClientRect(),h=s.height,x=a.left-s.left,y=h-(a.bottom-s.top),z=a.width;ren.setScissorTest(true);ren.setViewport(x,y,z,z);ren.setScissor(x,y,z,z);ren.render(scene,scam);ren.setScissorTest(false);ren.setViewport(0,0,s.width,h)}}
   placeLabs()}
+
 theme();
-const start=Object.keys(HASH).find(k=>'#'+HASH[k]==location.hash);
-if(start)setMode(start);else refresh();
+const start=Object.keys(HASH).find(k=>'#'+HASH[k]==location.hash);if(start)S.m=start;
+if(S.self&&S.m=='base')S.b.s=.25;
+if(!store.get('mbh-welcomed'))$('#welcome').hidden=false;
+sizeAll();updateTide();refresh();
 requestAnimationFrame(loop);
 }
 </script>
